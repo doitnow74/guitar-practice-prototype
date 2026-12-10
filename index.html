@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기타연습앱 프로토타입</title>
-<meta name="claude:search" content="A phone-sized guitar practice app prototype with a metronome, speed trainer, chromatic exercise, backing track player, looper, tuner, chord finder and practice programs. Dark gray panels with an amber accent, like an amp control panel. A test switch flips between free and Pro plans, showing lock badges and a mock purchase screen. Hidden lessons include a circle of fifths wheel, a CAGED fretboard with quizzes, and a find-the-note game that listens through the mic.">
+<meta name="claude:search" content="A phone-sized guitar practice app prototype with a metronome, speed trainer, chromatic exercise, backing track player, looper, tuner, chord finder and practice programs. Dark gray panels with an amber accent, like an amp control panel. A test switch flips between free and Pro plans, showing lock badges and a mock purchase screen. Hidden lessons include a circle of fifths wheel, a CAGED fretboard with quizzes, and play-along games that listen through the mic: find the note, CAGED arpeggios and neck runs, circle of fifths follow, I–IV–V roots and a key signature quiz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 연습실의 조용한 계기판, 기타를 든 채 한 손으로 누르는 도구
@@ -420,6 +420,12 @@ body.free .trialpill{display:inline}
 #lessonToggles input{width:22px;height:22px;accent-color:var(--amber)}
 #fgFb svg{min-width:600px}#fgFb.fit svg{min-width:0}
 #lnMode[hidden]{display:none}
+.pgbig{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}.pgbig b{font-size:56px;line-height:1.05}.pgbig span{color:var(--mute);font-size:15px}
+.pgpads{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.pgpads button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px;font-weight:700;padding:0 2px}
+.pgnext{animation:pgPulse 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pgPulse{50%{transform:scale(1.18)}}
+@media (prefers-reduced-motion:reduce){.pgnext{animation:none}#pgWheelG,.pgwt{transition:none!important}}
+#lnMode button[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -641,7 +647,7 @@ body.free .trialpill{display:inline}
     <div id="lnHome" style="display:flex;flex-direction:column;gap:14px"></div>
     <div id="lnPage" hidden>
       <div class="lnhead"><button class="lnback" id="lnBack">‹ 배우기</button><h2 id="lnTitle"></h2></div>
-      <div class="seg" id="lnMode"><button class="on" data-lm="see">보며 익히기</button><button data-lm="quiz">퀴즈</button></div>
+      <div class="seg" id="lnMode"><button class="on" data-lm="see">보며 익히기</button><button data-lm="quiz">퀴즈</button><button data-lm="play" id="lnPlayBtn">기타로 치기</button></div>
       <div id="lnBody" style="display:flex;flex-direction:column;gap:12px"></div>
     </div>
   </section>
@@ -2316,6 +2322,12 @@ Object.assign(I18N.en.exact, {"지판 음 찾기": "Find the note", "나온 음�
 I18N.en.re.splice(I18N.en.re.length - 1, 0,
   [/^(\d)번 줄$/, 'String $1'], [/^0~(\d+)프렛$/, 'Frets 0–$1'], [/^평균 (.+)초$/, 'avg $1 s'], [/^60초 도전 최고 기록 (\d+)개$/, '60-second best: $1'],
   [/^들린 음: (.+)$/, 'Heard: $1'], [/^거기는 (.+)예요$/, "That's $1"], [/^(\d)번 줄에서 찾아 보세요$/, 'look on string $1'], [/^(\d+)초$/, '$1 s']);
+Object.assign(I18N.en.exact, {"기타로 치기": "Play", "기타로 치며 익히기": "Learn by playing", "마이크가 친 음을 듣고 채점해요. 일렉 기타는 폰을 앰프 가까이 두거나 오디오 인터페이스를 연결하세요.": "The mic listens and checks what you play. For electric guitar, keep the phone near the amp or use an audio interface.", "‹ 게임 목록": "‹ Games", "음 버튼 누르기": "Note buttons", "마이크를 쓸 수 없어서 누르기로 바꿨어요. Claude 앱 미리보기에서는 마이크가 막혀 있어요.": "The mic is not available, so we switched to tapping. The Claude app preview blocks the mic.", "아르페지오 불 켜기": "Light up the arpeggio", "모양 하나의 코드 음을 낮은 줄부터 한 음씩. 친 음마다 지판에 불이 들어와요": "Play one shape note by note from the low string. Each note you hit lights up", "코드 고르기": "Pick a chord", "지판 위로 C → A → G → E → D 모양을 차례로 돌아요. 다 치면 다음 모양으로 넘어가요.": "Go through the C → A → G → E → D shapes up the neck. Finish one to move to the next.", "지판 위로 C → A → G → E → D 모양을 차례로 돌아요. 모양마다 근음 → 3도 → 5도를 치고, 맨 위에 닿으면 다시 내려와요.": "Go through the C → A → G → E → D shapes up the neck. Play root → 3rd → 5th in each, then come back down from the top.", "모양 완성! 다음 모양으로": "Shape done! On to the next", "넥 오르내리기": "Up and down the neck", "같은 코드를 모양마다 R-3-5로 치며 넥 끝까지 올라갔다 내려와요. 시간 기록": "Play R-3-5 of one chord in every shape up the neck and back. Timed", "근음 → 3도 → 5도": "Root → 3rd → 5th", "첫 음을 치면 시간이 시작돼요": "The clock starts on your first note", "넥 오르내리기 끝": "Neck run done", "5도권 따라가기": "Follow the circle", "C → G → D… 근음을 차례로 치면 원판이 한 칸씩 돌아가요. 4도 방향도 있어요": "Play C → G → D… in order and the wheel turns one step each time. Fourths too", "방향": "Direction", "5도씩 (C → G → D)": "Fifths (C → G → D)", "4도씩 (C → F → B♭)": "Fourths (C → F → B♭)", "C에서 시작해서 12개 키를 다 돌고 C로 돌아오면 끝나요. 어느 옥타브로 쳐도 돼요.": "Start on C, go through all 12 keys and back to C. Any octave is fine.", "지금 칠 근음": "Play this root", "첫 음(C)을 치면 시간이 시작돼요": "The clock starts when you play C", "한 바퀴 완성": "Full circle", "5도씩": "Fifths", "4도씩": "Fourths", "5도씩 →": "Fifths →", "← 4도씩": "← Fourths", "I–IV–V 근음 치기": "Play I–IV–V roots", "키가 나오면 진행의 근음을 차례로 쳐요. 메트로놈에 맞춰 해 보세요": "A key appears; play the roots of the progression in order. Try it with the metronome", "진행": "Progression", "코드 이름 보이기": "Show chord names", "처음엔 켜고, 익숙해지면 끄세요": "Turn on at first, off once it feels easy", "키 10개를 풀면 끝나요. 아래 메트로놈 버튼으로 박자에 맞춰 한 박에 한 음씩 쳐 보세요.": "Ten keys per round. Use the metronome button to play one root per beat.", "메이저 키": "Major key", "좋아요! 다음 키": "Nice! Next key", "메트로놈 켜기": "Metronome on", "메트로놈 끄기": "Metronome off", "키 10개 완료": "10 keys done", "키당 평균": "average per key", "조표 퀴즈": "Key signature quiz", "\"♯이 3개인 키는?\" 답을 기타로 근음을 쳐서 말해요": "\"Which key has 3 sharps?\" Answer by playing the root", "마이너 키도 내기": "Include minor keys", "나란한 단조까지 같이 연습": "Practice relative minors too", "10문제예요. 근음은 어느 옥타브로 쳐도 돼요.": "10 questions. Any octave is fine.", "조표 없음": "No sharps or flats", "이 조표의 메이저 키 근음을 쳐 보세요": "Play the root of the major key with this signature", "이 조표의 마이너 키 근음을 쳐 보세요": "Play the root of the minor key with this signature", "조표 퀴즈 끝": "Quiz done", "한 번에 맞힌 문제": "right on the first try", "↑ 올라가는 중": "↑ Going up", "↓ 내려오는 중": "↓ Coming down"});
+I18N.en.re.splice(I18N.en.re.length - 1, 0,
+  [/^완성한 모양 (\d+)$/, 'Shapes done $1'], [/^모양당 평균 (.+)초$/, 'avg $1 s per shape'], [/^주황 테두리 음을 쳐요 \((\d+)\/(\d+)\)$/, 'Play the note circled in orange ($1/$2)'],
+  [/^모양 (\d+)\/(\d+)$/, 'Shape $1/$2'], [/^([\d.]+)초$/, '$1 s'], [/^다음 (.+)$/, 'Next $1'], [/^키 (\d+)\/10$/, 'Key $1/10'], [/^문제 (\d+)\/10$/, 'Question $1/10'],
+  [/^맞힘 (\d+)$/, 'Correct $1'], [/^틀린 음 (\d+)번$/, '$1 wrong notes'], [/^최고 기록 ([\d.]+)초$/, 'Best $1 s'], [/^이 코드 최고 기록 ([\d.]+)초$/, 'Best for this chord $1 s'],
+  [/^그 음은 (.+)예요$/, "That's $1"], [/^(.+)는 아니에요$/, 'Not $1'], [/^다시 골라 보세요$/, 'try again'], [/^(\d+) BPM$/, '$1 BPM']);
 
 /* ---------- 배우기: 레슨 ----------
    레슨은 LESSONS 목록만 고치면 넣고 뺄 수 있어요 (나중엔 서버에서 이 목록을 받아요).
@@ -2634,21 +2646,22 @@ function renderLearnHome() {
 function renderLesson() {
   const L = LN.cur, K = LESSON_KINDS[L.kind], el = $('#lnBody');
   $('#lnTitle').textContent = L.title;
-  $$('#lnMode button').forEach(b => b.classList.toggle('on', b.dataset.lm === LN.mode)); $('#lnMode').hidden = !!K.game;
-  if (LN.mode === 'quiz' && !K.game) { if (!QZ.q) QZ.q = K.quiz(); el.innerHTML = renderQuiz(); bindQuiz(el); }
+  $$('#lnMode button').forEach(b => b.classList.toggle('on', b.dataset.lm === LN.mode)); $('#lnMode').hidden = !!K.game; $('#lnPlayBtn').hidden = !K.games;
+  if (LN.mode === 'play' && K.games) { el.innerHTML = renderPlay(K.games); bindPlay(el); }
+  else if (LN.mode === 'quiz' && !K.game) { if (!QZ.q) QZ.q = K.quiz(); el.innerHTML = renderQuiz(); bindQuiz(el); }
   else { el.innerHTML = K.render(); K.bind(el); }
 }
 function openLesson(id) {
   const L = LESSONS.find(l => l.id === id); if (!L || !LESSON_KINDS[L.kind]) return;
-  LN.cur = L; LN.mode = 'see'; Object.assign(QZ, { score: 0, total: 0, streak: 0, q: null, picked: null });
+  LN.cur = L; LN.mode = 'see'; PG.id = null; Object.assign(QZ, { score: 0, total: 0, streak: 0, q: null, picked: null });
   $('#lnHome').hidden = true; $('#lnPage').hidden = false; renderLesson(); $('main').scrollTop = 0; window.scrollTo(0, 0);
 }
-function lnLeave() { if (LN.cur && LESSON_KINDS[LN.cur.kind].leave) { LESSON_KINDS[LN.cur.kind].leave(); renderLesson(); } }
-function closeLesson() { lnSeqT.forEach(clearTimeout); if (LN.cur && LESSON_KINDS[LN.cur.kind].leave) LESSON_KINDS[LN.cur.kind].leave(); LN.cur = null; $('#lnPage').hidden = true; $('#lnHome').hidden = false; renderLearnHome(); }
+function lnLeave() { pgStop(); if (LN.cur && LESSON_KINDS[LN.cur.kind].leave) { LESSON_KINDS[LN.cur.kind].leave(); renderLesson(); } }
+function closeLesson() { lnSeqT.forEach(clearTimeout); pgStop(); PG.id = null; if (LN.cur && LESSON_KINDS[LN.cur.kind].leave) LESSON_KINDS[LN.cur.kind].leave(); LN.cur = null; $('#lnPage').hidden = true; $('#lnHome').hidden = false; renderLearnHome(); }
 function renderLearn() { if (LN.cur) { if (LN.mode === 'quiz') QZ.q = null; renderLesson(); } else renderLearnHome(); }
 $('#lnHome').onclick = e => { const b = e.target.closest('[data-ln]'); if (b && !b.disabled) openLesson(b.dataset.ln); };
 $('#lnBack').onclick = closeLesson;
-$('#lnMode').onclick = e => { const b = e.target.closest('[data-lm]'); if (!b || !LN.cur) return; LN.mode = b.dataset.lm; lnSeqT.forEach(clearTimeout); renderLesson(); };
+$('#lnMode').onclick = e => { const b = e.target.closest('[data-lm]'); if (!b || !LN.cur) return; LN.mode = b.dataset.lm; lnSeqT.forEach(clearTimeout); pgStop(); renderLesson(); };
 function renderLessonToggles() {
   const off = lessonOff();
   $('#lessonToggles').innerHTML = LESSONS.map(l => `<label><span>${l.title}${l.soon ? ' (준비 중)' : ''}</span><input type="checkbox" data-lt="${l.id}"${off.has(l.id) ? '' : ' checked'}></label>`).join('');
@@ -2816,6 +2829,239 @@ function bindFretGame(el) {
 }
 LESSON_KINDS.fretgame = { render: renderFretGame, bind: bindFretGame, game: true, leave: fgStop };
 window.__lt = { FG, TUNE }; // 테스트용
+
+/* ===== 기타로 치기: 마이크로 듣고 채점하는 연습 게임 =====
+   공통 엔진(PG) + 게임 정의(PGAMES). 게임마다 target()이 지금 칠 음을 알려주고, 맞으면 hit()이 다음으로 넘겨요.
+   마이크를 못 쓰면 지판(CAGED) 또는 음 버튼(5도권)을 눌러서 해요. */
+const NL = { st: null, an: null, buf: null, stab: { m: null, n: 0 }, cb: null };
+async function nlStart(cb) {
+  NL.cb = cb; if (NL.st) return true;
+  try {
+    const st = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const a = audio(), src = a.createMediaStreamSource(st); NL.an = a.createAnalyser(); NL.an.fftSize = 4096; src.connect(NL.an);
+    NL.st = st; NL.buf = new Float32Array(NL.an.fftSize); requestAnimationFrame(nlLoop); return true;
+  } catch { return false; }
+}
+function nlStop() { if (NL.st) NL.st.getTracks().forEach(t => t.stop()); NL.st = null; NL.an = null; NL.cb = null; }
+function nlLoop() {
+  if (!NL.st) return;
+  const a = audio(); NL.an.getFloatTimeDomainData(NL.buf); let rms = 0; for (const v of NL.buf) rms += v * v; rms = Math.sqrt(rms / NL.buf.length);
+  let m = null;
+  if (rms > 0.01) { const r = yin(NL.buf.subarray(0, 2048), a.sampleRate); if (r && r.c > 0.85 && r.f > 70 && r.f < 1400) m = Math.round(69 + 12 * Math.log2(r.f / A4)); }
+  if (m != null && m === NL.stab.m) NL.stab.n++; else NL.stab = { m, n: m == null ? 0 : 1 };
+  if (NL.cb) NL.cb(m, NL.stab.n);
+  requestAnimationFrame(nlLoop);
+}
+
+const PG = { quiet: 0, id: null, input: store.get('pgIn', 'mic'), run: false, done: false, lock: 0, ignorePc: null, fb: '', fbOk: null, heard: '', micErr: '', g: {} };
+const midiName = m => `${noteName(NAMES[m % 12])}${(m / 12 | 0) - 1}`;
+const pcLabel = pc => NOTE_STYLE === 'abc' ? ([1, 3, 6, 8, 10].includes(pc) ? nm([LETPC.indexOf(pc - 1), 1]) + '/' + nm([LETPC.indexOf(pc + 1), -1]) : nm([LETPC.indexOf(pc), 0])) : (SOLFA[LANG] || SOLFA.en)[pc];
+function pgCheck(t, m, tapPc) { // t: { midis:Set } 또는 { pcs:Set }
+  if (tapPc != null) return t.pcs ? t.pcs.has(tapPc) : [...t.midis].some(x => x % 12 === tapPc);
+  return t.pcs ? t.pcs.has(m % 12) : [m, m - 12, m + 12].some(x => t.midis.has(x));
+}
+function pgOnNote(m, n) {
+  if (m != null && n === 3) { PG.heard = midiName(m); const el = document.getElementById('pgHeard'); if (el) el.textContent = PG.heard; }
+  if (m == null) { if (++PG.quiet > 12) PG.ignorePc = null; return; } PG.quiet = 0;
+  if (!PG.run || performance.now() < PG.lock) return;
+  const pc = m % 12; if (pc === PG.ignorePc) return; if (n >= 3) PG.ignorePc = null;
+  const def = PGAMES[PG.id], t = def.target(); if (!t) return;
+  if (pgCheck(t, m) && n >= 4) pgHit(null, m);
+  else if (!pgCheck(t, m) && n === 10) pgMiss(`들린 음: ${noteName(NAMES[pc])} · 다시 쳐 보세요`);
+}
+function pgHit(tapMidi, micMidi) {
+  const def = PGAMES[PG.id]; PG.ignorePc = micMidi != null ? micMidi % 12 : null;
+  if (PG.input === 'tap' && tapMidi != null) pluck(tapMidi, 0, 0.9, 0.18);
+  PG.fb = ''; PG.fbOk = null; PG.lock = performance.now() + 250;
+  def.hit(); if (PG.g.over) { PG.run = false; PG.done = true; nlStop(); }
+  renderLesson();
+}
+function pgMiss(msg) { PG.g.miss = (PG.g.miss || 0) + 1; PGAMES[PG.id].onMiss?.(); PG.fb = msg; PG.fbOk = false; renderLesson(); }
+async function pgStart() {
+  const def = PGAMES[PG.id];
+  if (PG.input === 'mic' && !(await nlStart(pgOnNote))) { PG.input = 'tap'; store.set('pgIn', 'tap'); PG.micErr = '마이크를 쓸 수 없어서 누르기로 바꿨어요. Claude 앱 미리보기에서는 마이크가 막혀 있어요.'; renderLesson(); return; }
+  PG.g = {}; def.start(); Object.assign(PG, { run: true, done: false, fb: '', fbOk: null, lock: performance.now() + 300, ignorePc: null }); PG.g.t0 = performance.now(); renderLesson();
+}
+function pgStop() { PG.run = false; PG.done = false; nlStop(); clearInterval(PG.tick); }
+const pgSec = ms => (ms / 1000).toFixed(1);
+
+/* 공통 그림: CAGED 게임용 지판 (점 상태 off / next / lit) */
+function pgBoard(o) {
+  const F = 15, W = FBX.x0 + F * FBX.dx + 12, H = FBX.y0 + 5 * FBX.dy + 34, yS = s => FBX.y0 + (5 - s) * FBX.dy;
+  let s = `<svg viewBox="0 12 ${W} ${H - 12}" role="img" aria-label="기타 지판">`;
+  (o.bands || []).forEach(b => { const xa = b.a === 0 ? FBX.x0 - 34 : FBX.x0 + (b.a - 1) * FBX.dx, xb = FBX.x0 + b.b * FBX.dx;
+    s += `<rect x="${xa + 2}" y="${FBX.y0 - 12}" width="${xb - xa - 4}" height="${5 * FBX.dy + 24}" rx="10" fill="${b.col}" opacity="${b.on ? 0.2 : 0.06}"/>`;
+    if (b.on) s += `<text x="${(xa + xb) / 2}" y="${FBX.y0 - 15}" text-anchor="middle" font-size="11" font-weight="800" fill="${b.col}">${b.s}</text>`; });
+  s += `<rect x="${FBX.x0 - 3}" y="${FBX.y0 - 2}" width="5" height="${5 * FBX.dy + 4}" fill="currentColor"/>`;
+  for (let fr = 1; fr <= F; fr++) { const x = FBX.x0 + fr * FBX.dx, mk = [3, 5, 7, 9, 12, 15].includes(fr);
+    s += `<line x1="${x}" x2="${x}" y1="${FBX.y0}" y2="${FBX.y0 + 5 * FBX.dy}" stroke="var(--line)" stroke-width="2"/><text x="${x - FBX.dx / 2}" y="${H - 6}" text-anchor="middle" font-size="${mk ? 12 : 10}" font-weight="${mk ? 800 : 400}" fill="${mk ? 'var(--amberInk)' : 'var(--mute)'}">${fr}</text>`; }
+  for (let st = 0; st < 6; st++) s += `<line x1="${FBX.x0}" x2="${W - 10}" y1="${yS(st)}" y2="${yS(st)}" stroke="var(--mute)" stroke-width="${0.8 + (5 - st) * 0.25}" opacity=".7"/>`;
+  if (o.tap) for (let st = 0; st < 6; st++) for (let fr = 0; fr <= F; fr++)
+    s += `<rect data-tm="${TUNE[st] + fr}" x="${fr === 0 ? FBX.x0 - 30 : FBX.x0 + (fr - 1) * FBX.dx}" y="${yS(st) - FBX.dy / 2}" width="${fr === 0 ? 28 : FBX.dx}" height="${FBX.dy}" fill="transparent" style="cursor:pointer"/>`;
+  (o.dots || []).forEach(d => { const x = fbDotX(d.fr), y = yS(d.st), lab = d.lab || '';
+    if (d.state === 'lit') s += `<circle cx="${x}" cy="${y}" r="10.5" fill="${d.root ? 'var(--amber)' : 'var(--good)'}" pointer-events="none"/><text x="${x}" y="${y + 3.8}" text-anchor="middle" font-size="${lab.length > 2 ? 8 : 10}" font-weight="700" fill="${d.root ? '#121417' : '#fff'}" pointer-events="none">${lab}</text>`;
+    else if (d.state === 'next') s += `<circle class="pgnext" cx="${x}" cy="${y}" r="11" fill="var(--soft)" stroke="var(--amber)" stroke-width="3" pointer-events="none"/><text x="${x}" y="${y + 3.8}" text-anchor="middle" font-size="${lab.length > 2 ? 8 : 10}" font-weight="800" fill="var(--amberInk)" pointer-events="none">${lab}</text>`;
+    else s += `<circle cx="${x}" cy="${y}" r="9" fill="var(--card)" stroke="var(--mute)" stroke-width="1.5" opacity=".8" pointer-events="none"/><text x="${x}" y="${y + 3.4}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--mute)" pointer-events="none">${lab}</text>`; });
+  return s + '</svg>';
+}
+const posOf = (m, a, b) => { for (let st = 5; st >= 0; st--) { const fr = m - TUNE[st]; if (fr >= a && fr <= b) return { st, fr }; } return null; };
+const pads = () => `<div class="pgpads" id="pgPads">${[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(pc => `<button data-pc="${pc}">${pcLabel(pc)}</button>`).join('')}</div>`;
+
+/* ---------- CAGED 1: 아르페지오 불 켜기 ---------- */
+const DEG3 = ['R', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♯5', '6', '♭7', '7'];
+function cgArpShape(rpc, sh) { const notes = []; sh.fr.forEach((f, st) => { if (f >= 0) notes.push({ st, fr: f, m: TUNE[st] + f, deg: DEG3[(TUNE[st] + f - rpc + 120) % 12] }); }); return notes; }
+const PGAMES = {
+  cgArp: {
+    title: '아르페지오 불 켜기', desc: '모양 하나의 코드 음을 낮은 줄부터 한 음씩. 친 음마다 지판에 불이 들어와요',
+    setup: () => `<div class="h2" style="margin:0;font-size:15px">코드 고르기</div><div class="rootgrid" id="pgRoot">${CG_ROOTS.map((k, i) => `<button class="chip${i === CG.ri ? ' on' : ''}" data-ri="${i}">${nm(k)}</button>`).join('')}</div>
+      <p class="sub" style="text-align:left;margin:0">지판 위로 C → A → G → E → D 모양을 차례로 돌아요. 다 치면 다음 모양으로 넘어가요.</p>`,
+    bindSetup: el => { el.querySelector('#pgRoot').onclick = e => { const b = e.target.closest('[data-ri]'); if (!b) return; CG.ri = +b.dataset.ri; store.set('cgRoot', CG.ri); renderLesson(); }; },
+    start() { const rpc = kpc(CG_ROOTS[CG.ri]); Object.assign(PG.g, { rpc, shapes: cgShapes(rpc), si: 0, ni: 0, done: 0, times: [], ts: performance.now() }); },
+    cur() { const g = PG.g, sh = g.shapes[g.si % g.shapes.length]; return { sh, notes: cgArpShape(g.rpc, sh) }; },
+    target() { const { notes } = this.cur(), n = notes[PG.g.ni]; return n && { midis: new Set([n.m]) }; },
+    hit() { const g = PG.g, { notes } = this.cur(); g.ni++; if (g.ni >= notes.length) { g.done++; g.times.push(performance.now() - g.ts); g.ts = performance.now(); g.si++; g.ni = 0; PG.fb = '모양 완성! 다음 모양으로'; PG.fbOk = true; } },
+    view() { const g = PG.g, { sh, notes } = this.cur();
+      return `<div class="ends"><span>완성한 모양 ${g.done} · 모양당 평균 ${g.times.length ? pgSec(g.times.reduce((a, b) => a + b, 0) / g.times.length) : '–'}초</span></div>
+      <div class="pgbig"><b>${nm(CG_ROOTS[CG.ri])}</b><span>${sh.s} 모양 · ${sh.a}~${sh.b}프렛</span></div>
+      <p class="sub" style="margin:0">주황 테두리 음을 쳐요 (${g.ni + 1}/${notes.length})</p>
+      <div class="fbwrap" id="pgFb">${pgBoard({ bands: [{ ...sh, on: true }], tap: PG.input === 'tap', dots: notes.map((n, i) => ({ ...n, lab: n.deg, root: n.deg === 'R', state: i < g.ni ? 'lit' : i === g.ni ? 'next' : 'off' })) })}</div>`; },
+    focus() { const { sh } = this.cur(); return [sh.a, sh.b]; },
+    result: () => '',
+  },
+  /* ---------- CAGED 2: 넥 오르내리기 ---------- */
+  cgNeck: {
+    title: '넥 오르내리기', desc: '같은 코드를 모양마다 R-3-5로 치며 넥 끝까지 올라갔다 내려와요. 시간 기록',
+    setup: () => PGAMES.cgArp.setup().replace('다 치면 다음 모양으로 넘어가요.', '모양마다 근음 → 3도 → 5도를 치고, 맨 위에 닿으면 다시 내려와요.') + (store.get('cgNeckBest', {})[CG.ri] ? `<p class="sub" style="margin:0">이 코드 최고 기록 ${pgSec(store.get('cgNeckBest', {})[CG.ri])}초</p>` : ''),
+    bindSetup: el => PGAMES.cgArp.bindSetup(el),
+    start() {
+      const rk = CG_ROOTS[CG.ri], rpc = kpc(rk), sc = keyScale(rk), p3 = kpc(sc[2]), p5 = kpc(sc[4]), up = cgShapes(rpc), path = up.concat(up.slice(0, -1).reverse()), steps = [];
+      path.forEach((sh, si) => { const inWin = m => posOf(m, sh.a, sh.b) != null, rs = 6 - sh.rs;
+        let root = TUNE[rs] + sh.a; for (let fr = sh.b; fr >= sh.a; fr--) if ((TUNE[rs] + fr) % 12 === rpc) root = TUNE[rs] + fr; const t3 = [...Array(24).keys()].map(i => root + 1 + i).find(m => m % 12 === p3 && inWin(m)) ?? root + ((p3 - rpc + 12) % 12);
+        const t5 = [...Array(24).keys()].map(i => t3 + 1 + i).find(m => m % 12 === p5 && inWin(m)) ?? t3 + ((p5 - p3 + 12) % 12);
+        [[root, 'R'], [t3, '3'], [t5, '5']].forEach(([m, d]) => steps.push({ m, d, si, sh })); });
+      Object.assign(PG.g, { steps, i: 0, path, started: null });
+    },
+    target() { const s = PG.g.steps[PG.g.i]; return s && { midis: new Set([s.m]) }; },
+    hit() { const g = PG.g; if (g.i === 0) g.started = performance.now(); g.i++;
+      if (g.i >= g.steps.length) { g.over = true; g.time = performance.now() - g.started; const best = store.get('cgNeckBest', {}); g.newBest = !best[CG.ri] || g.time < best[CG.ri]; if (g.newBest) { best[CG.ri] = g.time; store.set('cgNeckBest', best); } } },
+    view() { const g = PG.g, s = g.steps[g.i], sh = s.sh, half = Math.ceil(g.path.length / 2);
+      const dots = g.steps.filter(x => x.si === s.si).map(x => { const p = posOf(x.m, sh.a, sh.b) || posOf(x.m, 0, 15); const idx = g.steps.indexOf(x); return { ...p, lab: x.d, root: x.d === 'R', state: idx < g.i ? 'lit' : idx === g.i ? 'next' : 'off' }; });
+      return `<div class="ends"><span>${s.si < half ? '↑ 올라가는 중' : '↓ 내려오는 중'} · 모양 ${s.si + 1}/${g.path.length}</span><b id="pgClock" style="color:var(--amberInk);font-size:15px">${g.started ? pgSec(performance.now() - g.started) : '0.0'}초</b></div>
+      <div class="pgbig"><b>${nm(CG_ROOTS[CG.ri])}</b><span>${sh.s} 모양 · ${sh.a}~${sh.b}프렛</span></div>
+      <p class="sub" style="margin:0">${g.started ? '근음 → 3도 → 5도' : '첫 음을 치면 시간이 시작돼요'}</p>
+      <div class="fbwrap" id="pgFb">${pgBoard({ bands: g.path.slice(0, half).map(x => ({ ...x, on: x === sh })), tap: PG.input === 'tap', dots })}</div>`; },
+    focus() { const s = PG.g.steps[PG.g.i]; return s ? [s.sh.a, s.sh.b] : [0, 5]; },
+    clock: true,
+    result() { const g = PG.g; return `<span class="sub">넥 오르내리기 끝</span><b style="font-size:48px;line-height:1">${pgSec(g.time)}초</b><span class="sub">${nm(CG_ROOTS[CG.ri])} 코드 · 틀린 음 ${g.miss || 0}번</span>${g.newBest ? '<b style="color:var(--amberInk)">새 기록이에요!</b>' : `<span class="sub">최고 기록 ${pgSec(store.get('cgNeckBest', {})[CG.ri])}초</span>`}`; },
+  },
+  /* ---------- 5도권 1: 따라가기 ---------- */
+  cofFollow: {
+    title: '5도권 따라가기', desc: 'C → G → D… 근음을 차례로 치면 원판이 한 칸씩 돌아가요. 4도 방향도 있어요', wheel: true,
+    setup: () => { const d = store.get('cofDir', 'cw'), best = store.get('cofBest', {})[d];
+      return `<div class="h2" style="margin:0;font-size:15px">방향</div><div class="seg" id="pgDir"><button data-d="cw" class="${d === 'cw' ? 'on' : ''}">5도씩 (C → G → D)</button><button data-d="ccw" class="${d === 'ccw' ? 'on' : ''}">4도씩 (C → F → B♭)</button></div>
+      <p class="sub" style="text-align:left;margin:0">C에서 시작해서 12개 키를 다 돌고 C로 돌아오면 끝나요. 어느 옥타브로 쳐도 돼요.</p>${best ? `<p class="sub" style="margin:0">최고 기록 ${pgSec(best)}초</p>` : ''}`; },
+    bindSetup: el => { el.querySelector('#pgDir').onclick = e => { const b = e.target.closest('[data-d]'); if (!b) return; store.set('cofDir', b.dataset.d); renderLesson(); }; },
+    start() { Object.assign(PG.g, { dir: store.get('cofDir', 'cw'), step: 0, started: null, rot: 0 }); },
+    pos(step) { return ((this.dirSign() * step) % 12 + 12) % 12; }, dirSign() { return PG.g.dir === 'cw' ? 1 : -1; },
+    keyAt(step) { const p = this.pos(step), K = CIRCLE[p]; return PG.g.dir === 'ccw' && K.alt && p === 6 ? K.alt.k : K.k; },
+    target() { const g = PG.g; if (g.step > 12) return null; const k = this.keyAt(g.step); return { pcs: new Set([kpc(k)]) }; },
+    hit() { const g = PG.g; if (g.step === 0) g.started = performance.now(); g.step++;
+      if (g.step > 12) { g.over = true; g.time = performance.now() - g.started; const b = store.get('cofBest', {}); g.newBest = !b[g.dir] || g.time < b[g.dir]; if (g.newBest) { b[g.dir] = g.time; store.set('cofBest', b); } } },
+    view() { const g = PG.g, k = this.keyAt(g.step), nx = this.keyAt(g.step + 1);
+      return `<div class="ends"><span>${Math.min(g.step, 12)}/12</span><b id="pgClock" style="color:var(--amberInk);font-size:15px">${g.started ? pgSec(performance.now() - g.started) : '0.0'}초</b></div>
+      <div class="card cof" style="padding:6px">${pgWheel(this.pos(g.step), g.dir)}</div>
+      <div class="pgbig"><span>지금 칠 근음</span><b>${nm(k)}</b><span>다음 ${nm(nx)}</span></div>
+      <p class="sub" style="margin:0">${g.started ? '' : '첫 음(C)을 치면 시간이 시작돼요'}</p>`; },
+    clock: true,
+    result() { const g = PG.g; return `<span class="sub">한 바퀴 완성</span><b style="font-size:48px;line-height:1">${pgSec(g.time)}초</b><span class="sub">${g.dir === 'cw' ? '5도씩' : '4도씩'} · 틀린 음 ${g.miss || 0}번</span>${g.newBest ? '<b style="color:var(--amberInk)">새 기록이에요!</b>' : ''}`; },
+  },
+  /* ---------- 5도권 2: I–IV–V 근음 치기 ---------- */
+  cofI45: {
+    title: 'I–IV–V 근음 치기', desc: '키가 나오면 진행의 근음을 차례로 쳐요. 메트로놈에 맞춰 해 보세요',
+    setup: () => { const pr = store.get('cofProg', 0), names = store.get('cofNames', false);
+      return `<div class="h2" style="margin:0;font-size:15px">진행</div><div class="seg" id="pgProg">${COF_PROGS.map((p, i) => `<button data-p="${i}" class="${pr === i ? 'on' : ''}">${p.n}</button>`).join('')}</div>
+      <label class="set" style="padding:0;min-height:44px;border:0"><div>코드 이름 보이기<small>처음엔 켜고, 익숙해지면 끄세요</small></div><input type="checkbox" id="pgNames"${names ? ' checked' : ''}></label>
+      <p class="sub" style="text-align:left;margin:0">키 10개를 풀면 끝나요. 아래 메트로놈 버튼으로 박자에 맞춰 한 박에 한 음씩 쳐 보세요.</p>`; },
+    bindSetup: el => { el.querySelector('#pgProg').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; store.set('cofProg', +b.dataset.p); renderLesson(); };
+      el.querySelector('#pgNames').onchange = e => store.set('cofNames', e.target.checked); },
+    start() { Object.assign(PG.g, { prog: COF_PROGS[store.get('cofProg', 0)], names: store.get('cofNames', false), round: 0, i: 0, key: null, last: -1, times: [] }); this.newKey(); },
+    newKey() { const g = PG.g; let p; do p = Math.random() * 12 | 0; while (p === g.last); g.last = p; g.key = CIRCLE[p].k; g.i = 0; g.ts = performance.now(); },
+    target() { const g = PG.g, sc = keyScale(g.key); return { pcs: new Set([kpc(sc[g.prog.d[g.i]])]) }; },
+    hit() { const g = PG.g; g.i++; if (g.i >= g.prog.d.length) { g.times.push(performance.now() - g.ts); g.round++; PG.fb = '좋아요! 다음 키'; PG.fbOk = true; if (g.round >= 10) { g.over = true; return; } this.newKey(); } },
+    view() { const g = PG.g, sc = keyScale(g.key);
+      return `<div class="ends"><span>키 ${g.round + 1}/10 · 평균 ${g.times.length ? pgSec(g.times.reduce((a, b) => a + b, 0) / g.times.length) : '–'}초</span></div>
+      <div class="pgbig"><b>${nm(g.key)}</b><span>메이저 키</span></div>
+      <div class="dia" style="grid-template-columns:repeat(${g.prog.d.length},minmax(0,1fr))">${g.prog.d.map((d, i) => `<button class="${i < g.i ? 'key' : ''}" style="${i === g.i ? 'outline:2px solid var(--amber)' : ''}"><small>${ROMAN.maj[d]}</small>${i < g.i || g.names ? nm(sc[d]) + DQ.maj[d] : '?'}</button>`).join('')}</div>
+      <button class="btn ghost" id="pgMetro" style="min-height:44px">${M.playing ? '메트로놈 끄기' : '메트로놈 켜기'} · ${M.bpm} BPM</button>`; },
+    result() { const g = PG.g; return `<span class="sub">키 10개 완료</span><b style="font-size:48px;line-height:1">${pgSec(g.times.reduce((a, b) => a + b, 0) / g.times.length)}초</b><span class="sub">키당 평균 · 틀린 음 ${g.miss || 0}번</span>`; },
+  },
+  /* ---------- 5도권 3: 조표 퀴즈 (근음을 쳐서 답하기) ---------- */
+  cofSig: {
+    title: '조표 퀴즈', desc: '"♯이 3개인 키는?" 답을 기타로 근음을 쳐서 말해요',
+    setup: () => { const mi = store.get('cofSigMin', false); return `<label class="set" style="padding:0;min-height:44px;border:0"><div>마이너 키도 내기<small>나란한 단조까지 같이 연습</small></div><input type="checkbox" id="pgMin"${mi ? ' checked' : ''}></label><p class="sub" style="text-align:left;margin:0">10문제예요. 근음은 어느 옥타브로 쳐도 돼요.</p>`; },
+    bindSetup: el => { el.querySelector('#pgMin').onchange = e => store.set('cofSigMin', e.target.checked); },
+    start() { Object.assign(PG.g, { min: store.get('cofSigMin', false), qn: 0, ok: 0, last: null, prev: '' }); this.newQ(); },
+    newQ() { const g = PG.g; let p, minor; do { p = Math.random() * 12 | 0; minor = g.min && Math.random() < 0.5; } while (g.last === p + (minor ? 'm' : ''));
+      g.last = p + (minor ? 'm' : ''); const K = CIRCLE[p]; g.q = { K, minor, tonic: minor ? relMinor(K.k) : K.k, missed: false }; },
+    target() { return { pcs: new Set([kpc(PG.g.q.tonic)]) }; },
+    onMiss() { PG.g.q.missed = true; },
+    hit() { const g = PG.g, q = g.q; if (!q.missed) g.ok++; g.qn++;
+      g.prev = `${nm(q.tonic)}${q.minor ? 'm' : ''}: ${sigShort(q.K.n)}${q.K.n ? ' (' + sigNotes(q.K.n).join(' ') + ')' : ''}`;
+      PG.fb = q.missed ? '맞았어요 (다시 시도)' : '정답이에요!'; PG.fbOk = true; if (g.qn >= 10) { g.over = true; return; } this.newQ(); },
+    view() { const g = PG.g, q = g.q, n = q.K.n;
+      return `<div class="ends"><span>문제 ${g.qn + 1}/10 · 맞힘 ${g.ok}</span></div>
+      <div class="pgbig"><span>${q.minor ? '마이너' : '메이저'}</span><b style="font-size:40px">${n === 0 ? '조표 없음' : sigText(n)}</b><span>${n ? sigNotes(n).join(' ') : ''}</span></div>
+      <p class="sub" style="margin:0">이 조표의 ${q.minor ? '마이너' : '메이저'} 키 근음을 쳐 보세요</p>${g.prev ? `<p class="qzx" style="text-align:center">${g.prev}</p>` : ''}`; },
+    result() { const g = PG.g; return `<span class="sub">조표 퀴즈 끝</span><b style="font-size:56px;line-height:1">${g.ok}/10</b><span class="sub">한 번에 맞힌 문제</span>`; },
+  },
+};
+const COF_PROGS = [{ n: 'I–IV–V', d: [0, 3, 4] }, { n: 'I–V–vi–IV', d: [0, 4, 5, 3] }, { n: 'ii–V–I', d: [1, 4, 0] }];
+let pgRot = 0;
+function pgWheel(p, dir) { // 지금 키가 맨 위에 오도록 원판을 돌려요
+  const target = -30 * p; let rot = target; while (rot - pgRot > 180) rot -= 360; while (rot - pgRot < -180) rot += 360;
+  let s = `<svg viewBox="-150 -150 300 300" role="img" aria-label="5도권 원판" style="max-width:280px"><g id="pgWheelG" data-rot="${rot}" style="transform:rotate(${pgRot}deg);transition:transform .45s ease">`;
+  for (let i = 0; i < 12; i++) { const c = -90 + i * 30, a = c * Math.PI / 180, K = CIRCLE[i], cur = i === p, nx = i === ((p + (dir === 'cw' ? 1 : 11)) % 12);
+    const name = i === 6 ? (dir === 'ccw' ? nm(K.alt.k) : nm(K.k)) : nm(K.k), x = 118 * Math.cos(a), y = 118 * Math.sin(a);
+    s += `<path d="${arcPath(88, 146, c)}" fill="${cur ? 'var(--amber)' : nx ? 'var(--soft)' : 'var(--card)'}" stroke="var(--line)" stroke-width="1.5"/>`;
+    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><text class="pgwt" data-rot="${-rot}" style="transform:rotate(${-pgRot}deg);transition:transform .45s ease" text-anchor="middle" y="7" font-size="${name.length > 2 ? 15 : 20}" font-weight="800" fill="${cur ? '#121417' : 'currentColor'}">${name}</text></g>`; }
+  return s + `</g><text x="0" y="-6" text-anchor="middle" font-size="12" fill="var(--mute)">${dir === 'cw' ? '5도씩 →' : '← 4도씩'}</text><text x="0" y="16" text-anchor="middle" font-size="12" fill="var(--mute)">${sigShort(CIRCLE[p].n)}</text></svg>`;
+}
+function renderPlay(games) {
+  if (!PG.id || !games.includes(PG.id)) {
+    return `<div class="card lntip"><p><b>기타로 치며 익히기</b></p><p class="sub" style="text-align:left;margin:0">마이크가 친 음을 듣고 채점해요. 일렉 기타는 폰을 앰프 가까이 두거나 오디오 인터페이스를 연결하세요.</p></div>
+      ${games.map(id => `<button class="lnitem card" data-pg="${id}" style="border:1px solid var(--line);padding:14px 16px"><div><b>${PGAMES[id].title}</b><small>${PGAMES[id].desc}</small></div><span class="chev">›</span></button>`).join('')}`;
+  }
+  const def = PGAMES[PG.id], inSeg = `<div class="h2" style="margin:0;font-size:15px">답하는 방법</div><div class="seg" id="pgIn"><button data-i="mic" class="${PG.input === 'mic' ? 'on' : ''}">기타로 치기 (마이크)</button><button data-i="tap" class="${PG.input === 'tap' ? 'on' : ''}">${def.wheel || PG.id.startsWith('cof') ? '음 버튼 누르기' : '지판 누르기'}</button></div>`;
+  if (!PG.run && !PG.done) return `<div class="lnhead"><button class="lnback" id="pgList">‹ 게임 목록</button><b>${def.title}</b></div>
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">${def.setup()}${inSeg}${PG.micErr ? `<p class="warn" style="margin:0">${PG.micErr}</p>` : ''}<button class="btn amber" id="pgGo">시작</button></div>`;
+  if (PG.done) return `<div class="card qz" style="align-items:center;text-align:center">${def.result()}<div class="lnrow" style="width:100%"><button class="btn amber" id="pgGo">다시 하기</button><button class="btn" id="pgBackSetup">설정 바꾸기</button></div></div>`;
+  return `<div class="card qz">${def.view()}
+    ${PG.input === 'tap' && PG.id.startsWith('cof') ? pads() : ''}
+    <p class="qzfb ${PG.fbOk === true ? 'ok' : PG.fbOk === false ? 'bad' : ''}" style="text-align:center">${PG.fb}</p>
+    ${PG.input === 'mic' ? `<p class="sub" style="margin:0">들리는 음 <b id="pgHeard" style="color:var(--ink)">${PG.heard || '–'}</b></p>` : ''}
+    <button class="btn ghost" id="pgQuit">그만하기</button></div>`;
+}
+function bindPlay(el) {
+  const on = (sel, fn) => { const x = el.querySelector(sel); if (x) x.onclick = fn; };
+  el.querySelectorAll('[data-pg]').forEach(b => b.onclick = () => { PG.id = b.dataset.pg; PG.micErr = ''; pgStop(); renderLesson(); });
+  on('#pgList', () => { pgStop(); PG.id = null; renderLesson(); });
+  on('#pgIn', e => { const b = e.target.closest('[data-i]'); if (!b) return; PG.input = b.dataset.i; PG.micErr = ''; store.set('pgIn', PG.input); renderLesson(); });
+  on('#pgGo', pgStart); on('#pgBackSetup', () => { PG.done = false; renderLesson(); }); on('#pgQuit', () => { pgStop(); renderLesson(); });
+  on('#pgMetro', () => { toggle(); renderLesson(); });
+  const def = PG.id && PGAMES[PG.id];
+  if (def && !PG.run && !PG.done && def.bindSetup) def.bindSetup(el);
+  if (!def || !PG.run) { clearInterval(PG.tick); return; }
+  const w = el.querySelector('#pgFb');
+  if (w) { const [a, b] = def.focus(); fbScroll(w, a, b); w.onclick = e => { const r = e.target.closest('[data-tm]'); if (!r || !PG.run) return; const m = +r.dataset.tm, t = def.target();
+    if (t && pgCheck(t, m)) pgHit(m); else { pluck(m, 0, 0.6, 0.15); pgMiss(`그 음은 ${midiName(m)}예요 · 다시 눌러 보세요`); } }; }
+  on('#pgPads', e => { const b = e.target.closest('[data-pc]'); if (!b || !PG.run) return; const pc = +b.dataset.pc, t = def.target();
+    if (t && pgCheck(t, null, pc)) pgHit(48 + pc); else { pluck(48 + pc, 0, 0.6, 0.15); pgMiss(`${pcLabel(pc)}는 아니에요 · 다시 골라 보세요`); } });
+  const g = el.querySelector('#pgWheelG'); if (g) requestAnimationFrame(() => requestAnimationFrame(() => { const r = +g.dataset.rot; g.style.transform = `rotate(${r}deg)`; el.querySelectorAll('.pgwt').forEach(t => t.style.transform = `rotate(${-r}deg)`); pgRot = r; }));
+  clearInterval(PG.tick); if (def.clock) PG.tick = setInterval(() => { const c = document.getElementById('pgClock'), st = PG.g.started; if (c && st && PG.run) c.textContent = pgSec(performance.now() - st) + '초'; }, 100);
+}
+LESSON_KINDS.circle.games = ['cofFollow', 'cofI45', 'cofSig'];
+LESSON_KINDS.caged.games = ['cgArp', 'cgNeck'];
+window.__lt.PG = PG; window.__lt.PGAMES = PGAMES;
 
 /* ---------- 개발자 숨김 메뉴: 설정에서 버전을 7번 누르면 열려요 ---------- */
 let devTaps = 0, devTimer = null;
