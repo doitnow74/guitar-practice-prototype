@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기타연습앱 프로토타입</title>
-<meta name="claude:search" content="A phone-sized guitar practice app prototype with a metronome, speed trainer, chromatic exercise, backing track player, looper, tuner, chord finder and practice programs. Dark gray panels with an amber accent, like an amp control panel, with selectable skins (some Pro), light or dark mode and a custom accent color. A test switch flips between free and Pro plans, showing lock badges and a mock purchase screen. Hidden lessons include a circle of fifths wheel, a CAGED fretboard with quizzes, and play-along games that listen through the mic: find the note, CAGED arpeggios and neck runs, circle of fifths follow, I–IV–V roots and a key signature quiz.">
+<meta name="claude:search" content="A phone-sized guitar practice app prototype with a metronome, speed trainer, chromatic exercise, backing track player, looper, tuner, chord finder and practice programs. Dark gray panels with an amber accent, like an amp control panel, with selectable skins, light or dark mode and a custom accent color. A test switch flips between free and Pro plans, showing lock badges and a mock purchase screen. Hidden lessons include a circle of fifths wheel, a CAGED fretboard with quizzes, and play-along games that listen through the mic: find the note, CAGED arpeggios and neck runs, circle of fifths follow, I–IV–V roots and a key signature quiz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 연습실의 조용한 계기판, 기타를 든 채 한 손으로 누르는 도구
@@ -440,7 +440,6 @@ body.free .trialpill{display:inline}
 :root.custom-accent{--amberInk:light-dark(color-mix(in oklab,var(--amber) 58%,#000),var(--amber));--soft:color-mix(in srgb,var(--amber) 16%,transparent)}
 .skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 0 2px}
 .skins button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:12px;color:var(--mute)}
-body.free .skins button.pro{position:relative}body.free .skins button.pro::after{position:absolute;top:3px;right:3px;margin:0}
 .skins button.on{border-color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber);color:var(--ink);font-weight:700}
 .skins .sw{width:44px;height:30px;border-radius:8px;border:1px solid rgba(128,128,128,.35);position:relative;overflow:hidden;background:var(--sbg)}
 .skins .sw i{position:absolute;left:6px;right:6px;top:6px;height:9px;border-radius:3px;background:var(--scard)}
@@ -789,7 +788,7 @@ body.free .skins button.pro{position:relative}body.free .skins button.pro::after
   <button class="uprow" id="upRow" type="button"><div><b id="upTitle">Pro로 업그레이드</b><small id="upSub">모든 기능 열기 · 평생 이용권</small></div><span class="setlink" id="upGo">보기 ›</span></button>
   <div class="set"><div>화면 모드<small>시스템을 고르면 폰 설정을 따라가요</small></div><div class="seg" id="optMode" style="flex:none"><button data-m="system">시스템</button><button data-m="light">라이트</button><button data-m="dark">다크</button></div></div>
   <div class="set" style="flex-direction:column;align-items:stretch;gap:4px"><div>스킨<small>바탕과 강조색 묶음</small></div><div class="skins" id="skinList"></div></div>
-  <div class="set"><div>강조색 직접 고르기<span class="pro"></span><small>스킨 색 대신 내가 고른 색으로</small></div><div class="accrow"><input type="color" id="optAccent" aria-label="강조색"><button class="btn ghost" id="accentReset" style="min-height:36px;padding:0 10px;font-size:13px">스킨 색으로</button></div></div>
+  <div class="set"><div>강조색 직접 고르기<small>스킨 색 대신 내가 고른 색으로</small></div><div class="accrow"><input type="color" id="optAccent" aria-label="강조색"><button class="btn ghost" id="accentReset" style="min-height:36px;padding:0 10px;font-size:13px">스킨 색으로</button></div></div>
   <label class="set"><div>화면 켜짐 유지<small>재생 중 화면이 꺼지지 않게 (브라우저가 허용할 때)</small></div><input type="checkbox" id="optWake" checked></label>
   <label class="set"><div>언어<small>Language</small></div><select id="optLang"><option value="ko">한국어</option><option value="en">English</option></select></label>
   <label class="set"><div>음 이름 표기</div><select id="optNote"><option value="abc">C D E</option><option value="solfa">도 레 미</option></select></label>
@@ -798,7 +797,7 @@ body.free .skins button.pro{position:relative}body.free .skins button.pro::after
   <div class="set" style="display:block"><div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><label class="vol"><span>전체</span><input type="range" data-bus="master" min="0" max="100" value="100" aria-label="전체 볼륨"><b>100</b></label><label class="vol"><span>리듬(메트로놈·드럼)</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label><label class="vol"><span>기타 음</span><input type="range" data-bus="note" min="0" max="100" value="80" aria-label="기타 음 볼륨"><b>80</b></label><label class="vol"><span>반주 음원</span><input type="range" data-bus="backing" min="0" max="100" value="90" aria-label="반주 음원 볼륨"><b>90</b></label><label class="vol"><span>기준음</span><input type="range" data-bus="ref" min="0" max="100" value="70" aria-label="기준음 볼륨"><b>70</b></label></div></div>
   <label class="set"><div>메트로놈 소리</div><select id="optSound"><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option></select></label>
   <label class="set" style="border:0"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
-  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.3.2</span></div>
+  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.3.3</span></div>
   <div id="devBox" hidden>
     <div class="set"><div><b>개발자 메뉴</b><small>버전을 7번 누르면 열리고 닫혀요</small></div></div>
     <label class="set"><div>배우기 탭 보이기<small>준비 중인 레슨 화면(화성학, 기타 학습)</small></div><input type="checkbox" id="optLearn"></label>
@@ -819,7 +818,6 @@ body.free .skins button.pro{position:relative}body.free .skins button.pro::after
       <li>크로매틱 3연음 · 6연음 · 내 손가락 패턴</li>
       <li>루퍼 오버더빙 · 반주 같이 틀기 · 녹음 저장 무제한</li>
       <li>연습 프로그램 · 셋리스트 무제한, 연습 기록 전체</li>
-      <li>색 스킨 5종 · 강조색 직접 고르기</li>
     </ul>
     <div class="card pwcmp"><span></span><b>무료</b><b>Pro</b>
       <span>드럼 패턴</span><span>3</span><span>11</span>
@@ -3130,10 +3128,8 @@ const SKINS = { amp: ['앰프 주황', '#121417', '#1C2026', '#F5A524', '#F4F4F2
 Object.assign(I18N.en.exact, { '화면 모드': 'Appearance', '시스템을 고르면 폰 설정을 따라가요': 'System follows your phone setting', '시스템': 'System', '라이트': 'Light', '다크': 'Dark',
   '스킨': 'Skin', '바탕과 강조색 묶음': 'Background and accent set', '강조색 직접 고르기': 'Custom accent color', '스킨 색 대신 내가 고른 색으로': 'Use your own color instead of the skin\'s', '스킨 색으로': 'Skin color',
   '앰프 주황': 'Amp orange', '미드나잇 블루': 'Midnight blue', '선버스트': 'Sunburst', '민트': 'Mint', '퍼플 네온': 'Purple neon', '로즈': 'Rose', '모노': 'Mono', '고대비': 'High contrast' });
-const FREE_SKINS = ['amp', 'mono', 'contrast']; // 나머지 색 스킨과 강조색 직접 고르기는 Pro (user 12-14)
 const THEME = { mode: store.get('mode', 'system'), skin: store.get('skin', 'amp'), accent: store.get('accent', null) };
 if (!SKINS[THEME.skin]) THEME.skin = 'amp';
-if (!PLAN.pro()) { if (!FREE_SKINS.includes(THEME.skin)) THEME.skin = 'amp'; THEME.accent = null; }
 const isDark = () => THEME.mode === 'dark' || (THEME.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
 function onColor(hex) { // 강조색 위 글자: 밝은 색이면 검정, 어두우면 흰색
   const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
@@ -3150,7 +3146,7 @@ function applyTheme() {
   m.content = getComputedStyle(document.body).backgroundColor;
   $$('#optMode button').forEach(b => b.classList.toggle('on', b.dataset.m === THEME.mode));
   const dk = isDark();
-  $('#skinList').innerHTML = Object.entries(SKINS).map(([k, v]) => `<button type="button" data-skin="${k}" class="${k === THEME.skin ? 'on' : ''}${FREE_SKINS.includes(k) ? '' : ' pro'}" aria-pressed="${k === THEME.skin}"><span class="sw" style="--sbg:${dk ? v[1] : v[4]};--scard:${dk ? v[2] : v[5]};--sacc:${k === 'mono' && !dk ? '#2A2A2A' : k === 'contrast' && !dk ? '#0038C8' : v[3]}"><i></i><b></b></span>${LANG === 'en' ? I18N.en.exact[v[0]] : v[0]}</button>`).join('');
+  $('#skinList').innerHTML = Object.entries(SKINS).map(([k, v]) => `<button type="button" data-skin="${k}" class="${k === THEME.skin ? 'on' : ''}" aria-pressed="${k === THEME.skin}"><span class="sw" style="--sbg:${dk ? v[1] : v[4]};--scard:${dk ? v[2] : v[5]};--sacc:${k === 'mono' && !dk ? '#2A2A2A' : k === 'contrast' && !dk ? '#0038C8' : v[3]}"><i></i><b></b></span>${LANG === 'en' ? I18N.en.exact[v[0]] : v[0]}</button>`).join('');
   $('#optAccent').value = THEME.accent || (getComputedStyle(r).getPropertyValue('--amber').trim().match(/^#[0-9a-f]{6}$/i) ? getComputedStyle(r).getPropertyValue('--amber').trim() : SKINS[THEME.skin][3]);
   $('#accentReset').hidden = !THEME.accent;
 }
@@ -3191,7 +3187,7 @@ Object.assign(I18N.en.exact, {
   '이 드럼 패턴은 Pro에서 쓸 수 있어요': 'This drum pattern is in Pro', '3연음 · 6연음은 Pro 기능이에요': 'Triplets and sextuplets are Pro', '내 손가락 패턴 만들기는 Pro 기능이에요': 'Custom finger patterns are Pro',
   '오버더빙은 Pro 기능이에요': 'Overdub is a Pro feature', '반주 같이 틀기는 Pro 기능이에요': 'Play-along backing is a Pro feature', '무료는 녹음 3개까지 저장할 수 있어요': 'Free saves up to 3 recordings',
   '무료는 연습 프로그램 1개까지예요': 'Free includes 1 program', '무료 셋리스트는 5곡까지예요': 'Free setlist holds 5 songs', '7일보다 오래된 기록은 Pro에서 볼 수 있어요': 'History older than 7 days is in Pro',
-  '최근 곡은 무료 3개, Pro 10개까지 남아요': 'Recent songs: 3 on Free, 10 on Pro', 'Pro에서 볼 수 있어요': 'available in Pro', '이 스킨은 Pro에서 쓸 수 있어요': 'This skin is in Pro', '강조색 직접 고르기는 Pro 기능이에요': 'Custom accent color is a Pro feature', '색 스킨 5종 · 강조색 직접 고르기': '5 color skins and custom accent color', '모든 기능을 써 보세요': 'Try everything',
+  '최근 곡은 무료 3개, Pro 10개까지 남아요': 'Recent songs: 3 on Free, 10 on Pro', 'Pro에서 볼 수 있어요': 'available in Pro', '모든 기능을 써 보세요': 'Try everything',
 });
 [[/^오늘 맛보기 (.+) 남았어요$/, m => `Trial: ${m[1]} left today`], [/^맛보기 (.+) 남음$/, m => `Trial ${m[1]} left`], [/^오늘 (.+) 썼어요$/, m => `Used ${m[1]} today`],
  [/^7일보다 오래된 기록 (\d+)개는$/, '$1 entries older than 7 days are']].forEach(x => I18N.en.re.unshift(x));
@@ -3199,7 +3195,7 @@ Object.assign(I18N.en.exact, {
 const PW_WHY = { speed: '스피드 자동 증가는 Pro 기능이에요', ab: '구간 반복(A-B)은 Pro 기능이에요', trialEnd: '오늘 맛보기 10분을 다 썼어요', key: '반주 키 변경은 Pro 기능이에요',
   bpm: '템포 자동 계산은 Pro 기능이에요', drum: '이 드럼 패턴은 Pro에서 쓸 수 있어요', div: '3연음 · 6연음은 Pro 기능이에요', pat: '내 손가락 패턴 만들기는 Pro 기능이에요',
   dub: '오버더빙은 Pro 기능이에요', bk: '반주 같이 틀기는 Pro 기능이에요', recs: '무료는 녹음 3개까지 저장할 수 있어요', progs: '무료는 연습 프로그램 1개까지예요',
-  set: '무료 셋리스트는 5곡까지예요', log: '7일보다 오래된 기록은 Pro에서 볼 수 있어요', hist: '최근 곡은 무료 3개, Pro 10개까지 남아요', skin: '이 스킨은 Pro에서 쓸 수 있어요', accent: '강조색 직접 고르기는 Pro 기능이에요', up: '모든 기능을 써 보세요' };
+  set: '무료 셋리스트는 5곡까지예요', log: '7일보다 오래된 기록은 Pro에서 볼 수 있어요', hist: '최근 곡은 무료 3개, Pro 10개까지 남아요', up: '모든 기능을 써 보세요' };
 function paywall(why) { $('#payWhy').textContent = PW_WHY[why] || ''; if (dlg.open) dlg.close(); $('#payDlg').showModal(); }
 $('#payClose').onclick = () => $('#payDlg').close();
 $('#payBuy').onclick = () => { setPlan('pro'); $('#payDlg').close(); devToast('테스트 구매 완료 · Pro가 열렸어요'); };
@@ -3224,13 +3220,11 @@ function lockOf(t) {
   if (t.closest('#pgNew') && PROGS.length >= PLAN.LIM.progs) return 'progs';
   if (t.closest('#pgList [data-run], #pgList [data-edit], #todayList [data-run]') && pgIndex(t) >= PLAN.LIM.progs) return 'progs';
   if (t.closest('#setAdd') && SET.length >= PLAN.LIM.set) return 'set';
-  if (t.closest('#skinList .pro')) return 'skin';
-  if (t.closest('#optAccent')) return 'accent';
   return null;
 }
 ['pointerdown', 'click'].forEach(ev => document.addEventListener(ev, e => {
   const t = e.target.closest ? e.target : e.target.parentElement; if (!t) return;
-  if (ev === 'pointerdown') { if (!PLAN.pro() && t.closest('#patIn, #optAccent')) e.preventDefault(); return; } // 키보드가 올라오지 않게
+  if (ev === 'pointerdown') { if (!PLAN.pro() && t.closest('#patIn')) e.preventDefault(); return; } // 키보드가 올라오지 않게
   const why = lockOf(t); if (why) { e.preventDefault(); e.stopPropagation(); paywall(why); }
 }, true));
 let helloDay = '';
@@ -3264,7 +3258,6 @@ function setPlan(p) {
     if (C.div === 3 || C.div === 6) $('#chDiv [data-d="2"]').click();
     if (LP.bk !== 'none' && LP.state === 'empty') { LP.bk = 'none'; store.set('lpBk', 'none'); }
     if (J.orig && $('#jamGuess').textContent === '(예측)') { J.orig = 0; $('#jamGuess').textContent = ''; }
-    if (!FREE_SKINS.includes(THEME.skin) || THEME.accent) { if (!FREE_SKINS.includes(THEME.skin)) THEME.skin = 'amp'; THEME.accent = null; saveTheme(); }
   }
   applyPlan();
 }
