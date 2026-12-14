@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>기타연습앱 프로토타입</title>
-<meta name="claude:search" content="A phone-sized guitar practice app prototype with a metronome, speed trainer, chromatic exercise, backing track player, looper, tuner, chord finder and practice programs. Dark gray panels with an amber accent, like an amp control panel. A test switch flips between free and Pro plans, showing lock badges and a mock purchase screen. Hidden lessons include a circle of fifths wheel, a CAGED fretboard with quizzes, and play-along games that listen through the mic: find the note, CAGED arpeggios and neck runs, circle of fifths follow, I–IV–V roots and a key signature quiz.">
+<meta name="claude:search" content="A phone-sized guitar practice app prototype with a metronome, speed trainer, chromatic exercise, backing track player, looper, tuner, chord finder and practice programs. Dark gray panels with an amber accent, like an amp control panel, with selectable skins (some Pro), light or dark mode and a custom accent color. A test switch flips between free and Pro plans, showing lock badges and a mock purchase screen. Hidden lessons include a circle of fifths wheel, a CAGED fretboard with quizzes, and play-along games that listen through the mic: find the note, CAGED arpeggios and neck runs, circle of fifths follow, I–IV–V roots and a key signature quiz.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
 /* VOICE: 연습실의 조용한 계기판, 기타를 든 채 한 손으로 누르는 도구
@@ -12,7 +12,7 @@
    PICTURE: 화면 중앙의 큰 BPM 숫자, 박 램프, 튜너 바늘
    COLOUR and TYPE: 짙은 회색 바탕, 앰프 주황 하나, 성공 초록 / Noto Sans KR
    LAYOUT: 폰 폭 한 기둥, 하단 탭 4개, PC에서도 같은 기둥 + 단축키 */
-:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#121417);--card:light-dark(#FFFFFF,#1C2026);--line:light-dark(#DADCE0,#2C323A);--ink:light-dark(#15171A,#EDEFF2);--mute:light-dark(#5B626C,#A3AAB4);--amber:#F5A524;--amberInk:light-dark(#8A5300,#F5A524);--soft:light-dark(#FFF1D6,#2A2213);--good:light-dark(#1E8A4C,#3BB273)}
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F2,#121417);--card:light-dark(#FFFFFF,#1C2026);--line:light-dark(#DADCE0,#2C323A);--ink:light-dark(#15171A,#EDEFF2);--mute:light-dark(#5B626C,#A3AAB4);--amber:#F5A524;--amberInk:light-dark(#8A5300,#F5A524);--soft:light-dark(#FFF1D6,#2A2213);--good:light-dark(#1E8A4C,#3BB273);--onAmber:#121417}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip}
@@ -24,23 +24,23 @@ header{display:flex;align-items:center;justify-content:space-between;padding:14p
 h1{margin:0;font-size:22px;font-weight:700}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);background:transparent;font-size:14px}
-.chip.on{background:var(--amber);border-color:var(--amber);color:#121417;font-weight:700}
+.chip.on{background:var(--amber);border-color:var(--amber);color:var(--onAmber);font-weight:700}
 .icon{width:44px;height:44px;border:0;background:transparent;color:var(--mute);border-radius:22px;display:grid;place-items:center}
 main{flex:1;padding:8px 16px 16px;display:flex;flex-direction:column;gap:14px}
 .view{display:none;flex-direction:column;gap:14px}.view.on{display:flex}
 .lamps{display:flex;gap:12px;justify-content:center;margin-top:6px}
 .lamp{width:22px;height:22px;border-radius:50%;background:var(--line);transition:background .05s}
-.lamp.hit{background:var(--amber);box-shadow:0 0 14px var(--amber)}.lamp.hit.acc{background:#FFD27A}
+.lamp.hit{background:var(--amber);box-shadow:0 0 14px var(--amber)}.lamp.hit.acc{background:color-mix(in oklab,var(--amber) 55%,#fff)}
 .bpm{font-size:clamp(84px,24vw,112px);font-weight:700;line-height:1;text-align:center;letter-spacing:-2px;font-variant-numeric:tabular-nums}
 .sub{color:var(--mute);text-align:center;font-size:14px}
 .row{display:grid;gap:10px}.c2{grid-template-columns:repeat(2,minmax(0,1fr))}.c3{grid-template-columns:repeat(3,minmax(0,1fr))}.c4{grid-template-columns:repeat(4,minmax(0,1fr))}.c6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .btn{min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:17px;font-weight:500}
 .btn.ghost{background:transparent}
-.btn.amber{background:var(--amber);border-color:var(--amber);color:#121417;font-weight:700}
+.btn.amber{background:var(--amber);border-color:var(--amber);color:var(--onAmber);font-weight:700}
 .btn.outline{background:transparent;border-color:var(--amber);color:var(--amberInk);font-weight:700}
 .pick{min-height:62px;border-radius:14px;border:1px solid var(--line);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}
 .pick small{font-size:12px;color:var(--mute)}.pick b{font-size:16px}
-.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--amber);color:#121417;display:grid;place-items:center;flex:none}
+.play{width:96px;height:96px;border-radius:50%;border:0;background:var(--amber);color:var(--onAmber);display:grid;place-items:center;flex:none}
 .bar{display:flex;gap:14px;align-items:center}.bar .btn{flex:1;min-height:70px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
 .seg{display:flex;padding:4px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
@@ -51,14 +51,14 @@ main{flex:1;padding:8px 16px 16px;display:flex;flex-direction:column;gap:14px}
 .stepper{display:flex;align-items:center;justify-content:space-between;gap:6px}
 .stepper span{font-size:12px;color:var(--mute)}.stepper b{font-size:20px;font-variant-numeric:tabular-nums}
 .stepper button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:18px}
-.huge{min-height:128px;border-radius:20px;border:0;background:var(--amber);color:#121417;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.huge{min-height:128px;border-radius:20px;border:0;background:var(--amber);color:var(--onAmber);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .huge b{font-size:40px}.huge span{font-size:14px}
 .tab{font:15px/1.45 ui-monospace,Consolas,monospace;white-space:pre;overflow-x:auto;padding:12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
-.tab mark{background:var(--amber);color:#121417;border-radius:3px}
+.tab mark{background:var(--amber);color:var(--onAmber);border-radius:3px}
 .gauge{display:block;width:100%;max-width:340px;margin:0 auto;height:auto}
 .note{font-size:96px;font-weight:700;line-height:1;text-align:center}.note sup{font-size:28px;color:var(--mute)}
 .str{min-height:52px;border-radius:26px;border:1px solid var(--line);background:transparent;font-size:18px}
-.str.on{background:var(--amber);border-color:var(--amber);color:#121417;font-weight:700}
+.str.on{background:var(--amber);border-color:var(--amber);color:var(--onAmber);font-weight:700}
 .warn{font-size:13px;color:var(--mute);background:var(--soft);border-radius:12px;padding:10px 12px}
 .menu{display:flex;flex-direction:column;gap:10px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .menu .top{display:flex;justify-content:space-between;align-items:center}.menu h2{margin:0;font-size:22px}
@@ -67,7 +67,7 @@ main{flex:1;padding:8px 16px 16px;display:flex;flex-direction:column;gap:14px}
 .steps{display:flex;flex-direction:column;gap:4px}
 .st{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px}
 .st.now{background:var(--soft)}.st .n{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:14px;flex:none}
-.st.now .n{background:var(--amber);border-color:var(--amber);color:#121417;font-weight:700}.st.done .n{background:var(--good);border-color:var(--good);color:#fff}
+.st.now .n{background:var(--amber);border-color:var(--amber);color:var(--onAmber);font-weight:700}.st.done .n{background:var(--good);border-color:var(--good);color:#fff}
 .st div{flex:1;display:flex;flex-direction:column}.st small{color:var(--mute);font-size:12px}
 .timer{display:flex;align-items:center;gap:18px}
 .log{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.log:last-child{border:0}
@@ -76,7 +76,7 @@ nav button{height:66px;border:0;background:transparent;color:var(--mute);display
 nav button.on{color:var(--amberInk);font-weight:700}
 .mini{margin:0 12px 8px;min-height:52px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:none;align-items:center;gap:12px;padding:0 8px 0 16px}
 .mini.show{display:flex}.mini span{flex:1;font-size:15px;font-weight:500}
-.mini button{width:40px;height:40px;border-radius:50%;border:0;background:var(--amber);color:#121417;display:grid;place-items:center}
+.mini button{width:40px;height:40px;border-radius:50%;border:0;background:var(--amber);color:var(--onAmber);display:grid;place-items:center}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);width:min(440px,92vw);padding:0}
 dialog::backdrop{background:#0008}
 .set{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 16px;border-bottom:1px solid var(--line)}
@@ -111,10 +111,10 @@ dialog.sheet{margin:auto auto 0;width:min(520px,100vw);max-width:100vw;max-heigh
 .tl-played{position:absolute;left:0;top:0;bottom:0;background:var(--amber);opacity:.55;width:0}
 .tl-loop{position:absolute;top:0;bottom:0;background:var(--amber)}
 .tl-head{position:absolute;top:18px;width:4px;height:24px;margin-left:-2px;border-radius:2px;background:var(--ink);pointer-events:none}
-.tl-mk{position:absolute;top:0;width:32px;height:28px;margin-left:-16px;border-radius:8px 8px 8px 8px;border:0;background:var(--amber);color:#121417;font-weight:700;font-size:14px;touch-action:none;cursor:ew-resize;padding:0}
+.tl-mk{position:absolute;top:0;width:32px;height:28px;margin-left:-16px;border-radius:8px 8px 8px 8px;border:0;background:var(--amber);color:var(--onAmber);font-weight:700;font-size:14px;touch-action:none;cursor:ew-resize;padding:0}
 .tl-mk::after{content:"";position:absolute;left:50%;top:26px;width:2px;height:20px;margin-left:-1px;background:var(--amber)}
 .tl:focus-visible{outline:3px solid var(--amber);outline-offset:4px;border-radius:8px}
-.abrow{display:flex;align-items:center;gap:8px}.abrow .btn{min-height:44px;padding:0 12px;font-size:15px}.abrow .btn.amber{color:#121417}
+.abrow{display:flex;align-items:center;gap:8px}.abrow .btn{min-height:44px;padding:0 12px;font-size:15px}.abrow .btn.amber{color:var(--onAmber)}
 /* 튜너: 스크롤 없이 한 화면에. 남는 높이만큼 게이지가 늘고 줄어요 */
 body.fit .app{height:100vh;height:100svh;min-height:0}
 body.fit main{min-height:0;overflow:hidden;padding-bottom:10px}
@@ -349,20 +349,20 @@ nav button[hidden],[hidden]{display:none!important}
 .fbn{text-align:center;font-size:12px;color:var(--mute)}
 .fbtop{height:34px;border:0;background:transparent;color:var(--mute);font-size:15px}
 .fbnum{display:grid;place-items:center;font-size:11px;color:var(--mute)}.fbnum.mk{color:var(--ink);font-weight:700}
-.fbc{height:34px;border:0;border-bottom:2px solid var(--line);background:linear-gradient(90deg,transparent calc(50% - 1px),var(--mute) calc(50% - 1px),var(--mute) calc(50% + 1px),transparent calc(50% + 1px));position:relative;font-size:11px;font-weight:700;color:#121417;padding:0}
+.fbc{height:34px;border:0;border-bottom:2px solid var(--line);background:linear-gradient(90deg,transparent calc(50% - 1px),var(--mute) calc(50% - 1px),var(--mute) calc(50% + 1px),transparent calc(50% + 1px));position:relative;font-size:11px;font-weight:700;color:var(--onAmber);padding:0}
 .fbtop{border-bottom:5px solid var(--ink)!important}
 #chordRev{display:flex}
 .fbc.on::before{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:var(--amber);z-index:0}
 .fbc.on{z-index:1}.fbc span{position:relative}
 .devtoast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:18px;font-size:14px;z-index:50}
 /* ---------- 무료 / Pro ---------- */
-body.free .pro::after{content:"PRO";display:inline-block;margin-left:5px;padding:0 5px;height:15px;line-height:15px;border-radius:5px;background:var(--amber);color:#121417;font-size:9px;font-weight:800;letter-spacing:.5px;vertical-align:2px}
+body.free .pro::after{content:"PRO";display:inline-block;margin-left:5px;padding:0 5px;height:15px;line-height:15px;border-radius:5px;background:var(--amber);color:var(--onAmber);font-size:9px;font-weight:800;letter-spacing:.5px;vertical-align:2px}
 body.free .pro.trial::after{content:"맛보기";letter-spacing:0}
 html[lang=en] body.free .pro.trial::after{content:"TRY"}
 body.free .prodim{opacity:.55}
 body.free .drumgrid .pro{position:relative;padding-right:22px}
 body.free .drumgrid .pro::after{position:absolute;top:50%;right:4px;margin:-7px 0 0;height:14px;line-height:14px;padding:0 3px;font-size:8px}
-#optPlan button{white-space:nowrap;padding:0 14px}
+#optPlan button{white-space:nowrap;padding:0 14px}#optMode button{white-space:nowrap;padding:0 10px}
 .prolink{border:0;background:none;padding:0;color:var(--amberInk);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
 .trialpill{display:none;font-size:12px;color:var(--amberInk);font-weight:700;white-space:nowrap}
 body.free .trialpill{display:inline}
@@ -370,7 +370,7 @@ body.free .trialpill{display:inline}
 .uprow div{flex:1;display:flex;flex-direction:column}.uprow small{color:var(--mute);font-size:12px}.uprow b{font-size:16px}
 .uprow.pro{border-color:var(--line);background:transparent;cursor:default}
 .pwhero{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:4px 0 2px}
-.pwhero .pwbadge{height:30px;padding:0 14px;border-radius:15px;background:var(--amber);color:#121417;font-weight:800;display:inline-flex;align-items:center;letter-spacing:1px}
+.pwhero .pwbadge{height:30px;padding:0 14px;border-radius:15px;background:var(--amber);color:var(--onAmber);font-weight:800;display:inline-flex;align-items:center;letter-spacing:1px}
 .pwwhy{font-size:14px;color:var(--amberInk);font-weight:700;min-height:1.2em}
 .pwlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:14px}
 .pwlist li{display:flex;gap:10px;align-items:flex-start}.pwlist li::before{content:"✓";color:var(--good);font-weight:800;flex:none}
@@ -426,6 +426,27 @@ body.free .trialpill{display:inline}
 @keyframes pgPulse{50%{transform:scale(1.18)}}
 @media (prefers-reduced-motion:reduce){.pgnext{animation:none}#pgWheelG,.pgwt{transition:none!important}}
 #lnMode button[hidden]{display:none}
+
+/* ---------- 스킨: 바탕·카드·글자·강조색 묶음. 화면 모드(라이트/다크)는 각 스킨 안의 light-dark()가 고름 ---------- */
+:root[data-skin]:not([data-skin=amp]){--amberInk:light-dark(color-mix(in oklab,var(--amber) 58%,#000),var(--amber));--soft:color-mix(in srgb,var(--amber) 16%,transparent)}
+:root[data-skin=blue]{--bg:light-dark(#F2F5F9,#0E131A);--card:light-dark(#FFFFFF,#17202B);--line:light-dark(#D5DCE6,#26313F);--ink:light-dark(#121821,#E8EEF5);--mute:light-dark(#566273,#9EAABA);--amber:#4C9AFF;--onAmber:#0A1220}
+:root[data-skin=sunburst]{--bg:light-dark(#F6EFE4,#19130F);--card:light-dark(#FFFBF4,#241B15);--line:light-dark(#E2D5C2,#3A2D23);--ink:light-dark(#2A1E14,#F3E9DC);--mute:light-dark(#76604B,#B9A893);--amber:#E0702A;--onAmber:#1A0F07}
+:root[data-skin=mint]{--bg:light-dark(#F0F6F5,#0E1615);--card:light-dark(#FFFFFF,#162120);--line:light-dark(#D3E2DF,#253633);--ink:light-dark(#10201D,#E6F2EF);--mute:light-dark(#506A65,#9DB5B0);--amber:#3CCFB4;--onAmber:#06201B}
+:root[data-skin=purple]{--bg:light-dark(#F5F3FA,#110E19);--card:light-dark(#FFFFFF,#1B1626);--line:light-dark(#DDD6EC,#2E2640);--ink:light-dark(#1A1426,#EEE9F7);--mute:light-dark(#625A75,#ABA2BF);--amber:#A970FF;--onAmber:#12071F}
+:root[data-skin=rose]{--bg:light-dark(#FAF3F4,#170F11);--card:light-dark(#FFFFFF,#22171A);--line:light-dark(#EAD6DA,#3A272C);--ink:light-dark(#24161A,#F6EAEC);--mute:light-dark(#735A60,#BCA3A9);--amber:#F06A8A;--onAmber:#20070D}
+:root[data-skin=mono]{--bg:light-dark(#F5F5F5,#101010);--card:light-dark(#FFFFFF,#1A1A1A);--line:light-dark(#DADADA,#2E2E2E);--ink:light-dark(#141414,#EFEFEF);--mute:light-dark(#5E5E5E,#A6A6A6);--amber:light-dark(#2A2A2A,#E8E8E8);--onAmber:light-dark(#FFFFFF,#111111);--amberInk:light-dark(#111,#F2F2F2)}
+:root[data-skin=contrast]{--bg:light-dark(#FFFFFF,#000000);--card:light-dark(#FFFFFF,#000000);--line:light-dark(#767676,#8F8F8F);--ink:light-dark(#000000,#FFFFFF);--mute:light-dark(#222222,#E6E6E6);--amber:light-dark(#0038C8,#FFD400);--onAmber:light-dark(#FFFFFF,#000000);--amberInk:light-dark(#0038C8,#FFD400);--good:light-dark(#006B2E,#4BE38A)}
+/* 직접 고른 강조색: 스킨 위에 덮어써요 (JS가 --amber, --onAmber를 넣음) */
+:root.custom-accent{--amberInk:light-dark(color-mix(in oklab,var(--amber) 58%,#000),var(--amber));--soft:color-mix(in srgb,var(--amber) 16%,transparent)}
+.skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:4px 0 2px}
+.skins button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:transparent;font-size:12px;color:var(--mute)}
+body.free .skins button.pro{position:relative}body.free .skins button.pro::after{position:absolute;top:3px;right:3px;margin:0}
+.skins button.on{border-color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber);color:var(--ink);font-weight:700}
+.skins .sw{width:44px;height:30px;border-radius:8px;border:1px solid rgba(128,128,128,.35);position:relative;overflow:hidden;background:var(--sbg)}
+.skins .sw i{position:absolute;left:6px;right:6px;top:6px;height:9px;border-radius:3px;background:var(--scard)}
+.skins .sw b{position:absolute;right:6px;bottom:5px;width:14px;height:6px;border-radius:3px;background:var(--sacc)}
+.accrow{display:flex;align-items:center;gap:10px}
+.accrow input[type=color]{width:44px;height:36px;padding:0;border:1px solid var(--line);border-radius:10px;background:transparent}
 </style>
 </head>
 <body>
@@ -766,6 +787,9 @@ body.free .trialpill{display:inline}
 <dialog id="settings" aria-label="설정">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px"><h1>설정</h1><button class="icon" id="closeSettings" aria-label="닫기">✕</button></div>
   <button class="uprow" id="upRow" type="button"><div><b id="upTitle">Pro로 업그레이드</b><small id="upSub">모든 기능 열기 · 평생 이용권</small></div><span class="setlink" id="upGo">보기 ›</span></button>
+  <div class="set"><div>화면 모드<small>시스템을 고르면 폰 설정을 따라가요</small></div><div class="seg" id="optMode" style="flex:none"><button data-m="system">시스템</button><button data-m="light">라이트</button><button data-m="dark">다크</button></div></div>
+  <div class="set" style="flex-direction:column;align-items:stretch;gap:4px"><div>스킨<small>바탕과 강조색 묶음</small></div><div class="skins" id="skinList"></div></div>
+  <div class="set"><div>강조색 직접 고르기<span class="pro"></span><small>스킨 색 대신 내가 고른 색으로</small></div><div class="accrow"><input type="color" id="optAccent" aria-label="강조색"><button class="btn ghost" id="accentReset" style="min-height:36px;padding:0 10px;font-size:13px">스킨 색으로</button></div></div>
   <label class="set"><div>화면 켜짐 유지<small>재생 중 화면이 꺼지지 않게 (브라우저가 허용할 때)</small></div><input type="checkbox" id="optWake" checked></label>
   <label class="set"><div>언어<small>Language</small></div><select id="optLang"><option value="ko">한국어</option><option value="en">English</option></select></label>
   <label class="set"><div>음 이름 표기</div><select id="optNote"><option value="abc">C D E</option><option value="solfa">도 레 미</option></select></label>
@@ -774,7 +798,7 @@ body.free .trialpill{display:inline}
   <div class="set" style="display:block"><div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><label class="vol"><span>전체</span><input type="range" data-bus="master" min="0" max="100" value="100" aria-label="전체 볼륨"><b>100</b></label><label class="vol"><span>리듬(메트로놈·드럼)</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label><label class="vol"><span>기타 음</span><input type="range" data-bus="note" min="0" max="100" value="80" aria-label="기타 음 볼륨"><b>80</b></label><label class="vol"><span>반주 음원</span><input type="range" data-bus="backing" min="0" max="100" value="90" aria-label="반주 음원 볼륨"><b>90</b></label><label class="vol"><span>기준음</span><input type="range" data-bus="ref" min="0" max="100" value="70" aria-label="기준음 볼륨"><b>70</b></label></div></div>
   <label class="set"><div>메트로놈 소리</div><select id="optSound"><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option></select></label>
   <label class="set" style="border:0"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
-  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.3.0</span></div>
+  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.3.2</span></div>
   <div id="devBox" hidden>
     <div class="set"><div><b>개발자 메뉴</b><small>버전을 7번 누르면 열리고 닫혀요</small></div></div>
     <label class="set"><div>배우기 탭 보이기<small>준비 중인 레슨 화면(화성학, 기타 학습)</small></div><input type="checkbox" id="optLearn"></label>
@@ -795,6 +819,7 @@ body.free .trialpill{display:inline}
       <li>크로매틱 3연음 · 6연음 · 내 손가락 패턴</li>
       <li>루퍼 오버더빙 · 반주 같이 틀기 · 녹음 저장 무제한</li>
       <li>연습 프로그램 · 셋리스트 무제한, 연습 기록 전체</li>
+      <li>색 스킨 5종 · 강조색 직접 고르기</li>
     </ul>
     <div class="card pwcmp"><span></span><b>무료</b><b>Pro</b>
       <span>드럼 패턴</span><span>3</span><span>11</span>
@@ -2198,7 +2223,7 @@ function chordSvg(v, root, q, dm) {
     const lab = dm === 'iv' ? ((Q.lab && Q.lab[iv]) || IVLAB[iv]) : pcName(pc, isR ? CH.spell : null);
     if (fr === 0) { s += `<circle cx="${x}" cy="${y0 - 15}" r="8" fill="none" stroke="${isR ? 'var(--amber)' : 'var(--mute)'}" stroke-width="1.6"/><text x="${x}" y="${y0 - 12}" text-anchor="middle" font-size="${lab.length > 2 ? 6.5 : 8}" font-weight="700" fill="${isR ? 'var(--amberInk)' : 'var(--ink)'}">${lab}</text>`; continue; }
     const y = y0 + (fr - start + 0.5) * dy;
-    s += `<circle cx="${x}" cy="${y}" r="8.5" fill="${isR ? 'var(--amber)' : 'var(--ink)'}"/><text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="${lab.length > 2 ? 7.5 : 9.5}" font-weight="700" fill="${isR ? '#121417' : 'var(--bg)'}">${lab}</text>`;
+    s += `<circle cx="${x}" cy="${y}" r="8.5" fill="${isR ? 'var(--amber)' : 'var(--ink)'}"/><text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="${lab.length > 2 ? 7.5 : 9.5}" font-weight="700" fill="${isR ? 'var(--onAmber)' : 'var(--bg)'}">${lab}</text>`;
   }
   return s + '</svg>';
 }
@@ -2415,11 +2440,11 @@ function cofSvg() {
     const lbl = (x, y, fs, fw, fill, name) => { const pr = name.split('/'); return pr.length === 1
       ? `<text x="${x.toFixed(1)}" y="${(y + fs * 0.35).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fill}" pointer-events="none">${name}</text>`
       : `<text x="${x.toFixed(1)}" y="${(y - fs * 0.25).toFixed(1)}" text-anchor="middle" font-size="${fs}" font-weight="${fw}" fill="${fill}" pointer-events="none">${pr[0]}<tspan x="${x.toFixed(1)}" dy="${fs * 1.05}">${pr[1]}</tspan></text>`; };
-    s += lbl(xo, yo + dy, i === 6 ? 13 : fsO, 700, selO ? '#121417' : 'currentColor', nameO);
-    s += lbl(xi, yi + dy, i === 6 ? 10.5 : fsI, 600, selI ? '#121417' : 'var(--mute)', nameI);
+    s += lbl(xo, yo + dy, i === 6 ? 13 : fsO, 700, selO ? 'var(--onAmber)' : 'currentColor', nameO);
+    s += lbl(xi, yi + dy, i === 6 ? 10.5 : fsI, 600, selI ? 'var(--onAmber)' : 'var(--mute)', nameI);
     if (f >= 0) {
-      s += `<text x="${xo.toFixed(1)}" y="${(yo + 15).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${selO ? '#121417' : 'var(--amberInk)'}" pointer-events="none">${romO[f]}</text>`;
-      s += `<text x="${xi.toFixed(1)}" y="${(yi + 13).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${selI ? '#121417' : 'var(--amberInk)'}" pointer-events="none">${romI[f]}</text>`;
+      s += `<text x="${xo.toFixed(1)}" y="${(yo + 15).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${selO ? 'var(--onAmber)' : 'var(--amberInk)'}" pointer-events="none">${romO[f]}</text>`;
+      s += `<text x="${xi.toFixed(1)}" y="${(yi + 13).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="700" fill="${selI ? 'var(--onAmber)' : 'var(--amberInk)'}" pointer-events="none">${romI[f]}</text>`;
     }
     const n = K.n, xs = 160 * Math.cos(a), ys = 160 * Math.sin(a);
     s += `<text x="${xs.toFixed(1)}" y="${(ys + 4).toFixed(1)}" text-anchor="middle" font-size="11" fill="var(--mute)" pointer-events="none">${sigShort(n)}</text>`;
@@ -2543,7 +2568,7 @@ function fbSvg(o) { // o: tones, bands, win, labels, dm, only
     s += `<g data-m="${TUNE[st] + fr}" opacity="${op}">`;
     if (t.chord) s += `<circle cx="${x}" cy="${y}" r="10.5" fill="${t.root ? 'var(--amber)' : 'var(--ink)'}"/>`;
     else s += `<circle cx="${x}" cy="${y}" r="8.5" fill="var(--card)" stroke="var(--mute)" stroke-width="1.6"/>`;
-    if (lab) s += `<text x="${x}" y="${y + (t.chord ? 3.8 : 3.2)}" text-anchor="middle" font-size="${t.chord ? (lab.length > 2 ? 8 : 10) : 8}" font-weight="700" fill="${t.chord ? (t.root ? '#121417' : 'var(--bg)') : 'var(--ink)'}" pointer-events="none">${lab}</text>`;
+    if (lab) s += `<text x="${x}" y="${y + (t.chord ? 3.8 : 3.2)}" text-anchor="middle" font-size="${t.chord ? (lab.length > 2 ? 8 : 10) : 8}" font-weight="700" fill="${t.chord ? (t.root ? 'var(--onAmber)' : 'var(--bg)') : 'var(--ink)'}" pointer-events="none">${lab}</text>`;
     s += '</g>';
   }
   return s + '</svg>';
@@ -2899,7 +2924,7 @@ function pgBoard(o) {
   if (o.tap) for (let st = 0; st < 6; st++) for (let fr = 0; fr <= F; fr++)
     s += `<rect data-tm="${TUNE[st] + fr}" x="${fr === 0 ? FBX.x0 - 30 : FBX.x0 + (fr - 1) * FBX.dx}" y="${yS(st) - FBX.dy / 2}" width="${fr === 0 ? 28 : FBX.dx}" height="${FBX.dy}" fill="transparent" style="cursor:pointer"/>`;
   (o.dots || []).forEach(d => { const x = fbDotX(d.fr), y = yS(d.st), lab = d.lab || '';
-    if (d.state === 'lit') s += `<circle cx="${x}" cy="${y}" r="10.5" fill="${d.root ? 'var(--amber)' : 'var(--good)'}" pointer-events="none"/><text x="${x}" y="${y + 3.8}" text-anchor="middle" font-size="${lab.length > 2 ? 8 : 10}" font-weight="700" fill="${d.root ? '#121417' : '#fff'}" pointer-events="none">${lab}</text>`;
+    if (d.state === 'lit') s += `<circle cx="${x}" cy="${y}" r="10.5" fill="${d.root ? 'var(--amber)' : 'var(--good)'}" pointer-events="none"/><text x="${x}" y="${y + 3.8}" text-anchor="middle" font-size="${lab.length > 2 ? 8 : 10}" font-weight="700" fill="${d.root ? 'var(--onAmber)' : '#fff'}" pointer-events="none">${lab}</text>`;
     else if (d.state === 'next') s += `<circle class="pgnext" cx="${x}" cy="${y}" r="11" fill="var(--soft)" stroke="var(--amber)" stroke-width="3" pointer-events="none"/><text x="${x}" y="${y + 3.8}" text-anchor="middle" font-size="${lab.length > 2 ? 8 : 10}" font-weight="800" fill="var(--amberInk)" pointer-events="none">${lab}</text>`;
     else s += `<circle cx="${x}" cy="${y}" r="9" fill="var(--card)" stroke="var(--mute)" stroke-width="1.5" opacity=".8" pointer-events="none"/><text x="${x}" y="${y + 3.4}" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--mute)" pointer-events="none">${lab}</text>`; });
   return s + '</svg>';
@@ -3023,7 +3048,7 @@ function pgWheel(p, dir) { // 지금 키가 맨 위에 오도록 원판을 돌�
   for (let i = 0; i < 12; i++) { const c = -90 + i * 30, a = c * Math.PI / 180, K = CIRCLE[i], cur = i === p, nx = i === ((p + (dir === 'cw' ? 1 : 11)) % 12);
     const name = i === 6 ? (dir === 'ccw' ? nm(K.alt.k) : nm(K.k)) : nm(K.k), x = 118 * Math.cos(a), y = 118 * Math.sin(a);
     s += `<path d="${arcPath(88, 146, c)}" fill="${cur ? 'var(--amber)' : nx ? 'var(--soft)' : 'var(--card)'}" stroke="var(--line)" stroke-width="1.5"/>`;
-    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><text class="pgwt" data-rot="${-rot}" style="transform:rotate(${-pgRot}deg);transition:transform .45s ease" text-anchor="middle" y="7" font-size="${name.length > 2 ? 15 : 20}" font-weight="800" fill="${cur ? '#121417' : 'currentColor'}">${name}</text></g>`; }
+    s += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><text class="pgwt" data-rot="${-rot}" style="transform:rotate(${-pgRot}deg);transition:transform .45s ease" text-anchor="middle" y="7" font-size="${name.length > 2 ? 15 : 20}" font-weight="800" fill="${cur ? 'var(--onAmber)' : 'currentColor'}">${name}</text></g>`; }
   return s + `</g><text x="0" y="-6" text-anchor="middle" font-size="12" fill="var(--mute)">${dir === 'cw' ? '5도씩 →' : '← 4도씩'}</text><text x="0" y="16" text-anchor="middle" font-size="12" fill="var(--mute)">${sigShort(CIRCLE[p].n)}</text></svg>`;
 }
 function renderPlay(games) {
@@ -3095,6 +3120,49 @@ $('#optLang').value = LANG; $('#optNote').value = NOTE_STYLE;
 $('#optLang').onchange = e => { LANG = e.target.value; store.set('lang', LANG); renderStrings(); renderChordAll(); applyLang(); };
 $('#optNote').onchange = e => { NOTE_STYLE = e.target.value; store.set('noteStyle', NOTE_STYLE); stopRef(); renderStrings(); renderChordAll(); showNote(null, 0, '줄을 튕기거나 기준음을 들어 보세요'); };
 
+
+/* ---------- 스킨 / 화면 모드 ---------- */
+// 스킨마다 [이름, 다크 미리보기 바탕, 카드, 강조색, 라이트 바탕, 라이트 카드]
+const SKINS = { amp: ['앰프 주황', '#121417', '#1C2026', '#F5A524', '#F4F4F2', '#FFFFFF'], blue: ['미드나잇 블루', '#0E131A', '#17202B', '#4C9AFF', '#F2F5F9', '#FFFFFF'],
+  sunburst: ['선버스트', '#19130F', '#241B15', '#E0702A', '#F6EFE4', '#FFFBF4'], mint: ['민트', '#0E1615', '#162120', '#3CCFB4', '#F0F6F5', '#FFFFFF'],
+  purple: ['퍼플 네온', '#110E19', '#1B1626', '#A970FF', '#F5F3FA', '#FFFFFF'], rose: ['로즈', '#170F11', '#22171A', '#F06A8A', '#FAF3F4', '#FFFFFF'],
+  mono: ['모노', '#101010', '#1A1A1A', '#E8E8E8', '#F5F5F5', '#FFFFFF'], contrast: ['고대비', '#000000', '#000000', '#FFD400', '#FFFFFF', '#FFFFFF'] };
+Object.assign(I18N.en.exact, { '화면 모드': 'Appearance', '시스템을 고르면 폰 설정을 따라가요': 'System follows your phone setting', '시스템': 'System', '라이트': 'Light', '다크': 'Dark',
+  '스킨': 'Skin', '바탕과 강조색 묶음': 'Background and accent set', '강조색 직접 고르기': 'Custom accent color', '스킨 색 대신 내가 고른 색으로': 'Use your own color instead of the skin\'s', '스킨 색으로': 'Skin color',
+  '앰프 주황': 'Amp orange', '미드나잇 블루': 'Midnight blue', '선버스트': 'Sunburst', '민트': 'Mint', '퍼플 네온': 'Purple neon', '로즈': 'Rose', '모노': 'Mono', '고대비': 'High contrast' });
+const FREE_SKINS = ['amp', 'mono', 'contrast']; // 나머지 색 스킨과 강조색 직접 고르기는 Pro (user 12-14)
+const THEME = { mode: store.get('mode', 'system'), skin: store.get('skin', 'amp'), accent: store.get('accent', null) };
+if (!SKINS[THEME.skin]) THEME.skin = 'amp';
+if (!PLAN.pro()) { if (!FREE_SKINS.includes(THEME.skin)) THEME.skin = 'amp'; THEME.accent = null; }
+const isDark = () => THEME.mode === 'dark' || (THEME.mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+function onColor(hex) { // 강조색 위 글자: 밝은 색이면 검정, 어두우면 흰색
+  const n = parseInt(hex.slice(1), 16), c = [n >> 16, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]> .179 ? '#121417' : '#FFFFFF';
+}
+function applyTheme() {
+  const r = document.documentElement;
+  if (THEME.mode === 'system') delete r.dataset.theme; else r.dataset.theme = THEME.mode;
+  r.dataset.skin = THEME.skin;
+  r.classList.toggle('custom-accent', !!THEME.accent);
+  if (THEME.accent) { r.style.setProperty('--amber', THEME.accent); r.style.setProperty('--onAmber', onColor(THEME.accent)); }
+  else { r.style.removeProperty('--amber'); r.style.removeProperty('--onAmber'); }
+  let m = document.querySelector('meta[name=theme-color]'); if (!m) { m = document.createElement('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+  m.content = getComputedStyle(document.body).backgroundColor;
+  $$('#optMode button').forEach(b => b.classList.toggle('on', b.dataset.m === THEME.mode));
+  const dk = isDark();
+  $('#skinList').innerHTML = Object.entries(SKINS).map(([k, v]) => `<button type="button" data-skin="${k}" class="${k === THEME.skin ? 'on' : ''}${FREE_SKINS.includes(k) ? '' : ' pro'}" aria-pressed="${k === THEME.skin}"><span class="sw" style="--sbg:${dk ? v[1] : v[4]};--scard:${dk ? v[2] : v[5]};--sacc:${k === 'mono' && !dk ? '#2A2A2A' : k === 'contrast' && !dk ? '#0038C8' : v[3]}"><i></i><b></b></span>${LANG === 'en' ? I18N.en.exact[v[0]] : v[0]}</button>`).join('');
+  $('#optAccent').value = THEME.accent || (getComputedStyle(r).getPropertyValue('--amber').trim().match(/^#[0-9a-f]{6}$/i) ? getComputedStyle(r).getPropertyValue('--amber').trim() : SKINS[THEME.skin][3]);
+  $('#accentReset').hidden = !THEME.accent;
+}
+function saveTheme() { store.set('mode', THEME.mode); store.set('skin', THEME.skin); store.set('accent', THEME.accent); applyTheme(); }
+$('#optMode').onclick = e => { const b = e.target.closest('button'); if (b) { THEME.mode = b.dataset.m; saveTheme(); } };
+$('#skinList').onclick = e => { const b = e.target.closest('button'); if (b) { THEME.skin = b.dataset.skin; THEME.accent = null; saveTheme(); } };
+$('#optAccent').oninput = e => { THEME.accent = e.target.value; saveTheme(); };
+$('#accentReset').onclick = () => { THEME.accent = null; saveTheme(); };
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (THEME.mode === 'system') applyTheme(); });
+$('#optLang').addEventListener('change', applyTheme);
+applyTheme();
+
 /* ---------- 단축키 ---------- */
 document.addEventListener('keydown', e => {
   if (e.target.closest('select,input') || dlg.open || $('#pgEdit').open || $('#chSheet').open) return;
@@ -3123,7 +3191,7 @@ Object.assign(I18N.en.exact, {
   '이 드럼 패턴은 Pro에서 쓸 수 있어요': 'This drum pattern is in Pro', '3연음 · 6연음은 Pro 기능이에요': 'Triplets and sextuplets are Pro', '내 손가락 패턴 만들기는 Pro 기능이에요': 'Custom finger patterns are Pro',
   '오버더빙은 Pro 기능이에요': 'Overdub is a Pro feature', '반주 같이 틀기는 Pro 기능이에요': 'Play-along backing is a Pro feature', '무료는 녹음 3개까지 저장할 수 있어요': 'Free saves up to 3 recordings',
   '무료는 연습 프로그램 1개까지예요': 'Free includes 1 program', '무료 셋리스트는 5곡까지예요': 'Free setlist holds 5 songs', '7일보다 오래된 기록은 Pro에서 볼 수 있어요': 'History older than 7 days is in Pro',
-  '최근 곡은 무료 3개, Pro 10개까지 남아요': 'Recent songs: 3 on Free, 10 on Pro', 'Pro에서 볼 수 있어요': 'available in Pro', '모든 기능을 써 보세요': 'Try everything',
+  '최근 곡은 무료 3개, Pro 10개까지 남아요': 'Recent songs: 3 on Free, 10 on Pro', 'Pro에서 볼 수 있어요': 'available in Pro', '이 스킨은 Pro에서 쓸 수 있어요': 'This skin is in Pro', '강조색 직접 고르기는 Pro 기능이에요': 'Custom accent color is a Pro feature', '색 스킨 5종 · 강조색 직접 고르기': '5 color skins and custom accent color', '모든 기능을 써 보세요': 'Try everything',
 });
 [[/^오늘 맛보기 (.+) 남았어요$/, m => `Trial: ${m[1]} left today`], [/^맛보기 (.+) 남음$/, m => `Trial ${m[1]} left`], [/^오늘 (.+) 썼어요$/, m => `Used ${m[1]} today`],
  [/^7일보다 오래된 기록 (\d+)개는$/, '$1 entries older than 7 days are']].forEach(x => I18N.en.re.unshift(x));
@@ -3131,7 +3199,7 @@ Object.assign(I18N.en.exact, {
 const PW_WHY = { speed: '스피드 자동 증가는 Pro 기능이에요', ab: '구간 반복(A-B)은 Pro 기능이에요', trialEnd: '오늘 맛보기 10분을 다 썼어요', key: '반주 키 변경은 Pro 기능이에요',
   bpm: '템포 자동 계산은 Pro 기능이에요', drum: '이 드럼 패턴은 Pro에서 쓸 수 있어요', div: '3연음 · 6연음은 Pro 기능이에요', pat: '내 손가락 패턴 만들기는 Pro 기능이에요',
   dub: '오버더빙은 Pro 기능이에요', bk: '반주 같이 틀기는 Pro 기능이에요', recs: '무료는 녹음 3개까지 저장할 수 있어요', progs: '무료는 연습 프로그램 1개까지예요',
-  set: '무료 셋리스트는 5곡까지예요', log: '7일보다 오래된 기록은 Pro에서 볼 수 있어요', hist: '최근 곡은 무료 3개, Pro 10개까지 남아요', up: '모든 기능을 써 보세요' };
+  set: '무료 셋리스트는 5곡까지예요', log: '7일보다 오래된 기록은 Pro에서 볼 수 있어요', hist: '최근 곡은 무료 3개, Pro 10개까지 남아요', skin: '이 스킨은 Pro에서 쓸 수 있어요', accent: '강조색 직접 고르기는 Pro 기능이에요', up: '모든 기능을 써 보세요' };
 function paywall(why) { $('#payWhy').textContent = PW_WHY[why] || ''; if (dlg.open) dlg.close(); $('#payDlg').showModal(); }
 $('#payClose').onclick = () => $('#payDlg').close();
 $('#payBuy').onclick = () => { setPlan('pro'); $('#payDlg').close(); devToast('테스트 구매 완료 · Pro가 열렸어요'); };
@@ -3156,11 +3224,13 @@ function lockOf(t) {
   if (t.closest('#pgNew') && PROGS.length >= PLAN.LIM.progs) return 'progs';
   if (t.closest('#pgList [data-run], #pgList [data-edit], #todayList [data-run]') && pgIndex(t) >= PLAN.LIM.progs) return 'progs';
   if (t.closest('#setAdd') && SET.length >= PLAN.LIM.set) return 'set';
+  if (t.closest('#skinList .pro')) return 'skin';
+  if (t.closest('#optAccent')) return 'accent';
   return null;
 }
 ['pointerdown', 'click'].forEach(ev => document.addEventListener(ev, e => {
   const t = e.target.closest ? e.target : e.target.parentElement; if (!t) return;
-  if (ev === 'pointerdown') { if (!PLAN.pro() && t.closest('#patIn')) e.preventDefault(); return; } // 키보드가 올라오지 않게
+  if (ev === 'pointerdown') { if (!PLAN.pro() && t.closest('#patIn, #optAccent')) e.preventDefault(); return; } // 키보드가 올라오지 않게
   const why = lockOf(t); if (why) { e.preventDefault(); e.stopPropagation(); paywall(why); }
 }, true));
 let helloDay = '';
@@ -3194,6 +3264,7 @@ function setPlan(p) {
     if (C.div === 3 || C.div === 6) $('#chDiv [data-d="2"]').click();
     if (LP.bk !== 'none' && LP.state === 'empty') { LP.bk = 'none'; store.set('lpBk', 'none'); }
     if (J.orig && $('#jamGuess').textContent === '(예측)') { J.orig = 0; $('#jamGuess').textContent = ''; }
+    if (!FREE_SKINS.includes(THEME.skin) || THEME.accent) { if (!FREE_SKINS.includes(THEME.skin)) THEME.skin = 'amp'; THEME.accent = null; saveTheme(); }
   }
   applyPlan();
 }
