@@ -473,6 +473,13 @@ body.free .trialpill{display:inline}
 #scScale .chip.rec{border-style:dashed;border-color:var(--amber)}
 #scScale .chip.on.rec{border-style:solid}
 body.free .scprogs .pro{position:relative}body.free .scprogs .pro::after{position:absolute;top:6px;right:6px;margin:0}
+.scpat{display:flex;flex-direction:column;gap:10px}
+.scpathead{display:flex;justify-content:space-between;align-items:center;gap:8px}.scpathead b{font-size:15px}
+.scstrip{display:flex;gap:6px;overflow:hidden;min-height:34px;align-items:center}.scstrip:empty{display:none}
+.scstrip span{flex:none;min-width:42px;height:32px;padding:0 6px;display:grid;place-items:center;border-radius:9px;border:1px solid var(--line);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--mute)}
+.scstrip span.on{background:var(--amber);border-color:var(--amber);color:var(--onAmber)}
+.scstrip span small{font-size:10px;font-weight:500;margin-right:1px}
+body.free #scPat .pro{position:relative}
 .scring{animation:scBlink .6s ease-in-out infinite alternate}
 @keyframes scBlink{from{opacity:1}to{opacity:.35}}
 /* 폰을 가로로 눕히면 스케일 지판을 화면 가득 */
@@ -674,6 +681,12 @@ body.free .scprogs .pro{position:relative}body.free .scprogs .pro::after{positio
     <button class="scfab" id="scFab" aria-label="재생"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="scFabIcon" d="M8 5v14l11-7z"/></svg></button>
     <div class="sclegend" id="scLegend"></div>
     <div class="seg" id="scShow"><button data-sh="scale">스케일만</button><button data-sh="both">스케일 + 코드 음</button><button data-sh="chord">코드 음만</button></div>
+    <div class="card scpat">
+      <div class="scpathead"><b>패턴 따라하기</b><label class="scauto"><input type="checkbox" id="scGuide"><span>기타 소리</span></label></div>
+      <div class="qgrid" id="scPat"></div>
+      <div class="scstrip" id="scStrip"></div>
+      <p class="sub" id="scPatTip" style="text-align:left;margin:0;font-size:12px"></p>
+    </div>
     <div id="scPosBox" style="display:flex;flex-direction:column;gap:8px">
       <div class="shapes" id="scPos"></div>
       <label class="scauto" id="scAutoBox"><input type="checkbox" id="scAuto"><span>반주가 한 바퀴 돌 때마다 다음 포지션으로</span></label>
@@ -883,7 +896,7 @@ body.free .scprogs .pro{position:relative}body.free .scprogs .pro::after{positio
   <div class="set" style="display:block"><div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><label class="vol"><span>전체</span><input type="range" data-bus="master" min="0" max="100" value="100" aria-label="전체 볼륨"><b>100</b></label><label class="vol"><span>리듬(메트로놈·드럼)</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label><label class="vol"><span>기타 음</span><input type="range" data-bus="note" min="0" max="100" value="80" aria-label="기타 음 볼륨"><b>80</b></label><label class="vol"><span>반주 음원</span><input type="range" data-bus="backing" min="0" max="100" value="90" aria-label="반주 음원 볼륨"><b>90</b></label><label class="vol"><span>기준음</span><input type="range" data-bus="ref" min="0" max="100" value="70" aria-label="기준음 볼륨"><b>70</b></label></div></div>
   <label class="set"><div>메트로놈 소리</div><select id="optSound"><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option></select></label>
   <label class="set" style="border:0"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
-  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.1</span></div>
+  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.2</span></div>
   <div id="devBox" hidden>
     <div class="set"><div><b>개발자 메뉴</b><small>버전을 7번 누르면 열리고 닫혀요</small></div></div>
     <label class="set"><div>배우기 탭 보이기<small>준비 중인 레슨 화면(화성학, 기타 학습)</small></div><input type="checkbox" id="optLearn"></label>
@@ -3278,7 +3291,7 @@ const SC_LVL_TIP = {
   3: '코드가 바뀌는 첫 박에 새 코드의 음에 착지하세요. 지판 표시를 "스케일 + 코드 음"이나 "코드 음만"으로 두면 착지할 음이 보여요.',
 };
 const scP0 = SC_PROGS.find(p => p.id === store.get('scProg', 'pop')) || SC_PROGS[0];
-const SC = { prog: scP0.id, key: store.get('scKey', scP0.key), scale: store.get('scScale', scP0.scale), lvl: store.get('scLvl', 1), bpm: store.get('scBpm', 90), dm: store.get('scDm', 'note'), show: store.get('scShow', 'scale'), auto: store.get('scAuto', true), pos: store.get('scPos', 0),
+const SC = { prog: scP0.id, key: store.get('scKey', scP0.key), scale: store.get('scScale', scP0.scale), lvl: store.get('scLvl', 1), bpm: store.get('scBpm', 90), dm: store.get('scDm', 'note'), show: store.get('scShow', 'scale'), pat: store.get('scPat', 'off'), guide: store.get('scGuide', true), pi: 0, nq: [], last: null, auto: store.get('scAuto', true), pos: store.get('scPos', 0),
   on: false, timer: null, next: 0, step: 0, q: [], bar: -1, beat: -1, t0: 0, shown: '' };
 const scProg = () => SC_PROGS.find(p => p.id === SC.prog) || SC_PROGS[0];
 const scQ = q => q === '' ? '' : q;
@@ -3290,7 +3303,7 @@ function scPositions() { // 이 스케일의 CAGED 포지션 5개 (낮은 프렛
 }
 function scWindow() { // [a, b] 또는 null(전체 지판)
   if (SC.lvl === 1) { const r6 = (SC.key - 4 + 12) % 12, lo = SC_SCALES[SC.scale].minor ? r6 : Math.max(0, r6 - 1); return [lo, Math.min(FBX.F, r6 + 3)]; }
-  if (SC.pos < 0) return null;
+  if (SC.pos < 0) { if (SC.pat === 'off') return null; const P = scPositions(); return [P[0].a, P[0].b]; }
   const P = scPositions(), x = P[SC.pos % P.length]; return [x.a, x.b];
 }
 
@@ -3326,6 +3339,52 @@ function scBassPat(groove, ch, nx) {
 }
 const SC_COMP = { rock8: [[0, 1.4], [1.5, 0.4], [2, 1.4], [3.5, 0.4]], rock16: [[0, 1.4], [1.5, 0.4], [2, 1.4], [3.5, 0.4]], half: [[0, 3.8]], shuffle: [[0, 1.7], [2, 1.7]], blues: [[0, 1.7], [2, 1.7]],
   swing: [[0, 0.6], [1.5, 0.5]], funk: [[0, 0.2], [1.5, 0.2], [2.75, 0.2], [3.5, 0.2]] };
+
+/* 패턴 따라하기: 지금 포지션 안의 스케일 음을 낮은 음부터 줄 세워 번호로 패턴을 만들어요.
+   d = 한 박에 몇 음 (2 = 8분, 3 = 3연음). arp = 그 마디 코드 음만 오르내리기 */
+const SC_PATS = {
+  updown: { n: '오르내리기', d: 2, tip: '포지션 맨 아래 음부터 맨 위까지 올라갔다 내려와요. 손가락 하나에 한 프렛씩.' },
+  seq3: { n: '3음씩', d: 3, tip: '1-2-3, 2-3-4…처럼 세 음씩 묶어 한 칸씩 올라가요. 솔로에서 가장 많이 쓰는 시퀀스예요.' },
+  seq4: { n: '4음씩', d: 2, pro: true, tip: '1-2-3-4, 2-3-4-5…처럼 네 음씩 묶어 올라갔다 내려와요.' },
+  thirds: { n: '한 음 건너뛰기', d: 2, pro: true, tip: '1-3, 2-4, 3-5…처럼 한 음씩 건너뛰어요. 멜로디처럼 들리는 연습이에요.' },
+  arp: { n: '코드 아르페지오', d: 2, pro: true, tip: '마디마다 지금 코드의 음만 골라 오르내려요. 코드가 바뀌면 칠 음도 바뀌어요.' },
+};
+const scSeq = (kind, L) => {
+  const r = [];
+  if (kind === 'updown') { for (let i = 0; i < L; i++) r.push(i); for (let i = L - 2; i > 0; i--) r.push(i); }
+  else if (kind === 'seq3') { for (let i = 0; i <= L - 3; i++) r.push(i, i + 1, i + 2); for (let i = L - 1; i >= 2; i--) r.push(i, i - 1, i - 2); }
+  else if (kind === 'seq4') { for (let i = 0; i <= L - 4; i++) r.push(i, i + 1, i + 2, i + 3); for (let i = L - 1; i >= 3; i--) r.push(i, i - 1, i - 2, i - 3); }
+  else if (kind === 'thirds') { for (let i = 0; i <= L - 3; i++) r.push(i, i + 2); for (let i = L - 1; i >= 2; i--) r.push(i, i - 2); }
+  else { for (let i = 0; i < L; i++) r.push(i); for (let i = L - 2; i > 0; i--) r.push(i); }
+  return r.length ? r : [0];
+};
+function scBox(pcs) { // 포지션 안에서 pcs에 드는 음 [{st, fr, m}] 낮은 음부터 (같은 높이는 낮은 줄 하나만)
+  const w = scWindow(), res = [], seen = new Set();
+  for (let st = 0; st < 6; st++) for (let fr = w[0]; fr <= w[1]; fr++) { const m = TUNE[st] + fr; if (pcs.has(m % 12) && !seen.has(m)) { seen.add(m); res.push({ st, fr, m }); } }
+  return res.sort((x, y) => x.m - y.m);
+}
+function scPatNotes(ch) { // 이번 마디에 쓸 음 줄과 순서
+  const arp = SC.pat === 'arp', pcs = new Set(arp ? ch.tones : SC_SCALES[SC.scale].iv.map(i => (SC.key + i) % 12)), box = scBox(pcs);
+  return { box, seq: scSeq(arp ? 'arp' : SC.pat, box.length) };
+}
+function scPatBeat(barT, bar, b, beatLen, sw, ch) {
+  const PD = SC_PATS[SC.pat], d = PD.d, { box, seq } = scPatNotes(ch); if (!box.length) return;
+  const a = audio();
+  for (let k = 0; k < d; k++) {
+    const pos = sw && d === 2 && k === 1 ? b + 2 / 3 : b + k / d, tt = barT + pos * beatLen;
+    const idx = SC.pat === 'arp' ? (b * d + k) % seq.length : SC.pi++ % seq.length, nt = box[seq[idx]];
+    if (SC.guide) pluck(nt.m, Math.max(0, tt - a.currentTime - 0.03), Math.min(0.9, beatLen / d * 1.6), 0.2);
+    SC.nq.push({ t: tt, nt, idx, seq, box });
+  }
+}
+const SC_CIRC = ['⑥', '⑤', '④', '③', '②', '①'];
+function scShowNote(ev) {
+  SC.last = ev;
+  const hit = document.getElementById('scHit'); if (hit && ev) { hit.setAttribute('cx', fbDotX(ev.nt.fr)); hit.setAttribute('cy', FBX.y0 + (5 - ev.nt.st) * FBX.dy); hit.setAttribute('opacity', 1); }
+  const el = $('#scStrip'); if (!ev) { el.innerHTML = ''; return; }
+  const up = []; for (let i = 0; i < 9; i++) up.push(ev.box[ev.seq[(ev.idx + i) % ev.seq.length]]);
+  el.innerHTML = up.map((n, i) => `<span class="${i ? '' : 'on'}"><small>${SC_CIRC[n.st]}</small>${n.fr}</span>`).join('');
+}
 function scSchedule() {
   if (M.playing) { scStop(); return; } // 메트로놈을 켜면 스케일 반주는 멈춰요
   const a = audio(), P = scProg(), beatLen = 60 / SC.bpm, sw = PAT[P.groove].g === 3, len = P.bars.length;
@@ -3338,6 +3397,7 @@ function scSchedule() {
       const ch = scChord(bar % len), nx = scChord(bar % len + 1), bp = scBassPat(P.groove, ch, nx), base = 36 + ch.pc;
       bp.forEach(([p, iv], i) => { if ((p | 0) !== b) return; const end = i + 1 < bp.length ? bp[i + 1][0] : 4; scBassNote(at(barT, p), base + iv, Math.max(0.08, (at(barT, end) - at(barT, p)) * 0.88)); });
       (SC_COMP[P.groove] || SC_COMP.rock8).forEach(([p, d]) => { if ((p | 0) === b) scChordHit(at(barT, p), ch, d * beatLen, p === 0 ? 1 : 0.75); });
+      if (SC.pat !== 'off') scPatBeat(barT, bar, b, beatLen, sw, ch);
     }
     SC.q.push({ t, bar, beat: b });
     SC.next += beatLen; SC.step++;
@@ -3345,12 +3405,12 @@ function scSchedule() {
 }
 function scStart() {
   const a = audio(); if (M.playing) stop(); if (typeof J !== 'undefined' && J.el && !J.el.paused) J.el.pause();
-  SC.on = true; SC.step = 0; SC.q = []; SC.bar = -1; SC.beat = -1; SC.next = a.currentTime + 0.08; SC.t0 = Date.now();
+  SC.on = true; SC.step = 0; SC.q = []; SC.nq = []; SC.pi = 0; SC.last = null; SC.bar = -1; SC.beat = -1; SC.next = a.currentTime + 0.08; SC.t0 = Date.now();
   if (SC.lvl === 2 && SC.pos < 0) SC.pos = 0;
   scSchedule(); SC.timer = setInterval(scSchedule, 25); wake(true); scRender();
 }
 function scStop() {
-  if (!SC.on) return; SC.on = false; clearInterval(SC.timer); SC.q = []; SC.bar = -1; SC.beat = -1; wake(false);
+  if (!SC.on) return; SC.on = false; clearInterval(SC.timer); SC.q = []; SC.nq = []; SC.last = null; scShowNote(null); SC.bar = -1; SC.beat = -1; wake(false);
   const sec = (Date.now() - SC.t0) / 1000 | 0;
   if (sec >= 20) addLog('스케일 연습', `${scProg().n} · ${pcName(SC.key)} ${SC_SCALES[SC.scale].n} · ${SC.bpm} BPM · ${mmssT(sec)}`);
   scRender();
@@ -3368,7 +3428,7 @@ function scOnBeat(bar, beat) {
   scRenderNow(newBar);
 }
 function scFrame() {
-  if (SC.on && ac) { const now = ac.currentTime; let ev = null; while (SC.q.length && SC.q[0].t <= now) ev = SC.q.shift(); if (ev) scOnBeat(ev.bar, ev.beat); }
+  if (SC.on && ac) { const now = ac.currentTime; let ev = null; while (SC.q.length && SC.q[0].t <= now) ev = SC.q.shift(); if (ev) scOnBeat(ev.bar, ev.beat); let ne = null; while (SC.nq.length && SC.nq[0].t <= now) ne = SC.nq.shift(); if (ne) scShowNote(ne); }
   requestAnimationFrame(scFrame);
 }
 requestAnimationFrame(scFrame);
@@ -3402,7 +3462,8 @@ function scRenderFb(ch, win) { // 표시: scale = 스케일만(키 근음 주황
   const pos = scPositions(), bands = SC.lvl === 1 ? [{ a: win[0], b: win[1], col: '#E8912D', s: '1', on: true }]
     : pos.map((x, i) => ({ ...x, on: SC.pos >= 0 && i === SC.pos % pos.length }));
   const wrap = $('#scFb');
-  wrap.innerHTML = fbSvg({ tones, bands, win, labels: true, dm: SC.dm, fade: SC.lvl === 3 && show === 'both' ? 0.5 : 0 });
+  wrap.innerHTML = fbSvg({ tones, bands, win, labels: true, dm: SC.dm, fade: SC.lvl === 3 && show === 'both' ? 0.5 : 0 }).replace('</svg>', '<circle id="scHit" r="13" cx="-50" cy="-50" fill="none" stroke="var(--good)" stroke-width="4" opacity="0" pointer-events="none"/></svg>');
+  if (SC.last) scShowNote(SC.last);
   if (win) { if (wrap.__w !== win.join()) { wrap.__w = win.join(); fbScroll(wrap, win[0], win[1]); } } else wrap.__w = '';
 }
 function scRender() {
@@ -3415,6 +3476,9 @@ function scRender() {
   $$('#scLvl button').forEach(b => b.classList.toggle('on', +b.dataset.l === SC.lvl));
   $$('#scDm button').forEach(b => b.classList.toggle('on', b.dataset.dm === SC.dm));
   $$('#scShow button').forEach(b => b.classList.toggle('on', b.dataset.sh === SC.show));
+  $('#scPat').innerHTML = `<button class="chip${SC.pat === 'off' ? ' on' : ''}" data-pt="off">끄기</button>` + Object.entries(SC_PATS).map(([k, x]) => `<button class="chip${k === SC.pat ? ' on' : ''}${x.pro ? ' pro' : ''}" data-pt="${k}">${x.n}</button>`).join('');
+  $('#scGuide').checked = SC.guide;
+  $('#scPatTip').textContent = SC.pat === 'off' ? '초보라면 패턴을 하나 골라 보세요. 반주에 맞춰 칠 음이 초록 테두리로 지판에 표시되고, 아래 줄에 다음 음(⑥5 = 6번 줄 5프렛)이 이어서 보여요.' : SC_PATS[SC.pat].tip + (SC.guide ? '' : ' · 기타 소리를 껐으니 표시만 보고 쳐 보세요.');
   $('#scLvlTip').textContent = SC_LVL_TIP[SC.lvl];
   const pos = scPositions();
   $('#scPosBox').hidden = SC.lvl === 1; $('#scAutoBox').hidden = SC.lvl !== 2; $('#scAuto').checked = SC.auto;
@@ -3436,9 +3500,12 @@ $('#scLvl').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) ret
   if (SC.lvl === 3 && !store.get('scLvl3Seen', false)) { SC.pos = -1; store.set('scLvl3Seen', true); } if (SC.lvl === 2 && SC.pos < 0) SC.pos = 0; store.set('scPos', SC.pos); scRender(); };
 $('#scPos').onclick = e => { const b = e.target.closest('[data-pi]'); if (!b) return; SC.pos = +b.dataset.pi; store.set('scPos', SC.pos); scRender(); };
 $('#scAuto').onchange = () => { SC.auto = $('#scAuto').checked; store.set('scAuto', SC.auto); };
+$('#scPat').onclick = e => { const b = e.target.closest('[data-pt]'); if (!b) return; SC.pat = b.dataset.pt; store.set('scPat', SC.pat); SC.pi = 0; scRender(); };
+$('#scGuide').onchange = () => { SC.guide = $('#scGuide').checked; store.set('scGuide', SC.guide); scRender(); };
 $('#scShow').onclick = e => { const b = e.target.closest('[data-sh]'); if (!b) return; SC.show = b.dataset.sh; store.set('scShow', SC.show); scRender(); };
 $('#scDm').onclick = e => { const b = e.target.closest('[data-dm]'); if (!b) return; SC.dm = b.dataset.dm; store.set('scDm', SC.dm); scRender(); };
 $('#scFb').onclick = e => { const g = e.target.closest('[data-m]'); if (g) pluck(+g.dataset.m); };
+if (!PLAN.pro()) { if (scProg().pro) { const p0 = SC_PROGS[0]; SC.prog = p0.id; SC.key = p0.key; SC.scale = p0.scale; } if (SC_PATS[SC.pat] && SC_PATS[SC.pat].pro) SC.pat = 'off'; }
 scRender();
 
 /* ---------- 단축키 ---------- */
@@ -3477,7 +3544,7 @@ Object.assign(I18N.en.exact, {
   '팝': 'Pop', '마이너 록': 'Minor rock', '12마디 블루스': '12-bar blues', '재즈 스윙': 'Jazz swing', '50년대 팝': "'50s pop", '안달루시아': 'Andalusian', '도리안 펑크': 'Dorian funk', '믹솔리디안 록': 'Mixolydian rock', '마이너 블루스': 'Minor blues',
   '마이너 펜타': 'Minor penta', '메이저 펜타': 'Major penta', '블루스': 'Blues', '메이저': 'Major', '내추럴 마이너': 'Natural minor', '도리안': 'Dorian', '믹솔리디안': 'Mixolydian',
   '마이너 펜타 ★': 'Minor penta ★', '메이저 펜타 ★': 'Major penta ★', '블루스 ★': 'Blues ★', '메이저 ★': 'Major ★', '내추럴 마이너 ★': 'Natural minor ★', '도리안 ★': 'Dorian ★', '믹솔리디안 ★': 'Mixolydian ★',
-  '스케일 연습': 'Scale practice', '스케일만': 'Scale only', '스케일 + 코드 음': 'Scale + chord tones', '코드 음만': 'Chord tones only', '키 근음': 'Key root', '코드 근음': 'Chord root', '한 포지션(4~5프렛) 안에서만 쳐요. 익숙해지면 지판 표시를 "스케일 + 코드 음"으로 바꿔 코드 음을 자주 짚어 보세요.': 'Stay in one position (4-5 frets). Once comfortable, switch the fretboard to "Scale + chord tones" and keep touching the chord tones.', '코드가 바뀌는 첫 박에 새 코드의 음에 착지하세요. 지판 표시를 "스케일 + 코드 음"이나 "코드 음만"으로 두면 착지할 음이 보여요.': 'On the first beat of each new chord, land on one of its tones. Set the fretboard to "Scale + chord tones" or "Chord tones only" to see the targets.', '이 코드 진행은 Pro에서 쓸 수 있어요': 'This progression is in Pro',
+  '스케일 연습': 'Scale practice', '패턴 따라하기': 'Follow a pattern', '기타 소리': 'Guitar sound', '끄기': 'Off', '오르내리기': 'Up and down', '3음씩': 'Groups of 3', '4음씩': 'Groups of 4', '한 음 건너뛰기': 'Skip a note', '코드 아르페지오': 'Chord arpeggio', '이 패턴은 Pro에서 쓸 수 있어요': 'This pattern is in Pro', '포지션 맨 아래 음부터 맨 위까지 올라갔다 내려와요. 손가락 하나에 한 프렛씩.': 'Climb from the lowest note of the position to the top and back. One finger per fret.', '1-2-3, 2-3-4…처럼 세 음씩 묶어 한 칸씩 올라가요. 솔로에서 가장 많이 쓰는 시퀀스예요.': 'Play 1-2-3, 2-3-4… moving up one note at a time. The most common sequence in solos.', '1-2-3-4, 2-3-4-5…처럼 네 음씩 묶어 올라갔다 내려와요.': 'Play 1-2-3-4, 2-3-4-5… up and back down.', '1-3, 2-4, 3-5…처럼 한 음씩 건너뛰어요. 멜로디처럼 들리는 연습이에요.': 'Play 1-3, 2-4, 3-5…, skipping a note each time. It sounds like a melody.', '마디마다 지금 코드의 음만 골라 오르내려요. 코드가 바뀌면 칠 음도 바뀌어요.': 'Each bar, play only the notes of the current chord, up and down. The notes change with the chord.', '초보라면 패턴을 하나 골라 보세요. 반주에 맞춰 칠 음이 초록 테두리로 지판에 표시되고, 아래 줄에 다음 음(⑥5 = 6번 줄 5프렛)이 이어서 보여요.': 'New to this? Pick a pattern. The note to play lights up with a green ring in time with the backing, and the row below shows what comes next (⑥5 = 6th string, 5th fret).', '기타 소리를 껐으니 표시만 보고 쳐 보세요.': 'Guitar sound is off, so follow the markers.', '스케일만': 'Scale only', '스케일 + 코드 음': 'Scale + chord tones', '코드 음만': 'Chord tones only', '키 근음': 'Key root', '코드 근음': 'Chord root', '한 포지션(4~5프렛) 안에서만 쳐요. 익숙해지면 지판 표시를 "스케일 + 코드 음"으로 바꿔 코드 음을 자주 짚어 보세요.': 'Stay in one position (4-5 frets). Once comfortable, switch the fretboard to "Scale + chord tones" and keep touching the chord tones.', '코드가 바뀌는 첫 박에 새 코드의 음에 착지하세요. 지판 표시를 "스케일 + 코드 음"이나 "코드 음만"으로 두면 착지할 음이 보여요.': 'On the first beat of each new chord, land on one of its tones. Set the fretboard to "Scale + chord tones" or "Chord tones only" to see the targets.', '이 코드 진행은 Pro에서 쓸 수 있어요': 'This progression is in Pro',
   '한 포지션(4~5프렛) 안에서만 쳐요. 주황 점(지금 코드 근음)과 검은 점(코드 음)을 자주 짚어 보세요.': 'Stay in one position (4-5 frets). Keep touching the orange dot (chord root) and the dark dots (chord tones).',
   '반주가 한 바퀴 돌 때마다 다음 CAGED 포지션으로 옮겨요. 포지션이 바뀌어도 쉬지 말고 이어서 치세요.': 'Each time the progression repeats, move to the next CAGED position. Keep playing through the shift.',
   '코드가 바뀌는 첫 박에 새 코드의 음(검은 점)에 착지하세요. 바뀌기 직전 깜박이는 테두리가 다음 착지 음이에요.': 'On the first beat of each new chord, land on one of its tones (dark dots). Blinking rings show the next targets just before the change.', 'Pro에서 볼 수 있어요': 'available in Pro', '모든 기능을 써 보세요': 'Try everything',
@@ -3488,7 +3555,7 @@ Object.assign(I18N.en.exact, {
 const PW_WHY = { speed: '스피드 자동 증가는 Pro 기능이에요', ab: '구간 반복(A-B)은 Pro 기능이에요', trialEnd: '오늘 맛보기 10분을 다 썼어요', key: '반주 키 변경은 Pro 기능이에요',
   bpm: '템포 자동 계산은 Pro 기능이에요', drum: '이 드럼 패턴은 Pro에서 쓸 수 있어요', div: '3연음 · 6연음은 Pro 기능이에요', pat: '내 손가락 패턴 만들기는 Pro 기능이에요',
   dub: '오버더빙은 Pro 기능이에요', bk: '반주 같이 틀기는 Pro 기능이에요', recs: '무료는 녹음 3개까지 저장할 수 있어요', progs: '무료는 연습 프로그램 1개까지예요',
-  set: '무료 셋리스트는 5곡까지예요', log: '7일보다 오래된 기록은 Pro에서 볼 수 있어요', hist: '최근 곡은 무료 3개, Pro 10개까지 남아요', scprog: '이 코드 진행은 Pro에서 쓸 수 있어요', up: '모든 기능을 써 보세요' };
+  set: '무료 셋리스트는 5곡까지예요', log: '7일보다 오래된 기록은 Pro에서 볼 수 있어요', hist: '최근 곡은 무료 3개, Pro 10개까지 남아요', scprog: '이 코드 진행은 Pro에서 쓸 수 있어요', scpat: '이 패턴은 Pro에서 쓸 수 있어요', up: '모든 기능을 써 보세요' };
 function paywall(why) { $('#payWhy').textContent = PW_WHY[why] || ''; if (dlg.open) dlg.close(); $('#payDlg').showModal(); }
 $('#payClose').onclick = () => $('#payDlg').close();
 $('#payBuy').onclick = () => { setPlan('pro'); $('#payDlg').close(); devToast('테스트 구매 완료 · Pro가 열렸어요'); };
@@ -3506,6 +3573,7 @@ function lockOf(t) {
   if (t.closest('[data-jk], #jamKey')) return 'key';
   if (t.closest('#jamRhy .pro')) return 'drum';
   if (t.closest('#scProg .pro')) return 'scprog';
+  if (t.closest('#scPat .pro')) return 'scpat';
   if (t.closest('#chDiv .pro')) return 'div';
   if (t.closest('#patIn')) return 'pat';
   if (t.closest('#lpDub')) return 'dub';
@@ -3553,6 +3621,7 @@ function setPlan(p) {
     if (LP.bk !== 'none' && LP.state === 'empty') { LP.bk = 'none'; store.set('lpBk', 'none'); }
     if (J.orig && $('#jamGuess').textContent === '(예측)') { J.orig = 0; $('#jamGuess').textContent = ''; }
     if (scProg().pro) $('#scProg [data-p]').click();
+    if (SC_PATS[SC.pat] && SC_PATS[SC.pat].pro) $('#scPat [data-pt]').click();
   }
   applyPlan();
 }
