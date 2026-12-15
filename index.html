@@ -463,7 +463,7 @@ body.free .trialpill{display:inline}
 @keyframes scPop{0%{transform:scale(1.25)}100%{transform:scale(1)}}
 .sclegend{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:12px;color:var(--mute)}
 .sclegend span{display:flex;align-items:center;gap:5px}.sclegend i{width:12px;height:12px;border-radius:50%;display:inline-block}
-.sclegend .lg1{background:var(--amber)}.sclegend .lg2{background:var(--ink)}.sclegend .lg3{border:1.6px solid var(--mute);background:var(--card)}.sclegend .lg4{border:2px dashed var(--amber)}
+.sclegend .lg1{background:var(--amber)}.sclegend .lg2{background:var(--ink)}.sclegend .lg3{border:1.6px solid var(--mute);background:var(--card)}
 .scauto{display:flex;align-items:center;gap:8px;font-size:14px}.scauto input{width:20px;height:20px;accent-color:var(--amber)}
 .sclvl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.25;padding:4px 2px}.sclvl small{font-size:11px}
 .scprogs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -475,6 +475,23 @@ body.free .trialpill{display:inline}
 body.free .scprogs .pro{position:relative}body.free .scprogs .pro::after{position:absolute;top:6px;right:6px;margin:0}
 .scring{animation:scBlink .6s ease-in-out infinite alternate}
 @keyframes scBlink{from{opacity:1}to{opacity:.35}}
+/* 폰을 가로로 눕히면 스케일 지판을 화면 가득 */
+@media (orientation:landscape) and (max-height:520px){
+  body.sc-on header,body.sc-on #practiceChips,body.sc-on nav,body.sc-on .mini{display:none!important}
+  body.sc-on .app{max-width:none;min-height:0}
+  body.sc-on main{padding:6px 10px}
+  body.sc-on #v-scale{gap:6px}
+  body.sc-on #v-scale>*:not(.scnow):not(#scFb):not(#scLand):not(.scfab){display:none!important}
+  body.sc-on .scnow{padding:6px 12px;align-items:center;margin-right:76px}
+  body.sc-on .scnowL{flex-direction:row;align-items:baseline;gap:12px}
+  body.sc-on .scnowL b{font-size:30px}body.sc-on .scnext{flex-direction:row;align-items:baseline;gap:8px}body.sc-on .scnext b{font-size:22px}
+  body.sc-on #scLand{min-height:0;position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:5;pointer-events:none;background:var(--card);border-radius:10px;padding:0 10px}
+  body.sc-on #scLand:empty{display:none}
+  body.sc-on #scFb{overflow:hidden}
+  body.sc-on #scFb svg{min-width:0;width:100%;max-height:calc(100svh - 76px)}
+  body.sc-on .scfab{display:grid}
+}
+.scfab{display:none;position:fixed;top:8px;right:12px;width:58px;height:58px;border-radius:50%;border:0;background:var(--amber);color:var(--onAmber);place-items:center;z-index:6}
 </style>
 </head>
 <body>
@@ -654,7 +671,9 @@ body.free .scprogs .pro{position:relative}body.free .scprogs .pro::after{positio
     <div class="scbars" id="scBars"></div>
     <p class="scland" id="scLand"></p>
     <div class="fbwrap" id="scFb"></div>
-    <div class="sclegend"><span><i class="lg1"></i>근음</span><span><i class="lg2"></i>지금 코드 음</span><span><i class="lg3"></i>스케일 음</span><span><i class="lg4"></i>다음 코드 음</span></div>
+    <button class="scfab" id="scFab" aria-label="재생"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="scFabIcon" d="M8 5v14l11-7z"/></svg></button>
+    <div class="sclegend" id="scLegend"></div>
+    <div class="seg" id="scShow"><button data-sh="scale">스케일만</button><button data-sh="both">스케일 + 코드 음</button><button data-sh="chord">코드 음만</button></div>
     <div id="scPosBox" style="display:flex;flex-direction:column;gap:8px">
       <div class="shapes" id="scPos"></div>
       <label class="scauto" id="scAutoBox"><input type="checkbox" id="scAuto"><span>반주가 한 바퀴 돌 때마다 다음 포지션으로</span></label>
@@ -864,7 +883,7 @@ body.free .scprogs .pro{position:relative}body.free .scprogs .pro::after{positio
   <div class="set" style="display:block"><div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><label class="vol"><span>전체</span><input type="range" data-bus="master" min="0" max="100" value="100" aria-label="전체 볼륨"><b>100</b></label><label class="vol"><span>리듬(메트로놈·드럼)</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label><label class="vol"><span>기타 음</span><input type="range" data-bus="note" min="0" max="100" value="80" aria-label="기타 음 볼륨"><b>80</b></label><label class="vol"><span>반주 음원</span><input type="range" data-bus="backing" min="0" max="100" value="90" aria-label="반주 음원 볼륨"><b>90</b></label><label class="vol"><span>기준음</span><input type="range" data-bus="ref" min="0" max="100" value="70" aria-label="기준음 볼륨"><b>70</b></label></div></div>
   <label class="set"><div>메트로놈 소리</div><select id="optSound"><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option></select></label>
   <label class="set" style="border:0"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
-  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.0</span></div>
+  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.1</span></div>
   <div id="devBox" hidden>
     <div class="set"><div><b>개발자 메뉴</b><small>버전을 7번 누르면 열리고 닫혀요</small></div></div>
     <label class="set"><div>배우기 탭 보이기<small>준비 중인 레슨 화면(화성학, 기타 학습)</small></div><input type="checkbox" id="optLearn"></label>
@@ -2054,6 +2073,7 @@ function updateTabs() {
   renderMini();
   if (tab !== 'tuner') stopRef();
   if (tab !== 'learn') try { lnLeave(); } catch {}
+  document.body.classList.toggle('sc-on', tab === 'practice' && sub === 'scale');
 }
 $$('nav button').forEach(b => b.onclick = () => { tab = b.dataset.tab; updateTabs(); });
 $$('#practiceChips button').forEach(c => c.onclick = () => showSub(c.dataset.sub));
@@ -3253,12 +3273,12 @@ const SC_SCALES = {
 };
 const SC_DEG = ['1', '♭2', '2', '♭3', '3', '4', '♭5', '5', '♭6', '6', '♭7', '7'];
 const SC_LVL_TIP = {
-  1: '한 포지션(4~5프렛) 안에서만 쳐요. 주황 점(지금 코드 근음)과 검은 점(코드 음)을 자주 짚어 보세요.',
+  1: '한 포지션(4~5프렛) 안에서만 쳐요. 익숙해지면 지판 표시를 "스케일 + 코드 음"으로 바꿔 코드 음을 자주 짚어 보세요.',
   2: '반주가 한 바퀴 돌 때마다 다음 CAGED 포지션으로 옮겨요. 포지션이 바뀌어도 쉬지 말고 이어서 치세요.',
-  3: '코드가 바뀌는 첫 박에 새 코드의 음(검은 점)에 착지하세요. 바뀌기 직전 깜박이는 테두리가 다음 착지 음이에요.',
+  3: '코드가 바뀌는 첫 박에 새 코드의 음에 착지하세요. 지판 표시를 "스케일 + 코드 음"이나 "코드 음만"으로 두면 착지할 음이 보여요.',
 };
 const scP0 = SC_PROGS.find(p => p.id === store.get('scProg', 'pop')) || SC_PROGS[0];
-const SC = { prog: scP0.id, key: store.get('scKey', scP0.key), scale: store.get('scScale', scP0.scale), lvl: store.get('scLvl', 1), bpm: store.get('scBpm', 90), dm: store.get('scDm', 'note'), auto: store.get('scAuto', true), pos: store.get('scPos', 0),
+const SC = { prog: scP0.id, key: store.get('scKey', scP0.key), scale: store.get('scScale', scP0.scale), lvl: store.get('scLvl', 1), bpm: store.get('scBpm', 90), dm: store.get('scDm', 'note'), show: store.get('scShow', 'scale'), auto: store.get('scAuto', true), pos: store.get('scPos', 0),
   on: false, timer: null, next: 0, step: 0, q: [], bar: -1, beat: -1, t0: 0, shown: '' };
 const scProg = () => SC_PROGS.find(p => p.id === SC.prog) || SC_PROGS[0];
 const scQ = q => q === '' ? '' : q;
@@ -3367,32 +3387,34 @@ function scRenderNow(flash) {
   const land = $('#scLand');
   let msg = '';
   if (SC.lvl === 3 && playing) msg = preview ? `곧 ${nx.name} → ${names(nx)} 중 하나에 착지` : SC.beat === 0 && ch.name !== scChord(ci - 1).name ? `착지! ${ch.name} (${names(ch)})` : '';
-  else if (preview) msg = `다음 ${nx.name}`;
   if (land.textContent !== msg) { land.textContent = msg; if (msg) { land.classList.remove('go'); void land.offsetWidth; land.classList.add('go'); } }
   // 지판은 코드·미리보기·포지션이 바뀔 때만 다시 그려요
-  const win = scWindow(), key = [ch.name, preview ? nx.name : '', win, SC.scale, SC.key, SC.dm, SC.lvl, NOTE_STYLE].join('|');
-  if (key !== SC.shown) { SC.shown = key; scRenderFb(ch, preview ? nx : null, win, flash); }
+  const win = scWindow(), key = [SC.show === 'scale' ? '' : ch.name, SC.show, win, SC.scale, SC.key, SC.dm, SC.lvl, NOTE_STYLE].join('|');
+  if (key !== SC.shown) { SC.shown = key; scRenderFb(ch, win); }
 }
-function scRenderFb(ch, nx, win) {
-  const S = SC_SCALES[SC.scale], tones = new Map();
-  S.iv.forEach(i => { const pc = (SC.key + i) % 12; tones.set(pc, { name: pcName(pc), deg: SC_DEG[i], chord: false, root: false }); });
-  QBY[ch.q].iv.forEach(i => { const pc = (ch.pc + i) % 12; tones.set(pc, { name: pcName(pc), deg: SC.lvl === 3 ? ((QBY[ch.q].lab && QBY[ch.q].lab[i]) || IVLAB[i]) : SC_DEG[(pc - SC.key + 12) % 12], chord: true, root: i === 0 }); });
-  if (nx) nx.tones.forEach(pc => { if (!tones.has(pc)) tones.set(pc, { name: pcName(pc), deg: '', ghost: true }); });
+function scRenderFb(ch, win) { // 표시: scale = 스케일만(키 근음 주황), both = 스케일 + 지금 코드 음, chord = 지금 코드 음만
+  const S = SC_SCALES[SC.scale], tones = new Map(), show = SC.show;
+  if (show !== 'chord') S.iv.forEach(i => { const pc = (SC.key + i) % 12; tones.set(pc, { name: pcName(pc), deg: SC_DEG[i], chord: show === 'scale' && i === 0, root: show === 'scale' && i === 0 }); });
+  if (show !== 'scale') QBY[ch.q].iv.forEach(i => { const pc = (ch.pc + i) % 12; tones.set(pc, { name: pcName(pc), deg: SC.lvl === 3 || show === 'chord' ? ((QBY[ch.q].lab && QBY[ch.q].lab[i]) || IVLAB[i]) : SC_DEG[(pc - SC.key + 12) % 12], chord: true, root: i === 0 }); });
+  $('#scLegend').innerHTML = show === 'scale' ? '<span><i class="lg1"></i>키 근음</span><span><i class="lg3"></i>스케일 음</span>'
+    : show === 'chord' ? '<span><i class="lg1"></i>코드 근음</span><span><i class="lg2"></i>지금 코드 음</span>'
+    : '<span><i class="lg1"></i>코드 근음</span><span><i class="lg2"></i>지금 코드 음</span><span><i class="lg3"></i>스케일 음</span>';
   const pos = scPositions(), bands = SC.lvl === 1 ? [{ a: win[0], b: win[1], col: '#E8912D', s: '1', on: true }]
     : pos.map((x, i) => ({ ...x, on: SC.pos >= 0 && i === SC.pos % pos.length }));
   const wrap = $('#scFb');
-  wrap.innerHTML = fbSvg({ tones, bands, win, labels: true, dm: SC.dm, ring: nx ? new Set(nx.tones) : null, fade: SC.lvl === 3 ? 0.5 : 0 });
+  wrap.innerHTML = fbSvg({ tones, bands, win, labels: true, dm: SC.dm, fade: SC.lvl === 3 && show === 'both' ? 0.5 : 0 });
   if (win) { if (wrap.__w !== win.join()) { wrap.__w = win.join(); fbScroll(wrap, win[0], win[1]); } } else wrap.__w = '';
 }
 function scRender() {
   const P = scProg();
-  $('#scIcon').setAttribute('d', SC.on ? 'M6 6h12v12H6z' : 'M8 5v14l11-7z'); $('#scPlay').setAttribute('aria-label', SC.on ? '정지' : '재생');
+  $('#scIcon').setAttribute('d', SC.on ? 'M6 6h12v12H6z' : 'M8 5v14l11-7z'); $('#scFabIcon').setAttribute('d', SC.on ? 'M6 6h12v12H6z' : 'M8 5v14l11-7z'); $('#scPlay').setAttribute('aria-label', SC.on ? '정지' : '재생');
   $('#scBpm').textContent = SC.bpm;
   $('#scProg').innerHTML = SC_PROGS.map(p => `<button data-p="${p.id}" class="${p.id === SC.prog ? 'on' : ''}${p.pro ? ' pro' : ''}"><b>${p.n}</b><small>${p.d}</small></button>`).join('');
   $('#scKey').innerHTML = SPELL.map((_, pc) => `<button class="chip${pc === SC.key ? ' on' : ''}" data-k="${pc}">${pcName(pc)}</button>`).join('');
   $('#scScale').innerHTML = Object.entries(SC_SCALES).map(([k, x]) => `<button class="chip${k === SC.scale ? ' on' : ''}${k === P.scale ? ' rec' : ''}" data-s="${k}">${x.n}${k === P.scale ? ' ★' : ''}</button>`).join('');
   $$('#scLvl button').forEach(b => b.classList.toggle('on', +b.dataset.l === SC.lvl));
   $$('#scDm button').forEach(b => b.classList.toggle('on', b.dataset.dm === SC.dm));
+  $$('#scShow button').forEach(b => b.classList.toggle('on', b.dataset.sh === SC.show));
   $('#scLvlTip').textContent = SC_LVL_TIP[SC.lvl];
   const pos = scPositions();
   $('#scPosBox').hidden = SC.lvl === 1; $('#scAutoBox').hidden = SC.lvl !== 2; $('#scAuto').checked = SC.auto;
@@ -3400,7 +3422,7 @@ function scRender() {
     + pos.map((x, i) => `<button data-pi="${i}" style="--sc:${x.col}" class="${SC.pos >= 0 && i === SC.pos % pos.length ? 'on' : ''}"><b>${x.s}</b><i></i><small>${x.a}~${x.b}</small></button>`).join('');
   SC.shown = ''; $('#scFb').__w = ''; scRenderNow();
 }
-$('#scPlay').onclick = scToggle;
+$('#scPlay').onclick = scToggle; $('#scFab').onclick = scToggle;
 $$('[data-scb]').forEach(b => { let t1, t2; const d = +b.dataset.scb, stopRep = () => { clearTimeout(t1); clearInterval(t2); };
   b.addEventListener('pointerdown', () => { scSetBpm(SC.bpm + d); t1 = setTimeout(() => { t2 = setInterval(() => scSetBpm(SC.bpm + d), 70); }, 400); });
   ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, stopRep)); });
@@ -3414,6 +3436,7 @@ $('#scLvl').onclick = e => { const b = e.target.closest('[data-l]'); if (!b) ret
   if (SC.lvl === 3 && !store.get('scLvl3Seen', false)) { SC.pos = -1; store.set('scLvl3Seen', true); } if (SC.lvl === 2 && SC.pos < 0) SC.pos = 0; store.set('scPos', SC.pos); scRender(); };
 $('#scPos').onclick = e => { const b = e.target.closest('[data-pi]'); if (!b) return; SC.pos = +b.dataset.pi; store.set('scPos', SC.pos); scRender(); };
 $('#scAuto').onchange = () => { SC.auto = $('#scAuto').checked; store.set('scAuto', SC.auto); };
+$('#scShow').onclick = e => { const b = e.target.closest('[data-sh]'); if (!b) return; SC.show = b.dataset.sh; store.set('scShow', SC.show); scRender(); };
 $('#scDm').onclick = e => { const b = e.target.closest('[data-dm]'); if (!b) return; SC.dm = b.dataset.dm; store.set('scDm', SC.dm); scRender(); };
 $('#scFb').onclick = e => { const g = e.target.closest('[data-m]'); if (g) pluck(+g.dataset.m); };
 scRender();
@@ -3454,7 +3477,7 @@ Object.assign(I18N.en.exact, {
   '팝': 'Pop', '마이너 록': 'Minor rock', '12마디 블루스': '12-bar blues', '재즈 스윙': 'Jazz swing', '50년대 팝': "'50s pop", '안달루시아': 'Andalusian', '도리안 펑크': 'Dorian funk', '믹솔리디안 록': 'Mixolydian rock', '마이너 블루스': 'Minor blues',
   '마이너 펜타': 'Minor penta', '메이저 펜타': 'Major penta', '블루스': 'Blues', '메이저': 'Major', '내추럴 마이너': 'Natural minor', '도리안': 'Dorian', '믹솔리디안': 'Mixolydian',
   '마이너 펜타 ★': 'Minor penta ★', '메이저 펜타 ★': 'Major penta ★', '블루스 ★': 'Blues ★', '메이저 ★': 'Major ★', '내추럴 마이너 ★': 'Natural minor ★', '도리안 ★': 'Dorian ★', '믹솔리디안 ★': 'Mixolydian ★',
-  '스케일 연습': 'Scale practice', '이 코드 진행은 Pro에서 쓸 수 있어요': 'This progression is in Pro',
+  '스케일 연습': 'Scale practice', '스케일만': 'Scale only', '스케일 + 코드 음': 'Scale + chord tones', '코드 음만': 'Chord tones only', '키 근음': 'Key root', '코드 근음': 'Chord root', '한 포지션(4~5프렛) 안에서만 쳐요. 익숙해지면 지판 표시를 "스케일 + 코드 음"으로 바꿔 코드 음을 자주 짚어 보세요.': 'Stay in one position (4-5 frets). Once comfortable, switch the fretboard to "Scale + chord tones" and keep touching the chord tones.', '코드가 바뀌는 첫 박에 새 코드의 음에 착지하세요. 지판 표시를 "스케일 + 코드 음"이나 "코드 음만"으로 두면 착지할 음이 보여요.': 'On the first beat of each new chord, land on one of its tones. Set the fretboard to "Scale + chord tones" or "Chord tones only" to see the targets.', '이 코드 진행은 Pro에서 쓸 수 있어요': 'This progression is in Pro',
   '한 포지션(4~5프렛) 안에서만 쳐요. 주황 점(지금 코드 근음)과 검은 점(코드 음)을 자주 짚어 보세요.': 'Stay in one position (4-5 frets). Keep touching the orange dot (chord root) and the dark dots (chord tones).',
   '반주가 한 바퀴 돌 때마다 다음 CAGED 포지션으로 옮겨요. 포지션이 바뀌어도 쉬지 말고 이어서 치세요.': 'Each time the progression repeats, move to the next CAGED position. Keep playing through the shift.',
   '코드가 바뀌는 첫 박에 새 코드의 음(검은 점)에 착지하세요. 바뀌기 직전 깜박이는 테두리가 다음 착지 음이에요.': 'On the first beat of each new chord, land on one of its tones (dark dots). Blinking rings show the next targets just before the change.', 'Pro에서 볼 수 있어요': 'available in Pro', '모든 기능을 써 보세요': 'Try everything',
