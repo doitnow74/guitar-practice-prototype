@@ -82,7 +82,7 @@ dialog::backdrop{background:#0008}
 .set{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 16px;border-bottom:1px solid var(--line)}
 .set div{flex:1}.set small{display:block;color:var(--mute);font-size:12px}
 .set select{height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:0 8px}
-.set input[type=checkbox]{width:24px;height:24px;accent-color:var(--amber)}
+.set input[type=checkbox]{width:28px;height:28px;accent-color:var(--amber);flex:none}
 .keys{font-size:12px;color:var(--mute);text-align:center}
 .vol{display:grid;grid-template-columns:auto minmax(0,1fr) 3ch;align-items:center;gap:12px;padding:6px 14px;min-height:48px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px}.vol span{color:var(--mute)}.vol b{text-align:right;font-variant-numeric:tabular-nums}.vol input{width:100%;height:32px;accent-color:var(--amber)}
 [hidden]{display:none!important}
@@ -127,6 +127,7 @@ body.fit #v-tuner{flex:1;min-height:0;gap:10px}
 #v-tuner .btn{min-height:48px;font-size:16px}
 #v-tuner .vol{min-height:42px;padding:2px 14px}
 #v-tuner .warn{font-size:12px;padding:6px 10px;margin:0}
+#tuning{font-size:15px;padding:0 8px!important;min-height:48px}.a4step{gap:2px}.a4step button{width:36px;height:40px}.a4step b{font-size:14px!important;white-space:nowrap}
 @media (max-height:640px){#v-tuner .warn{display:none}}
 .grp{font-size:13px;font-weight:700;color:var(--mute);margin-top:8px}
 .dialwrap{display:flex;align-items:center;gap:16px;justify-content:center}
@@ -154,7 +155,7 @@ body.fit #v-tuner{flex:1;min-height:0;gap:10px}
 .week div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12px;color:var(--mute)}
 .week i{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:13px}
 .week .plan i{border-color:var(--amber);color:var(--amberInk)}.week .done i{background:var(--good);border-color:var(--good);color:#fff}
-.week .today{color:var(--ink);font-weight:700}
+.week .today{color:var(--ink);font-weight:700}.week .today i{border-width:2px;border-color:var(--amber);background:var(--soft);font-weight:700}.week .miss i{border-style:dashed;color:var(--mute)}
 .pgcard{display:flex;align-items:center;gap:12px}.pgcard>div{flex:1;display:flex;flex-direction:column;gap:2px}.pgcard small{color:var(--mute);font-size:13px}
 .pgcard .btn{min-height:44px;padding:0 14px;font-size:15px}
 .days{display:flex;gap:6px;flex-wrap:wrap}.days .chip{width:42px;padding:0}
@@ -293,6 +294,7 @@ body.fit #v-metro{flex:1;min-height:0}
 header{position:absolute;top:0;right:0;padding:1px 6px 0 0;z-index:5;background:transparent}
 header .icon{width:40px;height:40px}
 .subtabs{padding-right:48px}
+header .icon{background:var(--bg);box-shadow:-14px 0 10px 2px var(--bg)}
 body.tab-tuner main>.view.on>:first-child{margin-right:44px}
 body.tab-learn main,body.tab-prog main{padding-top:44px}
 .drumgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -517,6 +519,36 @@ body.free #scPat .pro{position:relative}
 .schelp li small{display:block;color:var(--mute);font-size:13px}
 .schelp .lgx{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin:0 2px}
 .scfab{display:none;position:fixed;top:8px;right:12px;width:58px;height:58px;border-radius:50%;border:0;background:var(--amber);color:var(--onAmber);place-items:center;z-index:6}
+
+/* ---------- 재생 바: 모든 연습 화면에서 하단 탭 바로 위, 같은 자리·같은 모양 ---------- */
+.dock{order:99;position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));z-index:4;display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;margin:0 -16px -10px;padding:10px 16px;background:var(--bg);border-top:1px solid var(--line)}
+.dock .play{width:76px!important;height:76px!important}
+.dock .btn{min-height:56px!important;flex:none!important;padding:0 8px;font-size:15px;line-height:1.25}
+.dock .huge{min-height:56px!important;height:100%;border-radius:14px}.dock .huge b{font-size:22px}.dock .huge span{display:none}
+.jamdock>div{gap:8px!important}.jamdock .play{width:68px!important;height:68px!important}
+body.fit .dock{position:relative;bottom:auto}
+body.tab-practice main>.view.on{flex:1}
+.dock{margin-top:auto}
+#jamFile:not([hidden]),#jamDrum:not([hidden]){flex:1}
+#jamLoaded:not([hidden]){display:contents!important}
+#jamFile{gap:clamp(4px,.9svh,8px)!important}
+.spsave{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0}.spsave small{font-size:12px;color:var(--mute);font-weight:400}
+.mini{position:sticky;bottom:calc(58px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 -4px 14px #0002}
+#v-jam #jamLoaded{padding-bottom:0}
+.scinfo{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+#scSheet .sclvl button{min-height:52px}
+.setgrp{padding:16px 16px 4px;font-size:13px;font-weight:700;color:var(--amberInk);letter-spacing:.3px;border-bottom:1px solid var(--line)}
+dialog.welcome{width:100vw;max-width:520px;height:100svh;max-height:none;margin:auto;border:0;border-radius:0}
+.wlbody{display:flex;flex-direction:column;gap:14px;padding:max(28px,env(safe-area-inset-top)) 18px 20px;min-height:100%}
+.wlhead b{display:block;font-size:24px;line-height:1.3}.wlhead small{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+.wllist{display:flex;flex-direction:column;gap:8px}
+.wllist button{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;gap:0 10px;text-align:left;padding:12px 16px;min-height:64px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.wllist b{font-size:17px}.wllist small{grid-row:2;color:var(--mute);font-size:13px}.wllist span{grid-row:1/3;grid-column:2;font-size:24px;color:var(--amberInk)}
+.wllist button:active{border-color:var(--amber);background:var(--soft)}
+.wlnote{text-align:left!important;font-size:12px!important;margin:auto 0 0}
+#v-tuner .note{font-size:clamp(64px,13svh,120px)}
+#metroRhy button{white-space:nowrap}#metroRhy .setlink{font-size:15px}
+#drumSheet .drumgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#drumSheet .drumgrid .chip{min-height:40px;font-size:13px}body.free #drumSheet .drumgrid .pro{padding-right:30px;padding-left:6px}#drumSheet #jamKit button{min-height:40px}
 </style>
 </head>
 <body>
@@ -543,12 +575,12 @@ body.free #scPat .pro{position:relative}
       <button class="pick" id="pickSub"><small>분할</small><b id="subLbl">4분음표</b></button>
       <button class="pick" id="pickSound"><small>소리</small><b id="soundLbl">우드블록</b></button>
     </div>
-    <div class="bar">
+    <div class="bar dock">
       <button class="btn outline" id="tapBtn">탭 템포</button>
       <button class="play" id="playBtn" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
       <button class="btn ghost" id="accBtn">강박 켜짐</button>
     </div>
-    <div class="seg rhy"><button class="on" data-r="click">메트로놈</button><button data-r="rock8">드럼 8비트</button><button data-r="rock16">드럼 16비트</button><button data-r="shuffle">드럼 셔플</button></div>
+    <div class="seg" id="metroRhy"><button data-mr="click">메트로놈</button><button data-mr="drum"><span>드럼</span> · <span id="metroDrumLbl">8비트</span> <span class="setlink">›</span></button></div>
     <label class="vol"><span>리듬 볼륨</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label>
     <div class="card setcard">
       <div class="sethead"><b>셋리스트</b><small id="setCount"></small><button class="setlink" id="setAdd" style="border:0;background:none;margin-left:auto">+ 지금 템포 추가</button></div>
@@ -580,7 +612,7 @@ body.free #scPat .pro{position:relative}
       <div class="prog"><i id="spNextBar"></i></div>
       <div class="sub" id="spNext">재생하면 카운트가 시작돼요</div>
     </div>
-    <div class="spbar"><button class="btn ghost" id="spGo">시작</button><button class="huge" id="spUp"><b id="spUpLbl">+5 BPM</b><span>편하게 쳐지면 누르기 · 키보드 + 키</span></button><button class="btn ghost" id="spSave">정지 · 기록 저장</button></div>
+    <div class="spbar dock"><button class="btn ghost spsave" id="spSave"><b>끝내기</b><small>기록 저장</small></button><button class="play" id="spGo" aria-label="시작"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="spIcon" d="M8 5v14l11-7z"/></svg></button><button class="huge" id="spUp"><b id="spUpLbl">+5 BPM</b><span>편하게 쳐지면 누르기 · 키보드 + 키</span></button></div>
   </section>
 
   <!-- 크로매틱 -->
@@ -596,12 +628,12 @@ body.free #scPat .pro{position:relative}
     </div>
     <div class="ends" style="font-size:14px"><span><span id="chPos">포지션 1~4프렛</span> · <span id="chDir"></span></span><span id="chCount">1 / 16</span></div>
     <div class="tab" id="tabView" aria-label="크로매틱 운지 악보"></div>
-    <div class="bar3"><button class="btn ghost" id="chReset">처음부터</button><button class="play" id="chPlay" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="chIcon" d="M8 5v14l11-7z"/></svg></button><span style="flex:1"></span></div>
+    <div class="bar3 dock"><button class="btn ghost" id="chReset">처음부터</button><button class="play" id="chPlay" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="chIcon" d="M8 5v14l11-7z"/></svg></button><button class="btn ghost" id="chOpen2" aria-haspopup="dialog">설정</button></div>
   </section>
 
   <!-- 반주 (백킹 트랙) -->
   <section class="view" id="v-jam">
-    <div class="seg" id="jamMode"><button class="on" data-m="file">내 음원</button><button data-m="yt">유튜브</button><button data-m="drum">내장 드럼</button><button data-m="loop">루퍼</button></div>
+    <div class="seg" id="jamMode"><button class="on" data-m="file">내 음원</button><button data-m="yt">유튜브</button><button data-m="drum" hidden>내장 드럼</button><button data-m="loop">루퍼</button></div>
 
     <div id="jamFile" style="display:flex;flex-direction:column;gap:14px">
       <label class="drop" id="jamDrop"><input type="file" id="jamIn" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" hidden>
@@ -638,7 +670,7 @@ body.free #scPat .pro{position:relative}
           </div>
           <span id="jamCur" hidden></span><span id="jamDur" hidden></span>
         </div>
-        <div style="display:grid;grid-template-columns:78px minmax(0,1fr) 78px;align-items:center;gap:8px">
+        <div class="dock jamdock">
           <button class="btn ghost pro trial" id="jamA" style="padding:0;min-height:46px;font-size:14px">A 지점</button>
           <div style="display:flex;align-items:center;justify-content:center;gap:6px">
             <button class="icon" id="jamBack" aria-label="처음으로" style="width:44px;height:44px"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg></button>
@@ -673,15 +705,14 @@ body.free #scPat .pro{position:relative}
       <p class="sub" id="lpNote" style="font-size:12px"></p>
     </div>
     <div id="jamDrum" hidden style="display:flex;flex-direction:column;gap:14px">
-      <div class="seg" id="jamKit"><button data-k="rock">록 어쿠스틱</button><button data-k="e808">전자 808</button><button data-k="brush">재즈 브러시</button></div>
-      <div class="drumgrid" id="jamRhy"><button class="chip on" data-r="rock8">8비트</button><button class="chip" data-r="rock16">16비트</button><button class="chip" data-r="shuffle">셔플</button><button class="chip pro" data-r="funk">펑크</button><button class="chip pro" data-r="blues">블루스 12/8</button><button class="chip pro" data-r="half">하프타임</button><button class="chip pro" data-r="metal">메탈</button><button class="chip pro" data-r="swing">재즈 스윙</button><button class="chip pro" data-r="disco">디스코</button><button class="chip pro" data-r="reggae">레게</button><button class="chip pro" data-r="bossa">보사노바</button></div>
+
       <div class="lamps" id="jamLamps"></div>
       <div class="bpmrow">
         <button class="rbtn" data-jb="-1" aria-label="BPM 내리기">−</button>
         <div><b id="jamDrumBpm">120</b><small>BPM</small></div>
         <button class="rbtn" data-jb="1" aria-label="BPM 올리기">+</button>
       </div>
-      <div class="bar3"><span></span><button class="play" id="jamDrumPlay" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="jamDrumIcon" d="M8 5v14l11-7z"/></svg></button><span></span></div>
+      <div class="bar3 dock"><span></span><button class="play" id="jamDrumPlay" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="jamDrumIcon" d="M8 5v14l11-7z"/></svg></button><span></span></div>
       <label class="vol"><span>드럼 볼륨</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="드럼 볼륨"><b>80</b></label>
       <p class="sub">음원이 없을 때 드럼에 맞춰 즉흥이나 리프 연습을 해 보세요. 박자는 메트로놈 탭 설정(4/4 등)을 따라가요.</p>
     </div>
@@ -691,7 +722,7 @@ body.free #scPat .pro{position:relative}
   <section class="view" id="v-scale">
     <div class="card sccourse" id="scCourse"></div>
     <div class="card scnow">
-      <div class="scnowL"><small id="scInfo"></small><b id="scChord">C</b><span id="scTones"></span></div>
+      <div class="scnowL"><small id="scInfo" class="scinfo"></small><b id="scChord">C</b><span id="scTones"></span></div>
       <div class="scnext"><small>다음 코드</small><b id="scNext">G</b><span id="scNextTones"></span></div>
     </div>
     <div class="scbars" id="scBars"></div>
@@ -700,7 +731,6 @@ body.free #scPat .pro{position:relative}
     <button class="scfab" id="scFab" aria-label="재생"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="scFabIcon" d="M8 5v14l11-7z"/></svg></button>
     <div class="sclegend" id="scLegend"></div>
     <div class="seg" id="scShow"><button data-sh="scale">스케일만</button><button data-sh="both">스케일 + 코드 음</button><button data-sh="chord">코드 음만</button></div>
-    <div class="seg" id="scTone" aria-label="기타 톤"><button data-t="clean">클린 톤</button><button data-t="crunch">크런치</button><button data-t="dist">디스토션</button></div>
     <div class="card scpat">
       <div class="scpathead"><b>패턴 따라하기</b><label class="scauto"><input type="checkbox" id="scGuide"><span>기타 소리</span></label></div>
       <div class="qgrid" id="scPat"></div>
@@ -717,33 +747,20 @@ body.free #scPat .pro{position:relative}
       <div><b id="scBpm">90</b><small>BPM</small></div>
       <button class="rbtn" data-scb="1" aria-label="BPM 올리기">+</button>
     </div>
-    <div class="bar3"><span></span><button class="play" id="scPlay" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="scIcon" d="M8 5v14l11-7z"/></svg></button><span></span></div>
+    <div class="bar3 dock"><button class="btn ghost" id="scOpen" aria-haspopup="dialog">설정</button><button class="play" id="scPlay" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="scIcon" d="M8 5v14l11-7z"/></svg></button><span></span></div>
 
-    <div class="h2">난이도</div>
-    <div class="seg sclvl" id="scLvl"><button data-l="1"><b>1단계</b><small>한 포지션</small></button><button data-l="2"><b>2단계</b><small>포지션 이동</small></button><button data-l="3"><b>3단계</b><small>코드톤 착지</small></button></div>
-    <p class="sub" id="scLvlTip" style="text-align:left;margin:0;font-size:13px"></p>
-    <div class="h2">코드 진행</div>
-    <div class="scprogs" id="scProg"></div>
-    <div class="h2">키</div>
-    <div class="rootgrid" id="scKey"></div>
-    <div class="h2">스케일</div>
-    <div class="qgrid" id="scScale"></div>
-    <div class="seg" id="scDm"><button data-dm="note">음이름</button><button data-dm="iv">도수</button></div>
-    <label class="vol"><span>드럼 볼륨</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="드럼 볼륨"><b>80</b></label>
-    <label class="vol"><span>반주 볼륨</span><input type="range" data-bus="backing" min="0" max="100" value="80" aria-label="반주 볼륨"><b>80</b></label>
-    <p class="sub" style="margin:0;font-size:12px">드럼·베이스·코드 반주는 앱 안에서 만들어져요. 1마디 카운트 후 시작해요. 지판의 점을 누르면 그 음이 나와요.</p>
   </section>
 
   <!-- 튜너 -->
   <section class="view" id="v-tuner">
     <div class="row" style="grid-template-columns:1fr auto">
       <select class="btn" id="tuning" aria-label="튜닝" style="padding:0 12px;text-align:left">
-        <option value="E2,A2,D3,G3,B3,E4">표준 튜닝 (EADGBE)</option>
+        <option value="E2,A2,D3,G3,B3,E4">표준 튜닝</option>
         <option value="D2,A2,D3,G3,B3,E4">드롭 D (DADGBE)</option>
         <option value="D#2,G#2,C#3,F#3,A#3,D#4">반음 내림 (Eb)</option>
         <option value="D2,G2,C3,F3,A3,D4">온음 내림 (D)</option>
       </select>
-      <div class="card stepper" style="padding:4px 6px"><button id="a4Down" aria-label="기준음 내리기">−</button><b id="a4Lbl" style="font-size:15px">A4 440</b><button id="a4Up" aria-label="기준음 올리기">+</button></div>
+      <div class="card stepper a4step" style="padding:4px 6px"><button id="a4Down" aria-label="기준음 내리기">−</button><b id="a4Lbl" style="font-size:15px">A4 440</b><button id="a4Up" aria-label="기준음 올리기">+</button></div>
     </div>
     <div class="gwrap"><svg class="gauge" viewBox="0 0 320 175" role="img" aria-label="튜너 바늘">
       <path d="M30 160 A130 130 0 0 1 290 160" fill="none" stroke="var(--line)" stroke-width="14" stroke-linecap="round"/>
@@ -869,6 +886,53 @@ body.free #scPat .pro{position:relative}
   </div>
 </dialog>
 
+<dialog id="drumSheet" class="sheet" aria-label="드럼 비트">
+  <div class="sheethead"><h1>드럼 비트</h1><button class="icon" id="drumClose" aria-label="닫기">✕</button></div>
+  <div class="sheetbody">
+    <div class="grp">드럼 킷</div>
+<div class="seg" id="jamKit"><button data-k="rock">록 어쿠스틱</button><button data-k="e808">전자 808</button><button data-k="brush">재즈 브러시</button></div>
+      <div class="grp">패턴</div>
+    <div class="drumgrid" id="jamRhy"><button class="chip on" data-r="rock8">8비트</button><button class="chip" data-r="rock16">16비트</button><button class="chip" data-r="shuffle">셔플</button><button class="chip pro" data-r="funk">펑크</button><button class="chip pro" data-r="blues">블루스 12/8</button><button class="chip pro" data-r="half">하프타임</button><button class="chip pro" data-r="metal">메탈</button><button class="chip pro" data-r="swing">재즈 스윙</button><button class="chip pro" data-r="disco">디스코</button><button class="chip pro" data-r="reggae">레게</button><button class="chip pro" data-r="bossa">보사노바</button></div>
+    <p class="sub" style="text-align:left;margin:0;font-size:13px">메트로놈 대신 드럼 비트에 맞춰 연습해요. 박자는 메트로놈의 박자(4/4 등)를 따라가요.</p>
+    <button class="btn amber" id="drumDone">완료</button>
+  </div>
+</dialog>
+<dialog id="welcome" class="welcome" aria-label="처음 안내">
+  <div class="wlbody">
+    <div class="wlhead" tabindex="-1" autofocus style="outline:0"><b>기타 연습, 어디서부터 할까요?</b><small>고르면 바로 그 화면으로 가요. 나중에 아래 탭에서 언제든 바꿀 수 있어요.</small></div>
+    <div class="wllist" id="wlList">
+      <button data-go="tuner"><b>튜닝부터</b><small>줄을 튕기면 맞는지 알려 줘요</small><span>›</span></button>
+      <button data-go="chrom"><b>손가락 풀기</b><small>크로매틱 1234, 박자에 맞춰 지그재그로</small><span>›</span></button>
+      <button data-go="metro"><b>박자 맞춰 치기</b><small>메트로놈 · 드럼 비트 · 탭 템포</small><span>›</span></button>
+      <button data-go="jam"><b>좋아하는 곡 따라 치기</b><small>내 음원·유튜브를 느리게, 구간 반복으로</small><span>›</span></button>
+      <button data-go="scale"><b>스케일·즉흥 연습</b><small>반주 위에서 화면을 따라 치기</small><span>›</span></button>
+      <button data-go="prog"><b>매일 연습 루틴</b><small>항목과 시간을 정하고 기록을 쌓기</small><span>›</span></button>
+    </div>
+    <p class="sub wlnote">마이크는 튜너와 녹음에서만 써요. 튜너·메트로놈·코드 검색은 무료로 다 쓸 수 있어요.</p>
+    <button class="btn ghost" id="wlSkip">그냥 둘러볼게요</button>
+  </div>
+</dialog>
+<dialog id="scSheet" class="sheet" aria-label="스케일 연습 설정">
+  <div class="sheethead"><h1>스케일 연습 설정</h1><button class="icon" id="scClose" aria-label="닫기">✕</button></div>
+  <div class="sheetbody">
+    <div class="grp">난이도</div>
+    <div class="seg sclvl" id="scLvl"><button data-l="1"><b>1단계</b><small>한 포지션</small></button><button data-l="2"><b>2단계</b><small>포지션 이동</small></button><button data-l="3"><b>3단계</b><small>코드톤 착지</small></button></div>
+    <p class="sub" id="scLvlTip" style="text-align:left;margin:0;font-size:13px"></p>
+    <div class="grp">코드 진행</div>
+    <div class="scprogs" id="scProg"></div>
+    <div class="grp">키</div>
+    <div class="rootgrid" id="scKey"></div>
+    <div class="grp">스케일</div>
+    <div class="qgrid" id="scScale"></div>
+    <div class="grp">기타 톤</div>
+    <div class="seg" id="scTone" aria-label="기타 톤"><button data-t="clean">클린 톤</button><button data-t="crunch">크런치</button><button data-t="dist">디스토션</button></div>
+    <div class="seg" id="scDm"><button data-dm="note">음이름</button><button data-dm="iv">도수</button></div>
+    <label class="vol"><span>드럼 볼륨</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="드럼 볼륨"><b>80</b></label>
+    <label class="vol"><span>반주 볼륨</span><input type="range" data-bus="backing" min="0" max="100" value="80" aria-label="반주 볼륨"><b>80</b></label>
+    <p class="sub" style="margin:0;font-size:12px">드럼·베이스·코드 반주는 앱 안에서 만들어져요. 1마디 카운트 후 시작해요. 지판의 점을 누르면 그 음이 나와요.</p>
+    <button class="btn amber" id="scDone">완료</button>
+  </div>
+</dialog>
 <dialog id="scHelp" class="sheet schelp" aria-label="스케일 연습 사용법">
   <div class="sheethead"><h1>스케일 연습, 이렇게 해 보세요</h1><button class="icon" id="scHelpClose" aria-label="닫기">✕</button></div>
   <div class="sheetbody">
@@ -919,24 +983,29 @@ body.free #scPat .pro{position:relative}
 <dialog id="settings" aria-label="설정">
   <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px"><h1>설정</h1><button class="icon" id="closeSettings" aria-label="닫기">✕</button></div>
   <button class="uprow" id="upRow" type="button"><div><b id="upTitle">Pro로 업그레이드</b><small id="upSub">모든 기능 열기 · 평생 이용권</small></div><span class="setlink" id="upGo">보기 ›</span></button>
+  <div class="setgrp">화면</div>
   <div class="set"><div>화면 모드<small>시스템을 고르면 폰 설정을 따라가요</small></div><div class="seg" id="optMode" style="flex:none"><button data-m="system">시스템</button><button data-m="light">라이트</button><button data-m="dark">다크</button></div></div>
   <div class="set" style="flex-direction:column;align-items:stretch;gap:4px"><div>스킨<small>바탕과 강조색 묶음</small></div><div class="skins" id="skinList"></div></div>
   <div class="set"><div>강조색 직접 고르기<small>스킨 색 대신 내가 고른 색으로</small></div><div class="accrow"><input type="color" id="optAccent" aria-label="강조색"><button class="btn ghost" id="accentReset" style="min-height:36px;padding:0 10px;font-size:13px">스킨 색으로</button></div></div>
+  <label class="set"><div>글씨 크게</div><input type="checkbox" id="optBig"></label>
   <label class="set"><div>화면 켜짐 유지<small>재생 중 화면이 꺼지지 않게 (브라우저가 허용할 때)</small></div><input type="checkbox" id="optWake" checked></label>
+  <div class="setgrp">언어와 표기</div>
   <label class="set"><div>언어<small>Language</small></div><select id="optLang"><option value="ko">한국어</option><option value="en">English</option></select></label>
   <label class="set"><div>음 이름 표기</div><select id="optNote"><option value="abc">C D E</option><option value="solfa">도 레 미</option></select></label>
-  <label class="set"><div>글씨 크게</div><input type="checkbox" id="optBig"></label>
-  <label class="set"><div>강박 악센트</div><input type="checkbox" id="optAcc" checked></label>
+  <div class="setgrp">소리</div>
   <div class="set" style="display:block"><div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><label class="vol"><span>전체</span><input type="range" data-bus="master" min="0" max="100" value="100" aria-label="전체 볼륨"><b>100</b></label><label class="vol"><span>리듬(메트로놈·드럼)</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label><label class="vol"><span>기타 음</span><input type="range" data-bus="note" min="0" max="100" value="80" aria-label="기타 음 볼륨"><b>80</b></label><label class="vol"><span>반주 음원</span><input type="range" data-bus="backing" min="0" max="100" value="90" aria-label="반주 음원 볼륨"><b>90</b></label><label class="vol"><span>기준음</span><input type="range" data-bus="ref" min="0" max="100" value="70" aria-label="기준음 볼륨"><b>70</b></label></div></div>
   <label class="set"><div>기타 톤<small>앱 안의 모든 기타 소리(스케일 반주·코드·크로매틱)</small></div><select id="optTone"><option value="clean">클린</option><option value="crunch">크런치</option><option value="dist">디스토션</option></select></label>
   <label class="set"><div>메트로놈 소리</div><select id="optSound"><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option></select></label>
-  <label class="set" style="border:0"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
-  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.4</span></div>
+  <label class="set"><div>강박 악센트</div><input type="checkbox" id="optAcc" checked></label>
+  <label class="set"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
+  <div class="setgrp">정보</div>
+  <div class="set" id="verRow" style="user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.7</span></div>
   <div id="devBox" hidden>
     <div class="set"><div><b>개발자 메뉴</b><small>버전을 7번 누르면 열리고 닫혀요</small></div></div>
     <label class="set"><div>배우기 탭 보이기<small>준비 중인 레슨 화면(화성학, 기타 학습)</small></div><input type="checkbox" id="optLearn"></label>
     <div class="set" style="flex-direction:column;align-items:stretch;gap:4px"><div>레슨 켜고 끄기<small>배우기 탭에 보일 레슨 (나중엔 관리자 페이지에서)</small></div><div id="lessonToggles"></div></div>
     <div class="set"><div>요금제 (테스트)<small>무료로 바꾸면 잠금과 구매 화면이 보여요</small></div><div class="seg" id="optPlan" style="flex:none"><button data-p="free">무료</button><button data-p="pro">Pro</button></div></div>
+    <div class="set"><div>첫 실행 안내<small>처음 열 때 나오는 화면 다시 보기</small></div><button class="btn ghost" id="wlReset" style="min-height:40px;padding:0 12px;font-size:14px">다시 보기</button></div>
     <div class="set"><div>맛보기 시간<small id="trialInfo"></small></div><button class="btn ghost" id="trialReset" style="min-height:40px;padding:0 12px;font-size:14px">초기화</button></div>
   </div>
   <p class="sub" id="wakeState" style="padding:0 16px 14px"></p>
@@ -979,7 +1048,7 @@ const store = { get(k, d) { try { const v = localStorage.getItem('gp_' + k); ret
 /* 무료 / Pro: 프로토타입에서는 설정 > 개발자 메뉴의 "요금제 (테스트)"로 바꿔요. 실제 앱은 Play 결제 결과로 정해져요. */
 const PLAN = {
   LIM: { drums: 3, hist: 3, recs: 3, progs: 1, set: 5, trialSec: 600, logDays: 7 },
-  pro: () => store.get('plan', 'pro') === 'pro',
+  pro: () => store.get('plan', 'free') === 'pro',
   day: () => { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; },
   used() { const t = store.get('trial', {}); return t.day === PLAN.day() ? t.sec : 0; },
   addUsed(s) { store.set('trial', { day: PLAN.day(), sec: PLAN.used() + s }); },
@@ -1278,7 +1347,7 @@ function render() {
   $('#playIcon').setAttribute('d', icon); $('#miniIcon').setAttribute('d', icon);
   $('#playBtn').setAttribute('aria-label', M.playing ? '정지' : '재생');
   renderMini();
-  $$('.rhy button').forEach(x => x.classList.toggle('on', x.dataset.r === M.rhythm));
+  $$('.rhy button').forEach(x => x.classList.toggle('on', x.dataset.r === M.rhythm)); if (typeof renderMetroRhy === 'function') renderMetroRhy();
   renderSpeed(); renderChrom(); if (typeof J !== 'undefined') renderJam();
 }
 $$('[data-nudge]').forEach(b => b.onclick = () => setBpm(M.bpm + +b.dataset.nudge));
@@ -1309,7 +1378,7 @@ function renderSpeed() {
   $('#spStart').textContent = S.start; $('#spTarget').textContent = S.target; $('#spStep').textContent = '+' + S.step;
   $('#spStartL').textContent = '시작 ' + S.start; $('#spTargetL').textContent = '목표 ' + S.target;
   $('#spUpLbl').textContent = `+${S.step} BPM`; $('#pgUp').textContent = `+${S.step} BPM`;
-  $('#spGo').textContent = S.on && M.playing ? '일시정지' : '시작';
+  const spRun = S.on && M.playing; $('#spIcon').setAttribute('d', spRun ? 'M6 5h4v14H6zM14 5h4v14h-4z' : 'M8 5v14l11-7z'); $('#spGo').setAttribute('aria-label', spRun ? '일시정지' : '시작');
   $$('#spMode button').forEach(x => x.classList.toggle('on', x.dataset.m === S.mode));
   const auto = S.mode !== 'manual', bars = S.mode === 'bars'; $('#spAuto').hidden = !auto;
   $('#spUp').querySelector('span').textContent = auto ? '자동 증가 중에도 직접 올릴 수 있어요 · 키보드 + 키' : '편하게 쳐지면 누르기 · 키보드 + 키';
@@ -1379,6 +1448,7 @@ setInterval(() => {
   S.left -= dt; if (S.left <= 0) autoUp(); renderSpeed();
 }, 250);
 function speedUp() { if (!S.on) { S.on = true; resetAuto(); setBpm(S.start); if (!M.playing) start(); return; } setBpm(Math.min(S.target, M.bpm + S.step)); S.best = Math.max(S.best, M.bpm); resetAuto(); }
+$('#chOpen2').onclick = () => $('#chOpen').click();
 $('#spUp').onclick = speedUp; $('#pgUp').onclick = speedUp;
 $('#spGo').onclick = () => { if (!S.on) { S.on = true; resetAuto(); setBpm(S.start); } toggle(); };
 M.onBar = () => { if (S.on && S.mode === 'bars') { S.barCount++; if (S.barCount >= S.bars) autoUp(); renderSpeed(); } if (S.on) S.best = Math.max(S.best, M.bpm); };
@@ -1861,7 +1931,7 @@ function renderJam() {
   $('#jamPick').hidden = !!J.orig && $('#jamGuess').textContent !== '(탭)';
   // 내장 드럼
   $$('#jamRhy button').forEach(x => x.classList.toggle('on', x.dataset.r === J.drum));
-  $$('#jamKit button').forEach(x => x.classList.toggle('on', x.dataset.k === KIT));
+  $$('#jamKit button').forEach(x => x.classList.toggle('on', x.dataset.k === KIT)); { const cur = M.rhythm !== 'click' && !J.drumOn && $('#jamRhy [data-r="' + M.rhythm + '"]') ? M.rhythm : J.drum; $$('#jamRhy button').forEach(x => x.classList.toggle('on', x.dataset.r === cur)); }
   $('#jamDrumBpm').textContent = M.bpm;
   const on = J.drumOn && M.playing; $('#jamDrumIcon').setAttribute('d', on ? 'M6 6h12v12H6z' : 'M8 5v14l11-7z');
   jamBalGain(); if (J.mode === 'loop') lpRender();
@@ -2010,7 +2080,14 @@ $('#jamDbl').onclick = () => { if (J.orig) { J.orig = Math.min(300, J.orig * 2);
   });
 }
 $$('#jamKit button').forEach(b => b.onclick = () => { KIT = b.dataset.k; store.set('drumKit', KIT); renderJam(); if (!J.drumOn) { const t = audio().currentTime + 0.05; drum(t, 'kick', 1); drum(t + 0.25, 'snare', 1); drum(t + 0.5, KIT === 'brush' ? 'ride' : 'hat', 1); } });
-$$('#jamRhy button').forEach(b => b.onclick = () => { J.drum = b.dataset.r; store.set('jamRhy', J.drum); if (J.drumOn) { M.rhythm = J.drum; render(); restart(); } renderJam(); });
+$$('#jamRhy button').forEach(b => b.onclick = () => { J.drum = b.dataset.r; store.set('jamRhy', J.drum); if (J.drumOn || M.rhythm !== 'click') { M.rhythm = J.drum; store.set('rhythm', M.rhythm); render(); restart(); } renderJam(); });
+/* 메트로놈의 리듬: 메트로놈 / 드럼(킷·패턴은 시트에서) */
+$('#metroRhy').onclick = e => { const b = e.target.closest('[data-mr]'); if (!b) return;
+  if (b.dataset.mr === 'click') M.rhythm = 'click'; else if (M.rhythm === 'click') M.rhythm = J.drum; else { $('#drumSheet').showModal(); return; }
+  store.set('rhythm', M.rhythm); render(); restart(); };
+$('#drumClose').onclick = $('#drumDone').onclick = () => $('#drumSheet').close();
+function renderMetroRhy() { const drumOn = M.rhythm !== 'click'; $$('#metroRhy button').forEach(x => x.classList.toggle('on', (x.dataset.mr === 'drum') === drumOn));
+  const c = $('#jamRhy [data-r="' + (drumOn ? M.rhythm : J.drum) + '"]'); if (c) $('#metroDrumLbl').textContent = c.firstChild.textContent; }
 $('#jamDrumPlay').onclick = () => {
   if (J.drumOn && M.playing) { stop(); J.drumOn = false; renderJam(); return; }
   if (M.playing) stop(); if (J.el) J.el.pause();
@@ -2096,9 +2173,10 @@ function renderWeek() {
     const day = new Date(monday); day.setDate(monday.getDate() + i);
     const plan = PROGS.filter(pg => pg.days.includes(d)), ok = plan.length && plan.every(pg => (done[dateKey(day)] || []).includes(pg.id));
     if (plan.length) planned++; if (ok) did++;
-    return `<div class="${ok ? 'done' : plan.length ? 'plan' : ''} ${d === dow ? 'today' : ''}">${DAY_NAME[d]}<i>${ok ? '✓' : day.getDate()}</i></div>`;
+    const past = i < (dow + 6) % 7;
+    return `<div class="${ok ? 'done' : plan.length ? (past ? 'miss' : 'plan') : ''} ${d === dow ? 'today' : ''}">${DAY_NAME[d]}<i>${ok ? '✓' : day.getDate()}</i></div>`;
   }).join('');
-  $('#weekSum').textContent = planned ? `계획한 ${planned}일 중 ${did}일 완료` : '프로그램에 요일을 정해 보세요';
+  $('#weekSum').textContent = planned ? (did ? `${did}일 완료 · 계획 ${planned}일` : `이번 주 계획 ${planned}일`) : '프로그램에 요일을 정해 보세요';
 }
 function renderProgList() {
   const today = new Date().getDay(), done = doneMap()[dateKey(new Date())] || [];
@@ -2216,7 +2294,7 @@ $('#pgView').onclick = () => { const k = P.steps[P.i].kind; if (k === 'tuner') {
 function renderMini() {
   const el = $('#mini'); if (!el) return;
   const prog = P.pg && P.run, onProg = tab === 'prog';
-  el.classList.toggle('show', prog ? !onProg : !(tab === 'practice') && !onProg && !(tab === 'tuner' && !M.playing));
+  el.classList.toggle('show', prog ? !onProg : M.playing && tab !== 'practice' && !onProg); // 메트로놈이 울릴 때만 다른 탭에서 보여요
   $('#miniTxt').textContent = prog ? `${P.pg.name} · ${P.steps[P.i].name} ${mmss(P.left)}` : `${M.bpm} BPM · ${M.beats}/4`;
 }
 
@@ -2229,7 +2307,7 @@ function renderLog() { const all = store.get('log', []), cut = Date.now() - PLAN
 
 /* ---------- 탭 이동 ---------- */
 let tab = 'practice', sub = 'metro';
-function showSub(s) { sub = s; tab = 'practice'; updateTabs(); if (s === 'scale') { scRender(); if (!store.get('scHelpSeen', false)) scHelpOpen(); } }
+function showSub(s) { sub = s; tab = 'practice'; updateTabs(); try { $(`#practiceChips [data-sub="${s}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' }); } catch {} if (s === 'scale') { scRender(); if (!store.get('scHelpSeen', false)) scHelpOpen(); } }
 function updateTabs() {
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $$('#practiceChips button').forEach(c => c.classList.toggle('on', c.dataset.sub === sub));
@@ -2270,7 +2348,12 @@ const I18N = {
       '다이얼 끌기·돌리기 · 휠 · 숫자 입력 · −/+ 길게 누르기': 'Drag or turn the dial · wheel · type a number · hold −/+',
       '시작하면 카운트가 시작돼요': 'Counting starts when you start', '재생하면 카운트가 시작돼요': 'Counting starts when you play', '목표 속도에 도달했어요': 'Target tempo reached',
       '편하게 쳐지면 누르기 · 키보드 + 키': 'Tap when it feels easy · keyboard + key', '자동 증가 중에도 직접 올릴 수 있어요 · 키보드 + 키': 'You can still raise it yourself · keyboard + key',
-      '일시정지': 'Pause', '정지 · 기록 저장': 'Stop · save record',
+      '일시정지': 'Pause', '드럼 비트': 'Drum beat', '드럼 킷': 'Drum kit', '드럼': 'Drums', '메트로놈 대신 드럼 비트에 맞춰 연습해요. 박자는 메트로놈의 박자(4/4 등)를 따라가요.': 'Practice to a drum beat instead of a click. It follows the metronome meter (4/4 etc.).', '기타 연습, 어디서부터 할까요?': 'Where do you want to start?', '고르면 바로 그 화면으로 가요. 나중에 아래 탭에서 언제든 바꿀 수 있어요.': 'Pick one and we will take you there. You can switch anytime with the tabs below.',
+      '튜닝부터': 'Tune up first', '줄을 튕기면 맞는지 알려 줘요': 'Pluck a string and see if it is in tune', '손가락 풀기': 'Warm up your fingers', '크로매틱 1234, 박자에 맞춰 지그재그로': 'Chromatic 1234, zigzag in time',
+      '박자 맞춰 치기': 'Play in time', '메트로놈 · 드럼 비트 · 탭 템포': 'Metronome · drum beats · tap tempo', '좋아하는 곡 따라 치기': 'Play along with a song', '내 음원·유튜브를 느리게, 구간 반복으로': 'Slow down your tracks or YouTube, loop a section',
+      '스케일·즉흥 연습': 'Scales and improvising', '반주 위에서 화면을 따라 치기': 'Follow the screen over a backing track', '매일 연습 루틴': 'Daily practice routine', '항목과 시간을 정하고 기록을 쌓기': 'Set items and minutes, build a log',
+      '마이크는 튜너와 녹음에서만 써요. 튜너·메트로놈·코드 검색은 무료로 다 쓸 수 있어요.': 'The mic is only used for the tuner and recording. Tuner, metronome and chord finder are fully free.', '그냥 둘러볼게요': 'Just look around',
+      '첫 실행 안내': 'First-run guide', '처음 열 때 나오는 화면 다시 보기': 'Show the first-run screen again', '다시 보기': 'Show again', '화면': 'Display', '언어와 표기': 'Language & notation', '정보': 'About', '끝내기': 'Finish', '기록 저장': 'Save record', '스케일 연습 설정': 'Scale practice settings', '정지 · 기록 저장': 'Stop · save record',
       '설정 시트': 'Settings', '크로매틱 설정': 'Chromatic settings', '패턴': 'Pattern', '손가락 패턴 (1=검지 … 4=새끼, 숫자만 입력)': 'Finger pattern (1 = index … 4 = pinky, digits only)', '2자리 이상': '2+ digits',
       '프렛 범위': 'Fret range', '시작 프렛': 'Start fret', '끝 프렛': 'End fret', '진행 방식': 'Movement', '6번 줄에서 시작': 'Start on string 6', '1번 줄에서 시작': 'Start on string 1',
       '프렛마다 뒤집기 (1234↔4321)': 'Flip each fret (1234↔4321)', '같은 패턴 유지': 'Keep same pattern', '리듬과 소리': 'Rhythm and sound', '실제 음 + 리듬': 'Notes + rhythm', '리듬만': 'Rhythm only',
@@ -2285,7 +2368,7 @@ const I18N = {
       '박에 맞춰 탭': 'Tap to the beat', '계속 탭': 'keep tapping', '속도 · 음 높이 유지': 'Speed · pitch kept', '음 높이 유지': 'pitch kept', 'A 지점': 'Point A', 'B 지점': 'Point B', '구간 반복 없음': 'No loop', '처음으로': 'To start',
       'A·B 지점을 누르면 지금 위치에 표시돼요 · 타임라인의 A·B를 끌어서 조절': 'A/B mark the current spot · drag A/B on the timeline to adjust',
       '드럼 볼륨': 'Drum volume', '반주 볼륨': 'Backing volume', '음원이 없을 때 드럼에 맞춰 즉흥이나 리프 연습을 해 보세요. 박자는 메트로놈 탭 설정(4/4 등)을 따라가요.': 'No track? Jam or practice riffs over drums. The meter follows the Metronome tab (4/4 etc.).',
-      '표준 튜닝 (EADGBE)': 'Standard (EADGBE)', '드롭 D (DADGBE)': 'Drop D (DADGBE)', '반음 내림 (Eb)': 'Half step down (Eb)', '온음 내림 (D)': 'Whole step down (D)',
+      '표준 튜닝': 'Standard', '드롭 D (DADGBE)': 'Drop D (DADGBE)', '반음 내림 (Eb)': 'Half step down (Eb)', '온음 내림 (D)': 'Whole step down (D)',
       '줄을 튕기거나 기준음을 들어 보세요': 'Pluck a string or play a reference tone', '마이크 튜너 켜기': 'Turn on mic tuner', '마이크 튜너 끄기': 'Turn off mic tuner', '정확해요': 'In tune', '낮음': 'flat', '높음': 'sharp', '조이세요': 'tighten', '푸세요': 'loosen',
       '줄 버튼을 누르면 기준음이 나오고, 한 번 더 누르면 꺼져요. 웹 미리보기는 마이크가 막힐 수 있어요.': 'Tap a string for its reference tone, tap again to stop. The web preview may block the mic.',
       '마이크 동작 중. 한 줄씩 튕겨 보세요.': 'Mic on. Pluck one string at a time.', '이 웹 미리보기에서는 마이크가 막혀 있어요. 줄 버튼으로 기준음을 듣고 귀로 맞춰 보세요. 마이크 튜너는 설치 앱에서 동작해요.': 'The mic is blocked in this web preview. Use the string buttons and tune by ear. The mic tuner works in the installed app.',
@@ -2315,7 +2398,7 @@ const I18N = {
       [/^(\d+)~(\d+)프렛$/, 'frets $1–$2'], [/^포지션 (\d+)~(\d+)프렛$/, 'Position: frets $1–$2'],
       [/^(\d+)분$/, '$1 min'], [/^(\d+)초$/, '$1 s'], [/^(\d+)분 (\d+)초$/, '$1 min $2 s'], [/^(\d+)마디$/, '$1 bars'],
       [/^총 (\d+)분$/, 'Total $1 min'], [/^남은 (\d+)분$/, '$1 min left'], [/^남은 ([\d:]+)$/, '$1 left'],
-      [/^목표까지 (\d+)$/, '$1 to goal'], [/^계획한 (\d+)일 중 (\d+)일 완료$/, '$2 of $1 planned days done'], [/^(\d+)개 항목$/, '$1 items'],
+      [/^목표까지 (\d+)$/, '$1 to goal'], [/^계획한 (\d+)일 중 (\d+)일 완료$/, '$2 of $1 planned days done'], [/^(\d+)일 완료 · 계획 (\d+)일$/, '$1 of $2 planned days done'], [/^이번 주 계획 (\d+)일$/, '$1 days planned this week'], [/^(\d+)개 항목$/, '$1 items'],
       [/^목표 (\d+)$/, 'Target $1'], [/^시작 (\d+)$/, 'Start $1'], [/^목표 (\d+) BPM$/, 'Target $1 BPM'], [/^\+(\d+) BPM$/, '+$1 BPM'],
       [/^스피드 트레이너 (\d+)→(\d+)$/, 'Speed trainer $1→$2'], [/^패턴 (\S+)$/, 'Pattern $1'], [/^기준음 (\S+)$/, n => 'Reference ' + n[1]],
       [/^속도 (\d+)%$/, 'Speed $1%'], [/^키 ([+−]\d+)$/, 'Key $1'], [/^'(.+)' 파일을 골라 주세요$/, "Pick '$1' again"],
@@ -3700,9 +3783,19 @@ $('#scCourse').onclick = e => {
   else if (c === 'next') scCourseApply(Math.min(SC_COURSE.length - 1, SC.course + 1));
 };
 /* 처음 스케일 탭에 들어오면 사용법 카드를 한 번 보여 줘요. 코스 카드의 ? 로 다시 열 수 있어요 */
+/* 첫 실행 안내: 무엇을 연습할지 고르면 그 화면으로 */
+function welcomeDone() { store.set('welcomed', true); $('#welcome').close(); }
+$('#wlList').onclick = e => { const b = e.target.closest('[data-go]'); if (!b) return; const g = b.dataset.go; welcomeDone();
+  if (g === 'tuner' || g === 'prog') { tab = g; updateTabs(); } else showSub(g); };
+$('#wlSkip').onclick = welcomeDone;
+$('#welcome').addEventListener('cancel', () => store.set('welcomed', true));
+$('#wlReset').onclick = () => { store.set('welcomed', false); dlg.close(); $('#welcome').showModal(); };
+if (!store.get('welcomed', false)) setTimeout(() => { if (!document.querySelector('dialog[open]')) $('#welcome').showModal(); }, 300);
+$('#scOpen').onclick = () => $('#scSheet').showModal(); $('#scClose').onclick = $('#scDone').onclick = () => $('#scSheet').close();
+$('#scInfo').onclick = () => $('#scSheet').showModal();
 function scHelpOpen() { const d = $('#scHelp'); if (!d.open) d.showModal(); }
 const scHelpDone = () => { store.set('scHelpSeen', true); $('#scHelp').close(); };
-$('#scHelpClose').onclick = scHelpDone; $('#scHelpSkip').onclick = scHelpDone;
+$('#scHelpClose').onclick = scHelpDone; $('#scHelpSkip').onclick = () => { scHelpDone(); $('#scSheet').showModal(); };
 $('#scHelp').addEventListener('close', () => store.set('scHelpSeen', true));
 $('#scHelpGo').onclick = () => { scHelpDone(); $('#scCourse [data-cc="start"]') ? $('#scCourse [data-cc="start"]').click() : scCourseApply(SC.course < 0 ? 0 : SC.course); };
 $('#scPlay').onclick = scToggle; $('#scFab').onclick = scToggle;
