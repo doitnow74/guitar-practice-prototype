@@ -547,6 +547,8 @@ dialog.welcome{width:100vw;max-width:520px;height:100svh;max-height:none;margin:
 .wllist button:active{border-color:var(--amber);background:var(--soft)}
 .wlnote{text-align:left!important;font-size:12px!important;margin:auto 0 0}
 #v-tuner .note{font-size:clamp(64px,13svh,120px)}
+#metroRhy button{white-space:nowrap}#metroRhy .setlink{font-size:15px}
+#drumSheet .drumgrid{grid-template-columns:repeat(3,minmax(0,1fr))}#drumSheet .drumgrid .chip{min-height:40px;font-size:13px}body.free #drumSheet .drumgrid .pro{padding-right:30px;padding-left:6px}#drumSheet #jamKit button{min-height:40px}
 </style>
 </head>
 <body>
@@ -578,7 +580,7 @@ dialog.welcome{width:100vw;max-width:520px;height:100svh;max-height:none;margin:
       <button class="play" id="playBtn" aria-label="재생"><svg width="38" height="38" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="playIcon" d="M8 5v14l11-7z"/></svg></button>
       <button class="btn ghost" id="accBtn">강박 켜짐</button>
     </div>
-    <div class="seg rhy"><button class="on" data-r="click">메트로놈</button><button data-r="rock8">드럼 8비트</button><button data-r="rock16">드럼 16비트</button><button data-r="shuffle">드럼 셔플</button></div>
+    <div class="seg" id="metroRhy"><button data-mr="click">메트로놈</button><button data-mr="drum"><span>드럼</span> · <span id="metroDrumLbl">8비트</span> <span class="setlink">›</span></button></div>
     <label class="vol"><span>리듬 볼륨</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label>
     <div class="card setcard">
       <div class="sethead"><b>셋리스트</b><small id="setCount"></small><button class="setlink" id="setAdd" style="border:0;background:none;margin-left:auto">+ 지금 템포 추가</button></div>
@@ -631,7 +633,7 @@ dialog.welcome{width:100vw;max-width:520px;height:100svh;max-height:none;margin:
 
   <!-- 반주 (백킹 트랙) -->
   <section class="view" id="v-jam">
-    <div class="seg" id="jamMode"><button class="on" data-m="file">내 음원</button><button data-m="yt">유튜브</button><button data-m="drum">내장 드럼</button><button data-m="loop">루퍼</button></div>
+    <div class="seg" id="jamMode"><button class="on" data-m="file">내 음원</button><button data-m="yt">유튜브</button><button data-m="drum" hidden>내장 드럼</button><button data-m="loop">루퍼</button></div>
 
     <div id="jamFile" style="display:flex;flex-direction:column;gap:14px">
       <label class="drop" id="jamDrop"><input type="file" id="jamIn" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" hidden>
@@ -703,8 +705,7 @@ dialog.welcome{width:100vw;max-width:520px;height:100svh;max-height:none;margin:
       <p class="sub" id="lpNote" style="font-size:12px"></p>
     </div>
     <div id="jamDrum" hidden style="display:flex;flex-direction:column;gap:14px">
-      <div class="seg" id="jamKit"><button data-k="rock">록 어쿠스틱</button><button data-k="e808">전자 808</button><button data-k="brush">재즈 브러시</button></div>
-      <div class="drumgrid" id="jamRhy"><button class="chip on" data-r="rock8">8비트</button><button class="chip" data-r="rock16">16비트</button><button class="chip" data-r="shuffle">셔플</button><button class="chip pro" data-r="funk">펑크</button><button class="chip pro" data-r="blues">블루스 12/8</button><button class="chip pro" data-r="half">하프타임</button><button class="chip pro" data-r="metal">메탈</button><button class="chip pro" data-r="swing">재즈 스윙</button><button class="chip pro" data-r="disco">디스코</button><button class="chip pro" data-r="reggae">레게</button><button class="chip pro" data-r="bossa">보사노바</button></div>
+
       <div class="lamps" id="jamLamps"></div>
       <div class="bpmrow">
         <button class="rbtn" data-jb="-1" aria-label="BPM 내리기">−</button>
@@ -885,6 +886,17 @@ dialog.welcome{width:100vw;max-width:520px;height:100svh;max-height:none;margin:
   </div>
 </dialog>
 
+<dialog id="drumSheet" class="sheet" aria-label="드럼 비트">
+  <div class="sheethead"><h1>드럼 비트</h1><button class="icon" id="drumClose" aria-label="닫기">✕</button></div>
+  <div class="sheetbody">
+    <div class="grp">드럼 킷</div>
+<div class="seg" id="jamKit"><button data-k="rock">록 어쿠스틱</button><button data-k="e808">전자 808</button><button data-k="brush">재즈 브러시</button></div>
+      <div class="grp">패턴</div>
+    <div class="drumgrid" id="jamRhy"><button class="chip on" data-r="rock8">8비트</button><button class="chip" data-r="rock16">16비트</button><button class="chip" data-r="shuffle">셔플</button><button class="chip pro" data-r="funk">펑크</button><button class="chip pro" data-r="blues">블루스 12/8</button><button class="chip pro" data-r="half">하프타임</button><button class="chip pro" data-r="metal">메탈</button><button class="chip pro" data-r="swing">재즈 스윙</button><button class="chip pro" data-r="disco">디스코</button><button class="chip pro" data-r="reggae">레게</button><button class="chip pro" data-r="bossa">보사노바</button></div>
+    <p class="sub" style="text-align:left;margin:0;font-size:13px">메트로놈 대신 드럼 비트에 맞춰 연습해요. 박자는 메트로놈의 박자(4/4 등)를 따라가요.</p>
+    <button class="btn amber" id="drumDone">완료</button>
+  </div>
+</dialog>
 <dialog id="welcome" class="welcome" aria-label="처음 안내">
   <div class="wlbody">
     <div class="wlhead" tabindex="-1" autofocus style="outline:0"><b>기타 연습, 어디서부터 할까요?</b><small>고르면 바로 그 화면으로 가요. 나중에 아래 탭에서 언제든 바꿀 수 있어요.</small></div>
@@ -987,7 +999,7 @@ dialog.welcome{width:100vw;max-width:520px;height:100svh;max-height:none;margin:
   <label class="set"><div>강박 악센트</div><input type="checkbox" id="optAcc" checked></label>
   <label class="set"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
   <div class="setgrp">정보</div>
-  <div class="set" id="verRow" style="user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.6</span></div>
+  <div class="set" id="verRow" style="user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.7</span></div>
   <div id="devBox" hidden>
     <div class="set"><div><b>개발자 메뉴</b><small>버전을 7번 누르면 열리고 닫혀요</small></div></div>
     <label class="set"><div>배우기 탭 보이기<small>준비 중인 레슨 화면(화성학, 기타 학습)</small></div><input type="checkbox" id="optLearn"></label>
@@ -1335,7 +1347,7 @@ function render() {
   $('#playIcon').setAttribute('d', icon); $('#miniIcon').setAttribute('d', icon);
   $('#playBtn').setAttribute('aria-label', M.playing ? '정지' : '재생');
   renderMini();
-  $$('.rhy button').forEach(x => x.classList.toggle('on', x.dataset.r === M.rhythm));
+  $$('.rhy button').forEach(x => x.classList.toggle('on', x.dataset.r === M.rhythm)); if (typeof renderMetroRhy === 'function') renderMetroRhy();
   renderSpeed(); renderChrom(); if (typeof J !== 'undefined') renderJam();
 }
 $$('[data-nudge]').forEach(b => b.onclick = () => setBpm(M.bpm + +b.dataset.nudge));
@@ -1919,7 +1931,7 @@ function renderJam() {
   $('#jamPick').hidden = !!J.orig && $('#jamGuess').textContent !== '(탭)';
   // 내장 드럼
   $$('#jamRhy button').forEach(x => x.classList.toggle('on', x.dataset.r === J.drum));
-  $$('#jamKit button').forEach(x => x.classList.toggle('on', x.dataset.k === KIT));
+  $$('#jamKit button').forEach(x => x.classList.toggle('on', x.dataset.k === KIT)); { const cur = M.rhythm !== 'click' && !J.drumOn && $('#jamRhy [data-r="' + M.rhythm + '"]') ? M.rhythm : J.drum; $$('#jamRhy button').forEach(x => x.classList.toggle('on', x.dataset.r === cur)); }
   $('#jamDrumBpm').textContent = M.bpm;
   const on = J.drumOn && M.playing; $('#jamDrumIcon').setAttribute('d', on ? 'M6 6h12v12H6z' : 'M8 5v14l11-7z');
   jamBalGain(); if (J.mode === 'loop') lpRender();
@@ -2068,7 +2080,14 @@ $('#jamDbl').onclick = () => { if (J.orig) { J.orig = Math.min(300, J.orig * 2);
   });
 }
 $$('#jamKit button').forEach(b => b.onclick = () => { KIT = b.dataset.k; store.set('drumKit', KIT); renderJam(); if (!J.drumOn) { const t = audio().currentTime + 0.05; drum(t, 'kick', 1); drum(t + 0.25, 'snare', 1); drum(t + 0.5, KIT === 'brush' ? 'ride' : 'hat', 1); } });
-$$('#jamRhy button').forEach(b => b.onclick = () => { J.drum = b.dataset.r; store.set('jamRhy', J.drum); if (J.drumOn) { M.rhythm = J.drum; render(); restart(); } renderJam(); });
+$$('#jamRhy button').forEach(b => b.onclick = () => { J.drum = b.dataset.r; store.set('jamRhy', J.drum); if (J.drumOn || M.rhythm !== 'click') { M.rhythm = J.drum; store.set('rhythm', M.rhythm); render(); restart(); } renderJam(); });
+/* 메트로놈의 리듬: 메트로놈 / 드럼(킷·패턴은 시트에서) */
+$('#metroRhy').onclick = e => { const b = e.target.closest('[data-mr]'); if (!b) return;
+  if (b.dataset.mr === 'click') M.rhythm = 'click'; else if (M.rhythm === 'click') M.rhythm = J.drum; else { $('#drumSheet').showModal(); return; }
+  store.set('rhythm', M.rhythm); render(); restart(); };
+$('#drumClose').onclick = $('#drumDone').onclick = () => $('#drumSheet').close();
+function renderMetroRhy() { const drumOn = M.rhythm !== 'click'; $$('#metroRhy button').forEach(x => x.classList.toggle('on', (x.dataset.mr === 'drum') === drumOn));
+  const c = $('#jamRhy [data-r="' + (drumOn ? M.rhythm : J.drum) + '"]'); if (c) $('#metroDrumLbl').textContent = c.firstChild.textContent; }
 $('#jamDrumPlay').onclick = () => {
   if (J.drumOn && M.playing) { stop(); J.drumOn = false; renderJam(); return; }
   if (M.playing) stop(); if (J.el) J.el.pause();
@@ -2329,7 +2348,7 @@ const I18N = {
       '다이얼 끌기·돌리기 · 휠 · 숫자 입력 · −/+ 길게 누르기': 'Drag or turn the dial · wheel · type a number · hold −/+',
       '시작하면 카운트가 시작돼요': 'Counting starts when you start', '재생하면 카운트가 시작돼요': 'Counting starts when you play', '목표 속도에 도달했어요': 'Target tempo reached',
       '편하게 쳐지면 누르기 · 키보드 + 키': 'Tap when it feels easy · keyboard + key', '자동 증가 중에도 직접 올릴 수 있어요 · 키보드 + 키': 'You can still raise it yourself · keyboard + key',
-      '일시정지': 'Pause', '기타 연습, 어디서부터 할까요?': 'Where do you want to start?', '고르면 바로 그 화면으로 가요. 나중에 아래 탭에서 언제든 바꿀 수 있어요.': 'Pick one and we will take you there. You can switch anytime with the tabs below.',
+      '일시정지': 'Pause', '드럼 비트': 'Drum beat', '드럼 킷': 'Drum kit', '드럼': 'Drums', '메트로놈 대신 드럼 비트에 맞춰 연습해요. 박자는 메트로놈의 박자(4/4 등)를 따라가요.': 'Practice to a drum beat instead of a click. It follows the metronome meter (4/4 etc.).', '기타 연습, 어디서부터 할까요?': 'Where do you want to start?', '고르면 바로 그 화면으로 가요. 나중에 아래 탭에서 언제든 바꿀 수 있어요.': 'Pick one and we will take you there. You can switch anytime with the tabs below.',
       '튜닝부터': 'Tune up first', '줄을 튕기면 맞는지 알려 줘요': 'Pluck a string and see if it is in tune', '손가락 풀기': 'Warm up your fingers', '크로매틱 1234, 박자에 맞춰 지그재그로': 'Chromatic 1234, zigzag in time',
       '박자 맞춰 치기': 'Play in time', '메트로놈 · 드럼 비트 · 탭 템포': 'Metronome · drum beats · tap tempo', '좋아하는 곡 따라 치기': 'Play along with a song', '내 음원·유튜브를 느리게, 구간 반복으로': 'Slow down your tracks or YouTube, loop a section',
       '스케일·즉흥 연습': 'Scales and improvising', '반주 위에서 화면을 따라 치기': 'Follow the screen over a backing track', '매일 연습 루틴': 'Daily practice routine', '항목과 시간을 정하고 기록을 쌓기': 'Set items and minutes, build a log',
