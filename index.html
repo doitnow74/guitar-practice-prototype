@@ -498,6 +498,24 @@ body.free #scPat .pro{position:relative}
   body.sc-on #scFb svg{min-width:0;width:100%;max-height:calc(100svh - 76px)}
   body.sc-on .scfab{display:grid}
 }
+.sccourse{display:flex;flex-direction:column;gap:8px}
+.scchead{display:flex;align-items:center;gap:6px}.scchead>b{flex:1;font-size:15px}.scchead small{color:var(--mute);font-weight:500;font-size:13px}
+.scchead .icon{width:36px;height:36px;font-size:17px;font-weight:700;border:1px solid var(--line)}
+.sccstep{font-size:19px;font-weight:800;line-height:1.25}
+.sccgoal{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.sccdots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.sccdots button{height:34px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:14px;font-weight:700}
+.sccdots button.done{color:var(--good);border-color:var(--good)}
+.sccdots button.on{background:var(--amber);border-color:var(--amber);color:var(--onAmber)}
+.sccbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.sccbar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.sccourse.sccmini{gap:6px}.sccourse.sccmini .sccstep{font-size:16px}.sccourse.sccmini .sccgoal:not(.sccprog),.sccourse.sccmini .sccdots,.sccourse.sccmini .sccrow{display:none}
+.sccrow{display:flex;gap:8px}.sccrow .btn{flex:1;min-height:44px;font-size:15px;padding:0 10px}
+.scstrip span.ct{border-color:var(--amber);border-width:2px}
+.schelp ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
+.schelp li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45}
+.schelp li>b{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--amberInk);display:grid;place-items:center;font-size:14px}
+.schelp li small{display:block;color:var(--mute);font-size:13px}
+.schelp .lgx{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin:0 2px}
 .scfab{display:none;position:fixed;top:8px;right:12px;width:58px;height:58px;border-radius:50%;border:0;background:var(--amber);color:var(--onAmber);place-items:center;z-index:6}
 </style>
 </head>
@@ -671,6 +689,7 @@ body.free #scPat .pro{position:relative}
 
   <!-- 스케일 연습: 코드 반주에 맞춰 스케일 치기 -->
   <section class="view" id="v-scale">
+    <div class="card sccourse" id="scCourse"></div>
     <div class="card scnow">
       <div class="scnowL"><small id="scInfo"></small><b id="scChord">C</b><span id="scTones"></span></div>
       <div class="scnext"><small>다음 코드</small><b id="scNext">G</b><span id="scNextTones"></span></div>
@@ -849,6 +868,20 @@ body.free #scPat .pro{position:relative}
   </div>
 </dialog>
 
+<dialog id="scHelp" class="sheet schelp" aria-label="스케일 연습 사용법">
+  <div class="sheethead"><h1>스케일 연습, 이렇게 해 보세요</h1><button class="icon" id="scHelpClose" aria-label="닫기">✕</button></div>
+  <div class="sheetbody">
+    <p class="sub" style="text-align:left;margin:0">처음에는 자유롭게 치지 말고 화면을 <b>따라 치세요</b>. 손이 모양을 익히면 그다음에 내 멜로디를 만들어요.</p>
+    <ol>
+      <li><b>1</b><div>재생을 누르면 1마디 카운트 후 반주가 나와요.<small>위에는 지금 코드와 다음 코드가 보여요.</small></div></li>
+      <li><b>2</b><div>지판의 <span class="lgx" style="border:3px solid var(--good)"></span> 초록 테두리가 지금 칠 음이에요.<small>아래 줄은 다음 음이에요. ⑥5 = 6번 줄 5프렛.</small></div></li>
+      <li><b>3</b><div>기타 소리를 들으며 그대로 따라 치세요.<small>익숙해지면 기타 소리를 끄고 표시만 보고 쳐요.</small></div></li>
+      <li><b>4</b><div>코스를 따라가면 조금씩 넓어져요.<small>오르내리기 → 3음씩 → 코드 음 착지 → 포지션 옮기기 → 내 마음대로 치기</small></div></li>
+    </ol>
+    <button class="btn amber" id="scHelpGo">따라하기 코스 시작</button>
+    <button class="btn ghost" id="scHelpSkip">직접 고를게요</button>
+  </div>
+</dialog>
 <dialog id="histDlg" aria-label="제목 수정">
   <form method="dialog" style="display:flex;flex-direction:column;gap:12px;padding:16px">
     <div style="display:flex;justify-content:space-between;align-items:center"><h1>제목 수정</h1><button class="icon" type="button" id="histCancel" aria-label="취소">✕</button></div>
@@ -896,7 +929,7 @@ body.free #scPat .pro{position:relative}
   <div class="set" style="display:block"><div style="display:flex;flex-direction:column;gap:8px;padding:6px 0"><label class="vol"><span>전체</span><input type="range" data-bus="master" min="0" max="100" value="100" aria-label="전체 볼륨"><b>100</b></label><label class="vol"><span>리듬(메트로놈·드럼)</span><input type="range" data-bus="click" min="0" max="100" value="80" aria-label="리듬 볼륨"><b>80</b></label><label class="vol"><span>기타 음</span><input type="range" data-bus="note" min="0" max="100" value="80" aria-label="기타 음 볼륨"><b>80</b></label><label class="vol"><span>반주 음원</span><input type="range" data-bus="backing" min="0" max="100" value="90" aria-label="반주 음원 볼륨"><b>90</b></label><label class="vol"><span>기준음</span><input type="range" data-bus="ref" min="0" max="100" value="70" aria-label="기준음 볼륨"><b>70</b></label></div></div>
   <label class="set"><div>메트로놈 소리</div><select id="optSound"><option value="wood">우드블록</option><option value="beep">비프</option><option value="hat">하이햇</option></select></label>
   <label class="set" style="border:0"><div>출력 지연 보정<small>블루투스 이어폰일 때 박 표시를 늦춤</small></div><select id="optLat"><option value="0">0 ms</option><option value="100">100 ms</option><option value="200">200 ms</option></select></label>
-  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.2</span></div>
+  <div class="set" id="verRow" style="border-top:1px solid var(--line);user-select:none;-webkit-user-select:none;cursor:default"><div>버전<small>프로토타입</small></div><span class="sub">0.4.3</span></div>
   <div id="devBox" hidden>
     <div class="set"><div><b>개발자 메뉴</b><small>버전을 7번 누르면 열리고 닫혀요</small></div></div>
     <label class="set"><div>배우기 탭 보이기<small>준비 중인 레슨 화면(화성학, 기타 학습)</small></div><input type="checkbox" id="optLearn"></label>
@@ -2074,7 +2107,7 @@ function renderLog() { const all = store.get('log', []), cut = Date.now() - PLAN
 
 /* ---------- 탭 이동 ---------- */
 let tab = 'practice', sub = 'metro';
-function showSub(s) { sub = s; tab = 'practice'; updateTabs(); if (s === 'scale') scRender(); }
+function showSub(s) { sub = s; tab = 'practice'; updateTabs(); if (s === 'scale') { scRender(); if (!store.get('scHelpSeen', false)) scHelpOpen(); } }
 function updateTabs() {
   $$('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
   $$('#practiceChips button').forEach(c => c.classList.toggle('on', c.dataset.sub === sub));
@@ -2170,6 +2203,7 @@ const I18N = {
       [/^(\d+)월 (\d+)일 (.+)$/, m => `${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m[1] - 1]} ${m[2]} ${m[3]}`],
       [/^(.+) 완료$/, m => tr(m[1]) + ' done'], [/^곡 (\d+)$/, 'Song $1'], [/^루프 (.+)$/, 'Loop $1'], [/^내 녹음 (\d+)$/, 'My recordings $1'], [/^레이어 (\d+)$/, 'layer $1'], [/^([\d.]+)초$/, '$1 s'], [/^(\d+)마디$/, '$1 bars'], [/^(.)요일$/, m => ({ 일: 'Sunday', 월: 'Monday', 화: 'Tuesday', 수: 'Wednesday', 목: 'Thursday', 금: 'Friday', 토: 'Saturday' })[m[1]] || m[0]],
       [/^(.+) (\d\d:\d\d)$/, m => tr(m[1]) + ' ' + m[2]], [/^(.+) (\d+) BPM$/, m => `${tr(m[1])} ${m[2]} BPM`],
+      [/^(\d+)\/(\d+)단계$/, 'Step $1/$2'], [/^(\d+)단계$/, '$1 steps'], [/^(\d+)\/(\d+)마디$/, '$1/$2 bars'], [/^재생해서 (\d+)마디 끝까지 따라 쳐 보세요$/, 'Press play and follow all $1 bars'], [/^(\d+)단계 완료! 다음 단계로 넘어가 보세요$/, 'Step $1 done! Try the next step'],
       [/^· (.+)$/, m => '· ' + tr(m[1])], [/^(.+)→(.+)$/, null],
     ],
   },
@@ -3347,6 +3381,7 @@ const SC_PATS = {
   seq3: { n: '3음씩', d: 3, tip: '1-2-3, 2-3-4…처럼 세 음씩 묶어 한 칸씩 올라가요. 솔로에서 가장 많이 쓰는 시퀀스예요.' },
   seq4: { n: '4음씩', d: 2, pro: true, tip: '1-2-3-4, 2-3-4-5…처럼 네 음씩 묶어 올라갔다 내려와요.' },
   thirds: { n: '한 음 건너뛰기', d: 2, pro: true, tip: '1-3, 2-4, 3-5…처럼 한 음씩 건너뛰어요. 멜로디처럼 들리는 연습이에요.' },
+  land: { n: '코드 음 착지', d: 2, tip: '스케일을 따라 걷다가 코드가 바뀌는 첫 박에 새 코드의 음(주황 테두리)에 멈춰요. 솔로가 음악처럼 들리게 하는 핵심이에요.' },
   arp: { n: '코드 아르페지오', d: 2, pro: true, tip: '마디마다 지금 코드의 음만 골라 오르내려요. 코드가 바뀌면 칠 음도 바뀌어요.' },
 };
 const scSeq = (kind, L) => {
@@ -3367,14 +3402,30 @@ function scPatNotes(ch) { // 이번 마디에 쓸 음 줄과 순서
   const arp = SC.pat === 'arp', pcs = new Set(arp ? ch.tones : SC_SCALES[SC.scale].iv.map(i => (SC.key + i) % 12)), box = scBox(pcs);
   return { box, seq: scSeq(arp ? 'arp' : SC.pat, box.length) };
 }
+/* 코드 음 착지: 마디 첫 박은 지금 걷던 곳에서 가장 가까운 코드 음, 나머지는 한 칸씩 걸어요(끝에 닿으면 방향을 바꿔요) */
+function scLandPlan(box, ch) {
+  const L = box.length, ct = box.map((n, i) => ch.tones.includes(n.m % 12) ? i : -1).filter(i => i >= 0);
+  let w = Math.min(SC.wi, L - 1), dir = SC.wd || 1;
+  if (ct.length) w = ct.reduce((best, i) => { const d = Math.abs(i - w) - (Math.sign(i - w) === dir ? 0.5 : 0), bd = Math.abs(best - w) - (Math.sign(best - w) === dir ? 0.5 : 0); return d < bd ? i : best; }, ct[0]);
+  const plan = [w];
+  for (let k = 1; k < 8; k++) { if (L < 2) { plan.push(w); continue; } if (w + dir >= L || w + dir < 0) dir = -dir; w += dir; plan.push(w); }
+  if (w + dir >= L || w + dir < 0) dir = -dir; SC.wi = w + dir; SC.wd = dir;
+  return { plan, ct: new Set(ct) };
+}
 function scPatBeat(barT, bar, b, beatLen, sw, ch) {
-  const PD = SC_PATS[SC.pat], d = PD.d, { box, seq } = scPatNotes(ch); if (!box.length) return;
-  const a = audio();
+  const PD = SC_PATS[SC.pat], d = PD.d, { box, seq: seq0 } = scPatNotes(ch); if (!box.length) return;
+  const a = audio(), land = SC.pat === 'land';
+  if (land && (b === 0 || !SC.lp)) { // 이번 마디 길 + 다음 마디 길(다음 착지 음을 미리 보여 주려고)
+    const bk = box.map(n => n.m).join();
+    SC.lp = SC.lpN && SC.lpN.bk === bk ? SC.lpN : { ...scLandPlan(box, ch), bk };
+    SC.lpN = { ...scLandPlan(box, scChord(bar + 1)), bk };
+  }
+  const seq = land ? SC.lp.plan.concat(SC.lpN.plan) : seq0;
   for (let k = 0; k < d; k++) {
     const pos = sw && d === 2 && k === 1 ? b + 2 / 3 : b + k / d, tt = barT + pos * beatLen;
-    const idx = SC.pat === 'arp' ? (b * d + k) % seq.length : SC.pi++ % seq.length, nt = box[seq[idx]];
+    const idx = land ? b * d + k : SC.pat === 'arp' ? (b * d + k) % seq.length : SC.pi++ % seq.length, nt = box[seq[idx]];
     if (SC.guide) pluck(nt.m, Math.max(0, tt - a.currentTime - 0.03), Math.min(0.9, beatLen / d * 1.6), 0.2);
-    SC.nq.push({ t: tt, nt, idx, seq, box });
+    SC.nq.push({ t: tt, nt, idx, seq, box, land });
   }
 }
 const SC_CIRC = ['⑥', '⑤', '④', '③', '②', '①'];
@@ -3382,8 +3433,8 @@ function scShowNote(ev) {
   SC.last = ev;
   const hit = document.getElementById('scHit'); if (hit && ev) { hit.setAttribute('cx', fbDotX(ev.nt.fr)); hit.setAttribute('cy', FBX.y0 + (5 - ev.nt.st) * FBX.dy); hit.setAttribute('opacity', 1); }
   const el = $('#scStrip'); if (!ev) { el.innerHTML = ''; return; }
-  const up = []; for (let i = 0; i < 9; i++) up.push(ev.box[ev.seq[(ev.idx + i) % ev.seq.length]]);
-  el.innerHTML = up.map((n, i) => `<span class="${i ? '' : 'on'}"><small>${SC_CIRC[n.st]}</small>${n.fr}</span>`).join('');
+  const up = []; for (let i = 0; i < 9; i++) { const j = ev.seq[(ev.idx + i) % ev.seq.length]; up.push({ n: ev.box[j], ct: ev.land && (ev.idx + i) % 8 === 0 }); }
+  el.innerHTML = up.map(({ n, ct }, i) => `<span class="${i ? '' : 'on'}${ct ? ' ct' : ''}"><small>${SC_CIRC[n.st]}</small>${n.fr}</span>`).join('');
 }
 function scSchedule() {
   if (M.playing) { scStop(); return; } // 메트로놈을 켜면 스케일 반주는 멈춰요
@@ -3405,7 +3456,7 @@ function scSchedule() {
 }
 function scStart() {
   const a = audio(); if (M.playing) stop(); if (typeof J !== 'undefined' && J.el && !J.el.paused) J.el.pause();
-  SC.on = true; SC.step = 0; SC.q = []; SC.nq = []; SC.pi = 0; SC.last = null; SC.bar = -1; SC.beat = -1; SC.next = a.currentTime + 0.08; SC.t0 = Date.now();
+  SC.on = true; SC.step = 0; SC.q = []; SC.nq = []; SC.pi = 0; SC.wi = 0; SC.wd = 1; SC.lp = null; SC.lpN = null; SC.last = null; SC.bar = -1; SC.beat = -1; SC.next = a.currentTime + 0.08; SC.t0 = Date.now();
   if (SC.lvl === 2 && SC.pos < 0) SC.pos = 0;
   scSchedule(); SC.timer = setInterval(scSchedule, 25); wake(true); scRender();
 }
@@ -3422,6 +3473,7 @@ function scSetBpm(v) { SC.bpm = Math.max(40, Math.min(240, Math.round(v))); stor
 function scOnBeat(bar, beat) {
   const P = scProg(), len = P.bars.length, newBar = bar !== SC.bar;
   if (newBar && bar > 0 && bar % len === 0 && SC.lvl === 2 && SC.auto) { SC.pos = (SC.pos + 1) % scPositions().length; store.set('scPos', SC.pos); }
+  if (newBar && bar > 0) scCourseBar();
   SC.bar = bar; SC.beat = beat;
   $$('#scLamps .lamp').forEach((l, i) => l.classList.toggle('hit', i === beat));
   setTimeout(() => $$('#scLamps .lamp').forEach(l => l.classList.remove('hit')), 120);
@@ -3434,7 +3486,7 @@ function scFrame() {
 requestAnimationFrame(scFrame);
 function scRenderNow(flash) {
   const P = scProg(), len = P.bars.length, playing = SC.on && SC.bar >= 0, ci = playing ? SC.bar % len : 0, ch = scChord(ci), nx = scChord(ci + 1);
-  const pre = SC.lvl === 3 ? 2 : 1, preview = playing && SC.beat >= 4 - pre && nx.name !== ch.name;
+  const pre = SC.lvl === 3 || SC.pat === 'land' ? 2 : 1, preview = playing && SC.beat >= 4 - pre && nx.name !== ch.name;
   const names = c => c.tones.map(pc => pcName(pc)).join(' ');
   $('#scChord').textContent = SC.on && SC.bar < 0 ? `${4 - SC.beat}` : ch.name;
   $('#scTones').textContent = SC.on && SC.bar < 0 ? '카운트' : names(ch);
@@ -3446,7 +3498,7 @@ function scRenderNow(flash) {
   [...bars.children].forEach((el, i) => { el.classList.toggle('on', playing && i === ci); el.classList.toggle('nx', preview && i === (ci + 1) % len); });
   const land = $('#scLand');
   let msg = '';
-  if (SC.lvl === 3 && playing) msg = preview ? `곧 ${nx.name} → ${names(nx)} 중 하나에 착지` : SC.beat === 0 && ch.name !== scChord(ci - 1).name ? `착지! ${ch.name} (${names(ch)})` : '';
+  if ((SC.lvl === 3 || SC.pat === 'land') && playing) msg = preview ? `곧 ${nx.name} → ${names(nx)} 중 하나에 착지` : SC.beat === 0 && ch.name !== scChord(ci - 1).name ? `착지! ${ch.name} (${names(ch)})` : '';
   if (land.textContent !== msg) { land.textContent = msg; if (msg) { land.classList.remove('go'); void land.offsetWidth; land.classList.add('go'); } }
   // 지판은 코드·미리보기·포지션이 바뀔 때만 다시 그려요
   const win = scWindow(), key = [SC.show === 'scale' ? '' : ch.name, SC.show, win, SC.scale, SC.key, SC.dm, SC.lvl, NOTE_STYLE].join('|');
@@ -3484,8 +3536,64 @@ function scRender() {
   $('#scPosBox').hidden = SC.lvl === 1; $('#scAutoBox').hidden = SC.lvl !== 2; $('#scAuto').checked = SC.auto;
   $('#scPos').innerHTML = (SC.lvl === 3 ? `<button data-pi="-1" class="${SC.pos < 0 ? 'on' : ''}"><b style="font-size:15px">전체</b><small>0~15</small></button>` : '')
     + pos.map((x, i) => `<button data-pi="${i}" style="--sc:${x.col}" class="${SC.pos >= 0 && i === SC.pos % pos.length ? 'on' : ''}"><b>${x.s}</b><i></i><small>${x.a}~${x.b}</small></button>`).join('');
-  SC.shown = ''; $('#scFb').__w = ''; scRenderNow();
+  SC.shown = ''; $('#scFb').__w = ''; scRenderNow(); scRenderCourse();
 }
+/* 따라하기 코스: 버튼 하나로 반주·패턴·속도를 맞추고, 정해진 마디를 다 치면 다음 단계로 */
+const SC_COURSE = [
+  { n: '소리 듣고 따라하기', bars: 8, goal: '기타 소리를 들으며 초록 테두리를 따라 한 포지션을 오르내려요. 손가락 하나에 한 프렛씩, 모양을 손에 익히는 단계예요.', set: { pat: 'updown', guide: true, show: 'scale', lvl: 1, bpm: 60 } },
+  { n: '혼자 따라하기', bars: 8, goal: '이번엔 기타 소리 없이 표시만 보고 같은 길을 쳐요. 내 소리가 반주 박자에 딱 맞는지 들어 보세요.', set: { pat: 'updown', guide: false, show: 'scale', lvl: 1, bpm: 70 } },
+  { n: '3음씩 따라하기', bars: 8, goal: '1-2-3, 2-3-4처럼 세 음씩 묶어 올라가요. 솔로에서 가장 많이 쓰는 움직임이에요. 소리를 들으며 따라 치세요.', set: { pat: 'seq3', guide: true, show: 'scale', lvl: 1, bpm: 60 } },
+  { n: '코드 음 착지 따라하기', bars: 8, goal: '스케일을 걷다가 코드가 바뀌는 첫 박에 새 코드의 음에 멈춰요. 아래 줄의 주황 테두리 칸이 착지할 음이에요.', set: { pat: 'land', guide: true, show: 'both', lvl: 1, bpm: 70 } },
+  { n: '포지션 옮기며 따라하기', bars: 20, goal: '반주가 한 바퀴 돌 때마다 다음 포지션으로 옮겨 오르내려요. 같은 스케일을 지판 전체로 잇는 단계예요.', set: { pat: 'updown', guide: true, show: 'scale', lvl: 2, bpm: 70, pos: 0, auto: true } },
+  { n: '내 마음대로 쳐 보기', bars: 16, goal: '이제 표시 없이 이 포지션 음으로 짧은 멜로디를 만들어 보세요. 코드가 바뀔 때 진한 점(코드 음)에 멈추면 음악처럼 들려요.', set: { pat: 'off', show: 'both', lvl: 1, bpm: 80 } },
+];
+SC.course = store.get('scCourse', -1); SC.cDone = store.get('scCourseDone', []); SC.cBars = 0;
+function scCourseApply(i) {
+  const st = SC_COURSE[i], p0 = SC_PROGS[0];
+  SC.course = i; SC.cBars = 0; store.set('scCourse', i);
+  Object.assign(SC, { prog: p0.id, key: p0.key, scale: p0.scale }, st.set); SC.pi = 0;
+  if (st.set.pos == null && SC.pos < 0) SC.pos = 0;
+  ['prog', 'key', 'scale', 'pat', 'guide', 'show', 'lvl', 'bpm', 'pos', 'auto'].forEach(k => store.set('sc' + k[0].toUpperCase() + k.slice(1), SC[k]));
+  scRestart();
+}
+function scCourseOff() { SC.course = -1; store.set('scCourse', -1); scRenderCourse(); }
+function scCourseBar() {
+  if (SC.course < 0) return; const st = SC_COURSE[SC.course]; if (SC.cBars >= st.bars) return;
+  SC.cBars++;
+  if (SC.cBars >= st.bars && !SC.cDone.includes(SC.course)) { SC.cDone.push(SC.course); store.set('scCourseDone', SC.cDone); devToast(SC.course + 1 < SC_COURSE.length ? `${SC.course + 1}단계 완료! 다음 단계로 넘어가 보세요` : '코스를 모두 마쳤어요!'); }
+  scRenderCourse();
+}
+function scRenderCourse() {
+  const el = $('#scCourse'), n = SC_COURSE.length; el.classList.toggle('sccmini', SC.on && SC.course >= 0); // 재생 중엔 작게 접어 지판이 잘 보이게
+  if (SC.course < 0) {
+    el.innerHTML = `<div class="scchead"><b>따라하기 코스<small> · ${SC.cDone.length ? `${SC.cDone.length}/${n} 완료` : `${n}단계`}</small></b><button class="icon" data-cc="help" aria-label="사용법">?</button></div>
+      <p class="sccgoal">처음이면 코스로 시작해 보세요. 버튼 하나로 반주·패턴·속도가 맞춰지고, 화면을 따라 치면 돼요.</p>
+      <div class="sccrow"><button class="btn amber" data-cc="start">${SC.cDone.length ? '코스 이어서 하기' : '코스 시작'}</button></div>`;
+    return;
+  }
+  const i = SC.course, st = SC_COURSE[i], done = SC.cBars >= st.bars, pct = Math.min(100, SC.cBars / st.bars * 100);
+  el.innerHTML = `<div class="scchead"><b>따라하기 코스<small> · ${i + 1}/${n}단계</small></b><button class="icon" data-cc="help" aria-label="사용법">?</button><button class="icon" data-cc="off" aria-label="코스 끄기">✕</button></div>
+    <div class="sccstep">${st.n}</div>
+    <p class="sccgoal">${st.goal}</p>
+    <div class="sccbar"><i style="width:${pct}%"></i></div>
+    <p class="sccgoal sccprog" style="font-size:12px">${done ? '이 단계 완료! 더 연습해도 좋고, 다음 단계로 넘어가도 돼요.' : `재생해서 ${st.bars}마디 끝까지 따라 쳐 보세요 · ${SC.cBars}/${st.bars}마디`}</p>
+    <div class="sccdots">${SC_COURSE.map((_, j) => `<button data-cs="${j}" class="${j === i ? 'on' : SC.cDone.includes(j) ? 'done' : ''}" aria-label="${j + 1}단계">${SC.cDone.includes(j) && j !== i ? '✓' : j + 1}</button>`).join('')}</div>
+    ${i + 1 < n ? `<div class="sccrow"><button class="btn ${done ? 'amber' : 'outline'}" data-cc="next">다음 단계 ›</button></div>` : ''}`;
+}
+$('#scCourse').onclick = e => {
+  const s = e.target.closest('[data-cs]'); if (s) { scCourseApply(+s.dataset.cs); return; }
+  const b = e.target.closest('[data-cc]'); if (!b) return; const c = b.dataset.cc;
+  if (c === 'help') scHelpOpen();
+  else if (c === 'off') scCourseOff();
+  else if (c === 'start') scCourseApply(Math.min(SC_COURSE.length - 1, SC_COURSE.findIndex((_, j) => !SC.cDone.includes(j)) < 0 ? 0 : SC_COURSE.findIndex((_, j) => !SC.cDone.includes(j))));
+  else if (c === 'next') scCourseApply(Math.min(SC_COURSE.length - 1, SC.course + 1));
+};
+/* 처음 스케일 탭에 들어오면 사용법 카드를 한 번 보여 줘요. 코스 카드의 ? 로 다시 열 수 있어요 */
+function scHelpOpen() { const d = $('#scHelp'); if (!d.open) d.showModal(); }
+const scHelpDone = () => { store.set('scHelpSeen', true); $('#scHelp').close(); };
+$('#scHelpClose').onclick = scHelpDone; $('#scHelpSkip').onclick = scHelpDone;
+$('#scHelp').addEventListener('close', () => store.set('scHelpSeen', true));
+$('#scHelpGo').onclick = () => { scHelpDone(); $('#scCourse [data-cc="start"]') ? $('#scCourse [data-cc="start"]').click() : scCourseApply(SC.course < 0 ? 0 : SC.course); };
 $('#scPlay').onclick = scToggle; $('#scFab').onclick = scToggle;
 $$('[data-scb]').forEach(b => { let t1, t2; const d = +b.dataset.scb, stopRep = () => { clearTimeout(t1); clearInterval(t2); };
   b.addEventListener('pointerdown', () => { scSetBpm(SC.bpm + d); t1 = setTimeout(() => { t2 = setInterval(() => scSetBpm(SC.bpm + d), 70); }, 400); });
@@ -3545,6 +3653,7 @@ Object.assign(I18N.en.exact, {
   '마이너 펜타': 'Minor penta', '메이저 펜타': 'Major penta', '블루스': 'Blues', '메이저': 'Major', '내추럴 마이너': 'Natural minor', '도리안': 'Dorian', '믹솔리디안': 'Mixolydian',
   '마이너 펜타 ★': 'Minor penta ★', '메이저 펜타 ★': 'Major penta ★', '블루스 ★': 'Blues ★', '메이저 ★': 'Major ★', '내추럴 마이너 ★': 'Natural minor ★', '도리안 ★': 'Dorian ★', '믹솔리디안 ★': 'Mixolydian ★',
   '스케일 연습': 'Scale practice', '패턴 따라하기': 'Follow a pattern', '기타 소리': 'Guitar sound', '끄기': 'Off', '오르내리기': 'Up and down', '3음씩': 'Groups of 3', '4음씩': 'Groups of 4', '한 음 건너뛰기': 'Skip a note', '코드 아르페지오': 'Chord arpeggio', '이 패턴은 Pro에서 쓸 수 있어요': 'This pattern is in Pro', '포지션 맨 아래 음부터 맨 위까지 올라갔다 내려와요. 손가락 하나에 한 프렛씩.': 'Climb from the lowest note of the position to the top and back. One finger per fret.', '1-2-3, 2-3-4…처럼 세 음씩 묶어 한 칸씩 올라가요. 솔로에서 가장 많이 쓰는 시퀀스예요.': 'Play 1-2-3, 2-3-4… moving up one note at a time. The most common sequence in solos.', '1-2-3-4, 2-3-4-5…처럼 네 음씩 묶어 올라갔다 내려와요.': 'Play 1-2-3-4, 2-3-4-5… up and back down.', '1-3, 2-4, 3-5…처럼 한 음씩 건너뛰어요. 멜로디처럼 들리는 연습이에요.': 'Play 1-3, 2-4, 3-5…, skipping a note each time. It sounds like a melody.', '마디마다 지금 코드의 음만 골라 오르내려요. 코드가 바뀌면 칠 음도 바뀌어요.': 'Each bar, play only the notes of the current chord, up and down. The notes change with the chord.', '초보라면 패턴을 하나 골라 보세요. 반주에 맞춰 칠 음이 초록 테두리로 지판에 표시되고, 아래 줄에 다음 음(⑥5 = 6번 줄 5프렛)이 이어서 보여요.': 'New to this? Pick a pattern. The note to play lights up with a green ring in time with the backing, and the row below shows what comes next (⑥5 = 6th string, 5th fret).', '기타 소리를 껐으니 표시만 보고 쳐 보세요.': 'Guitar sound is off, so follow the markers.', '스케일만': 'Scale only', '스케일 + 코드 음': 'Scale + chord tones', '코드 음만': 'Chord tones only', '키 근음': 'Key root', '코드 근음': 'Chord root', '한 포지션(4~5프렛) 안에서만 쳐요. 익숙해지면 지판 표시를 "스케일 + 코드 음"으로 바꿔 코드 음을 자주 짚어 보세요.': 'Stay in one position (4-5 frets). Once comfortable, switch the fretboard to "Scale + chord tones" and keep touching the chord tones.', '코드가 바뀌는 첫 박에 새 코드의 음에 착지하세요. 지판 표시를 "스케일 + 코드 음"이나 "코드 음만"으로 두면 착지할 음이 보여요.': 'On the first beat of each new chord, land on one of its tones. Set the fretboard to "Scale + chord tones" or "Chord tones only" to see the targets.', '이 코드 진행은 Pro에서 쓸 수 있어요': 'This progression is in Pro',
+  '따라하기 코스': 'Follow-along course', '코스 시작': 'Start the course', '코스 이어서 하기': 'Continue the course', '다음 단계 ›': 'Next step ›', '사용법': 'How to use', '코스 끄기': 'Close course', '처음이면 코스로 시작해 보세요. 버튼 하나로 반주·패턴·속도가 맞춰지고, 화면을 따라 치면 돼요.': 'New here? Start with the course. One tap sets the backing, pattern and tempo; just play along with the screen.', '이 단계 완료! 더 연습해도 좋고, 다음 단계로 넘어가도 돼요.': 'Step done! Keep practicing or move on to the next step.', '코스를 모두 마쳤어요!': 'You finished the course!', '소리 듣고 따라하기': 'Listen and follow', '혼자 따라하기': 'Follow on your own', '3음씩 따라하기': 'Follow groups of 3', '코드 음 착지 따라하기': 'Follow chord-tone landings', '포지션 옮기며 따라하기': 'Follow across positions', '내 마음대로 쳐 보기': 'Play your own lines', '기타 소리를 들으며 초록 테두리를 따라 한 포지션을 오르내려요. 손가락 하나에 한 프렛씩, 모양을 손에 익히는 단계예요.': 'Listen to the guitar and follow the green ring up and down one position. One finger per fret: this step gets the shape into your hands.', '이번엔 기타 소리 없이 표시만 보고 같은 길을 쳐요. 내 소리가 반주 박자에 딱 맞는지 들어 보세요.': 'Now play the same path with the guitar sound off, following the markers. Listen for whether you sit right on the beat.', '1-2-3, 2-3-4처럼 세 음씩 묶어 올라가요. 솔로에서 가장 많이 쓰는 움직임이에요. 소리를 들으며 따라 치세요.': 'Play 1-2-3, 2-3-4… moving up. The most common move in solos. Follow along with the sound.', '스케일을 걷다가 코드가 바뀌는 첫 박에 새 코드의 음에 멈춰요. 아래 줄의 주황 테두리 칸이 착지할 음이에요.': 'Walk the scale and stop on a tone of the new chord on the first beat of each chord change. The orange-outlined box in the row below is the landing note.', '반주가 한 바퀴 돌 때마다 다음 포지션으로 옮겨 오르내려요. 같은 스케일을 지판 전체로 잇는 단계예요.': 'Move to the next position each time the progression repeats. This step links the scale across the whole neck.', '이제 표시 없이 이 포지션 음으로 짧은 멜로디를 만들어 보세요. 코드가 바뀔 때 진한 점(코드 음)에 멈추면 음악처럼 들려요.': 'Now make short melodies from this position with no markers. Stop on the bold dots (chord tones) when the chord changes and it sounds like music.', '코드 음 착지': 'Chord-tone landing', '스케일을 따라 걷다가 코드가 바뀌는 첫 박에 새 코드의 음(주황 테두리)에 멈춰요. 솔로가 음악처럼 들리게 하는 핵심이에요.': 'Walk the scale and stop on a tone of the new chord (orange outline) on the first beat of each chord change. The key to solos that sound like music.', '스케일 연습, 이렇게 해 보세요': 'How to practice scales', '스케일 연습 사용법': 'How to use scale practice', '처음에는 자유롭게 치지 말고 화면을': 'At first, don\'t improvise yet:', '따라 치세요': 'play along with the screen', '. 손이 모양을 익히면 그다음에 내 멜로디를 만들어요.': '. Once your hands know the shape, start making your own melodies.', '재생을 누르면 1마디 카운트 후 반주가 나와요.': 'Press play: after a 1-bar count-in the backing starts.', '위에는 지금 코드와 다음 코드가 보여요.': 'The current and next chord are shown at the top.', '초록 테두리가 지금 칠 음이에요.': 'The green ring is the note to play now.', '아래 줄은 다음 음이에요. ⑥5 = 6번 줄 5프렛.': 'The row below shows what comes next. ⑥5 = 6th string, 5th fret.', '지판의': 'On the fretboard,', '기타 소리를 들으며 그대로 따라 치세요.': 'Listen to the guitar sound and play the same notes.', '익숙해지면 기타 소리를 끄고 표시만 보고 쳐요.': 'Once comfortable, turn the guitar sound off and follow the markers only.', '코스를 따라가면 조금씩 넓어져요.': 'The course widens step by step.', '오르내리기 → 3음씩 → 코드 음 착지 → 포지션 옮기기 → 내 마음대로 치기': 'Up and down → Groups of 3 → Chord-tone landing → Move positions → Your own lines', '따라하기 코스 시작': 'Start the follow-along course', '직접 고를게요': 'I\'ll choose myself',
   '한 포지션(4~5프렛) 안에서만 쳐요. 주황 점(지금 코드 근음)과 검은 점(코드 음)을 자주 짚어 보세요.': 'Stay in one position (4-5 frets). Keep touching the orange dot (chord root) and the dark dots (chord tones).',
   '반주가 한 바퀴 돌 때마다 다음 CAGED 포지션으로 옮겨요. 포지션이 바뀌어도 쉬지 말고 이어서 치세요.': 'Each time the progression repeats, move to the next CAGED position. Keep playing through the shift.',
   '코드가 바뀌는 첫 박에 새 코드의 음(검은 점)에 착지하세요. 바뀌기 직전 깜박이는 테두리가 다음 착지 음이에요.': 'On the first beat of each new chord, land on one of its tones (dark dots). Blinking rings show the next targets just before the change.', 'Pro에서 볼 수 있어요': 'available in Pro', '모든 기능을 써 보세요': 'Try everything',
